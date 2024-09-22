@@ -10,8 +10,8 @@ body {
 .caixa-logo {
     background-image: url(../images/LogoGymTracker.png);
     background-size: cover;
-    height: 100px;
-    width: 100px;
+    height: 200px;
+    width: 200px;
     margin: 20px;
 }
 
