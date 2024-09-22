@@ -1,0 +1,19 @@
+:root {
+    --laranja-gt: #ff6600;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background-color: #1a1a1a;
+    color: white;
+}
+
+.topo-voltar {
+    border-bottom: solid;
+    border-color: white;
+    padding-bottom: 10px;
+}
+
+i.fa-solid {
+    color: white;
+}
