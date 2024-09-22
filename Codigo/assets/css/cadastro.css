@@ -63,6 +63,7 @@ body {
     border-radius: 5px;
     background-color: #525252;
     color: white;
+    padding: 5px;
 }
 
 #form-cadastro input:focus-visible { /*Pra tirar a outline ciana que aparece quando clica*/
@@ -97,8 +98,13 @@ body {
 
 /*Início estilazação do link*/
 
+.campo-link {
+    text-align: center;
+}
+
 .campo-link a {
     font-size: small;
+    text-decoration: none;
 }
 
 .campo-link a:link { /*Seletor do link*/
@@ -109,8 +115,23 @@ body {
     color: white;
 }
 
+.campo-link a:hover {
+    cursor: pointer;
+    text-decoration: underline;
+}
+
 /*Fim*/
 
 .campo-cadastro { /*Classe para cada campo*/
     margin-bottom: 10px;
 }
+
+/*Animacao botao cadastrar*/
+
+#form-cadastro #btn-cadastrar:hover {
+    background-color: #ff812d;
+    border-color: #ff812d;
+    cursor: pointer;
+}
+
+/*fim animacao*/
