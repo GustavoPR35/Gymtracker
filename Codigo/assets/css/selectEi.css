@@ -1,0 +1,107 @@
+:root {
+    --laranja-gt: #ff6600;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background-color: #1a1a1a;
+    margin: 0px;
+    color: white;
+}
+
+.topo-voltar {
+    background-color: #ff6600;
+    border-bottom: solid;
+    border-color: white;
+    box-sizing: border-box;
+    padding: 10px;
+    position: sticky;
+    top: 0;
+    width: 100%; /* Largura total */
+    z-index: 1; /* Garante que fique acima do restante */
+
+    /*Só pra deixar o ícone na parte direita*/
+    display: flex;
+    justify-content: flex-end;
+}
+
+
+i.fa-solid {
+    color: white;
+}
+
+.container h2 {
+    text-align: center;
+    font-weight: bold;
+}
+
+.container {
+    padding-left: 20px;
+    padding-right: 20px;
+}
+
+/*Início container divisões*/
+
+.divisoes {
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    
+    border-top: solid;
+    border-bottom: solid;
+    border-color: #616161;
+
+    padding-top: 20px;
+    padding-bottom: 20px;
+}
+
+    /*Início divisão individual*/
+    .divisao {
+        border: solid;
+        border-color: var(--laranja-gt);
+        border-width: 3px;
+        border-radius: 20px;
+
+        background: rgb(110,110,110);
+        background: linear-gradient(180deg, rgb(116, 116, 116) 0%, rgba(82,82,82,1) 100%);
+
+        padding: 10px;
+        margin: 5px;
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: white;
+
+        box-sizing: border-box;
+        width: 100%;
+        height: 100px;
+
+        font-weight: bold;
+        font-size: 25px;
+    }
+
+    input[type="radio"] { /*Tirar bolinhas de escolha*/
+        display: none;
+    }
+
+    label:hover {
+        cursor: pointer;
+    }
+    /*Fim*/
+
+    /*Media query*/
+    /* Telas média */
+    @media (min-width: 600px) {
+        
+    }
+    
+    /* Media query para telas grandes */
+    @media (min-width: 900px) {
+        
+    }
+    /*Fim*/
+
+/*Fim*/
