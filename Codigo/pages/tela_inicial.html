@@ -36,9 +36,10 @@
         <section id="user-info">
             <div id="user-details">
                 <h2><i class="bi bi-person"></i> Nome: <span id="user-name">Fulano</span></h2>
-                <p> Peso: <span id="user-weight">75 kg</span></p>
+                <p>Peso: <span id="user-weight">75 kg</span></p>
                 <p>Altura: <span id="user-height">1.75 m</span></p>
-                <p> Idade: <span id="user-age">28 anos</span></p>
+                <p>Idade: <span id="user-age">28 anos</span></p>
+                <p>IMC: <span id="user-imc"></span></p>
                 <button id="edit-info"><i class="bi bi-pencil"></i> Alterar info</button>
                 <button id="diet-button"><i class="fas fa-apple-alt"></i> Dieta</button>
             </div>
@@ -46,8 +47,11 @@
 
         <section id="exercise-schedule">
             <div id="date-picker">
-                <input type="date" id="selected-date">
-                <p id="day-of-week">Dia da semana</p>
+                <div id="datas">
+                    <span id="today-date"></span>
+                    <span id="day-of-week"></span>
+                </div>
+                <i class="fa-solid fa-calendar"></i>
                 <button id="change-schedule">Alterar ficha</button>
             </div>
 

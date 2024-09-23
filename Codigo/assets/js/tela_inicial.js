@@ -8,6 +8,16 @@ const dias = {
     "sabado": 6
 };
 
+const diasDaSemana = {
+    0: "Domingo",
+    1: "Segunda-feira",
+    2: "Terça-feira",
+    3: "Quarta-feira",
+    4: "Quinta-feira",
+    5: "Sexta-feira",
+    6: "Sábado" 
+}
+
 function displayWorkouts() {
     let data = new Date();
     let diaAtual = data.getDay();
@@ -35,4 +45,25 @@ function displayWorkouts() {
     }
 }
 
+function displayIMC(){
+    const IMCfield = document.getElementById('user-imc');
+    IMCfield.innerHTML = '';
+    //implementar pegar dados o usuario pelo json
+    let weight = 75; //em kg
+    let height = 1.75 * 1.75 //em m;
+    let IMCCalc = weight/height;
+    IMCfield.innerHTML = IMCCalc.toFixed(2);
+}
+
+function displayDayOfWeek(){
+    const todayDate = document.getElementById("today-date");
+    const dayOfWeek = document.getElementById("day-of-week");
+    let data = new Date();
+    dayOfWeek.innerHTML = diasDaSemana[data.getDay()];
+    todayDate.innerHTML = data.toLocaleDateString("pt-BR");
+
+}
+
 document.addEventListener('DOMContentLoaded', displayWorkouts);
+document.addEventListener('DOMContentLoaded', displayIMC);
+document.addEventListener('DOMContentLoaded', displayDayOfWeek);

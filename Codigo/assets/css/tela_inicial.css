@@ -141,10 +141,19 @@ main {
     margin: 20px;
 }
 
-#date-picker-container {
+#date-picker {
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    gap: 1.5rem;
+}
+
+#date-picker i {
+    font-size: xx-large;
+}
+
+#date-picker span {
+    text-shadow: 1px 2px 5px #ff6600;
+    font-weight: bold;
 }
 
 #selected-date {
@@ -187,6 +196,13 @@ main {
     text-align: center;
 }
 
+#datas {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: wrap;
+    text-align: center;
+}
+
 button, #edit-info, #diet-button, #change-schedule, #add-schedule, #voltar-inicial {
     background-color: #ff6600;
     color: #000;
@@ -200,6 +216,10 @@ button, #edit-info, #diet-button, #change-schedule, #add-schedule, #voltar-inici
 
 button:hover, #edit-info:hover, #diet-button:hover, #change-schedule:hover, #add-schedule:hover, #voltar-inicial:hover {
     background-color: #e65c00;
+}
+
+#change-schedule{
+    margin-left: 50px;
 }
 
 input, select, textarea {
