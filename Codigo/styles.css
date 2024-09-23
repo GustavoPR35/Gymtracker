@@ -1,0 +1,355 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #000; 
+    color: #ff6600;
+}
+
+header {
+    background-color: #ff6600;
+    padding: 20px;
+    text-align: center;
+    color: #000; 
+}
+
+h1 {
+    margin: 0;
+}
+
+main {
+    margin: 20px;
+}
+
+#date-picker-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+#date-picker-container input[type="date"] {
+    margin-right: 10px; 
+}
+
+
+#user-info, #date-picker, #exercise-schedule {
+    background-color: #222; 
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(255, 102, 0, 0.4);
+    margin-bottom: 20px;
+}
+
+
+#user-details h2, #user-details p, #exercise-list h3 {
+    margin-bottom: 10px;
+    color: #ff6600; 
+}
+
+#exercise-list h3 {
+    margin-bottom: 15px;
+}
+
+#exercises {
+    list-style-type: none;
+}
+
+#exercises li {
+    background-color: #222;
+    padding: 10px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(255, 102, 0, 0.4); 
+    color: #ff6600;
+}
+
+#no-exercise-placeholder {
+    color: #666;
+    text-align: center;
+}
+
+button, #edit-info, #diet-button, #change-schedule, #add-schedule, #voltar-inicial {
+    background-color: #ff6600;
+    color: #000;
+    border: none;
+    padding: 10px 20px;
+    cursor: pointer;
+    border-radius: 5px;
+    font-size: 16px;
+    margin-right: 10px;
+}
+
+button:hover, #edit-info:hover, #diet-button:hover, #change-schedule:hover, #add-schedule:hover, #voltar-inicial:hover {
+    background-color: #e65c00;
+}
+
+footer {
+    text-align: center;
+    padding: 10px;
+    background-color: #000;
+    position: fixed;
+    width: 100%;
+    bottom: 0;
+}
+
+
+#workout-form {
+    background-color: #222;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(255, 102, 0, 0.4);
+    color: #ff6600; 
+}
+
+#workout-form label, 
+#workout-form input, 
+#workout-form fieldset, 
+#workout-form legend {
+    color: #ff6600;
+    margin-bottom: 15px;
+}
+
+#workout-form input[type="text"] {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+    margin-bottom: 15px;
+}
+
+fieldset {
+    border: 2px solid #ff6600; 
+    padding: 15px;
+    margin-bottom: 15px;
+}
+
+legend {
+    font-size: 1.2em;
+    color: #ff6600;
+    padding: 0 10px;
+}
+
+.exercise-category h3 {
+    color: #ff6600; 
+    margin-bottom: 10px;
+}
+
+.exercise-category label {
+    display: block;
+    margin-bottom: 10px;
+}
+
+button[type="submit"]:hover, 
+#back-to-home:hover {
+    background-color: #e65c00;
+}
+
+
+
+form {
+    display: flex;
+    flex-direction: column;
+}
+
+label {
+    color: #ff6600;
+    margin-top: 10px;
+}
+
+input[type="text"], input[type="number"], select {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    background-color: #cecece;
+    border: 1px solid #ff6600;
+    color: white;
+    border-radius: 5px;
+}
+
+button[type="submit"] {
+    margin-top: 20px;
+    background-color: #ff6600;
+    color: black;
+    border: none;
+    padding: 10px;
+    cursor: pointer;
+    font-size: 1em;
+    border-radius: 5px;
+}
+
+button[type="submit"]:hover {
+    background-color: #cc5200;
+}
+
+.category-btn {
+    background-color: #ff6600;
+    color: black;
+    border: none;
+    padding: 10px;
+    cursor: pointer;
+    margin-top: 10px;
+    text-align: left;
+    width: 100%;
+    font-size: 1.2em;
+}
+
+.category-btn:hover {
+    background-color: #cc5200;
+}
+
+.exercise-options {
+    margin-top: 10px;
+    padding-left: 10px;
+}
+
+.hidden {
+    display: none;
+}
+
+#added-exercises-list {
+    list-style-type: none;
+    padding-left: 0;
+    margin-top: 20px;
+}
+
+#added-exercises-list li {
+    background-color: #444;
+    padding: 10px;
+    margin-bottom: 5px;
+    border-radius: 5px;
+}
+
+#exercise-form {
+    background-color: #222; 
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(255, 102, 0, 0.4); 
+    color: #000000; 
+    margin-top: 20px;
+}
+
+#exercise-form label {
+    color: #ff6600;
+    margin-bottom: 10px;
+}
+
+#exercise-form input[type="text"],
+#exercise-form input[type="number"] {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    background-color: #222;
+    border: 1px solid #ff6600;
+    color: white;
+    border-radius: 5px;
+}
+
+#exercise-form button[type="submit"],
+#exercise-form button[type="button"] {
+    margin-top: 20px;
+    background-color: #ff6600;
+    color: black;
+    border: none;
+    padding: 10px;
+    cursor: pointer;
+    font-size: 1em;
+    border-radius: 5px;
+}
+
+#exercise-form button[type="submit"]:hover,
+#exercise-form button[type="button"]:hover {
+    background-color: #e65c00;
+}
+
+#exercise-added-info {
+    background-color: #444;
+    color: #ff6600;
+    padding: 10px;
+    margin-top: 20px;
+    border-radius: 5px;
+}
+
+input, select, textarea {
+    background-color: #333;
+    color: #fff;
+    border: 1px solid #ff6f00; 
+    padding: 10px;
+    width: 100%;
+    margin-bottom: 10px;
+    border-radius: 5px;
+}
+
+label {
+    color: #ff9f50;
+    font-size: 1.2em;
+}
+
+button, .btn {
+    background-color: #ff6f00;
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    font-size: 1.2em;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+button:hover, .btn:hover {
+    background-color: #ff9f50;
+}
+
+textarea {
+    background-color: #ffffff;
+    color: #ccc;
+    resize: none;
+}
+
+select {
+    background-color: #333;
+    color: #fff;
+    border: 1px solid #ff6f00;
+    padding: 12px;
+    font-size: 1.2em; 
+    width: 100%;
+    margin-bottom: 20px;
+    border-radius: 5px;
+}
+
+select option {
+    padding: 10px; 
+    margin: 5px 0; 
+}
+
+.exercise-category {
+    margin-bottom: 10px; 
+}
+
+.category-btn {
+    background-color: #ff6600;
+    color: black;
+    border: none;
+    padding: 10px;
+    cursor: pointer;
+    margin-top: 10px;
+    text-align: center;
+    width: 100%; 
+    font-size: 1.2em;
+    display: block; 
+}
+
+.category-btn:hover {
+    background-color: #cc5200;
+}
+
+button {
+    margin-bottom: 15px; 
+}
+
+button.btn {
+    color:#000;
+}
