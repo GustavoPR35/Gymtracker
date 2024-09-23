@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GymTracker - Cadastro de Fichas e Exercícios</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>GymTracker</h1>
+    </header>
+
+    <main>
+        <section>
+            <h2>Cadastro de Ficha</h2>
+            <form id="workout-form">
+                <label for="workout-name">Nome da Ficha:</label>
+                <input type="text" id="workout-name" placeholder="Ex: Ficha A" required>
+
+                <label for="workout-day">Dia da Semana:</label>
+                <select id="workout-day" required>
+                    <option value="">Selecione o dia</option>
+                    <option value="segunda">Segunda</option>
+                    <option value="terça">Terça</option>
+                    <option value="quarta">Quarta</option>
+                    <option value="quinta">Quinta</option>
+                    <option value="sexta">Sexta</option>
+                    <option value="sábado">Sábado</option>
+                    <option value="domingo">Domingo</option>
+                </select>
+
+                <h3>Cadastro de Exercício</h3>
+                <label for="exercise-category">Categoria:</label>
+                <select id="exercise-category" required>
+                    <option value="">Selecione a categoria</option>
+                    <option value="perna">Perna</option>
+                    <option value="braço">Braço</option>
+                    <option value="costa">Costa</option>
+                </select>
+
+                <label for="exercise-name">Nome do Exercício:</label>
+                <input type="text" id="exercise-name" placeholder="Ex: Agachamento" required>
+
+                <label for="exercise-weight">Peso (kg):</label>
+                <input type="number" id="exercise-weight" placeholder="Ex: 50" required>
+
+                <label for="exercise-notes">Observações:</label>
+                <input type="text" id="exercise-notes" placeholder="Opcional">
+
+                <button type="button" id="add-exercise-btn">Adicionar Exercício</button>
+
+                <h4>Exercícios Adicionados:</h4>
+                <ul id="added-exercises-list">
+                    <li id="no-exercise-placeholder">Nenhum exercício adicionado.</li>
+                </ul>
+
+                <button type="submit">Salvar Ficha</button>
+                <button onclick="window.location.href='tela_inicial.html';" class="btn"> Voltar</button>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        GymTracker © 2024
+    </footer>
+
+    <script src="cadastro_ficha.js"></script>
+</body>
+</html>
