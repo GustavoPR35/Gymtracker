@@ -121,7 +121,7 @@ i.fa-solid {
         width: 100%;
     }
 
-    #btn-confirmar:active {
+    #btn-confirmar:enabled:active {
         border-color: white;
         font-size: small;
     }
@@ -136,7 +136,7 @@ i.fa-solid {
         width: 100%;
     }
 
-    #btn-editar-ficha:active {
+    #btn-editar-ficha:enabled:active {
         border-color: white;
         font-size: small;
     }
@@ -146,6 +146,13 @@ i.fa-solid {
         justify-content: center; /*Alinhas horizontalmente (direção inline)*/
         margin-top: 15px;
         height: 35px;
+    }
+
+    .btn-fichas input[type="submit"]:disabled {
+        background-color: #ccc;    /* Fundo cinza */
+        color: #666;               /* Texto cinza */
+        cursor: not-allowed;       /* Cursor indicando que está desativado */
+        opacity: 0.6;
     }
 
     /*Fim*/
