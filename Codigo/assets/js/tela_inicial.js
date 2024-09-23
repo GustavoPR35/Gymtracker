@@ -27,20 +27,24 @@ function displayWorkouts() {
     if (fichas.length > 0) {
         fichas.forEach((ficha, index) => {
             if(dias[ficha.dia] == diaAtual){
-                const li = document.createElement('li');
-                li.innerHTML = `<strong>${ficha.nome}</strong> - ${ficha.dia}<br>`;
-                
                 ficha.exercicios.forEach(exercicio => {
-                    li.innerHTML += `${exercicio.name} (${exercicio.weight}kg) - ${exercicio.category}<br>`;
+                    //vai ter que bolar um jeito do ? ser clicavel e levar pra pagina do exercicio em questao
+                    const exerciseItself = document.createElement('span');
+                    const exerciseInfoButton = document.createElement('span');
+                    exerciseItself.innerHTML += `${exercicio.name} | (${exercicio.reps})<br>Carga: ${exercicio.weight}kg`;
+                    exerciseInfoButton.innerHTML += `<i class="fa-solid fa-circle-question"></i>`;
+                    const exercise = document.createElement('div');
+                    exercise.setAttribute("id", "exercise");
+                    exercise.appendChild(exerciseItself);
+                    exercise.appendChild(exerciseInfoButton);
+                    workoutList.appendChild(exercise);
                 });
-
-                workoutList.appendChild(li);
             }
         });
     } else {
         const noWorkoutPlaceholder = document.createElement('li');
         noWorkoutPlaceholder.id = "no-workout-placeholder";
-        noWorkoutPlaceholder.textContent = "Nenhuma ficha cadastrada.";
+        noWorkoutPlaceholder.textContent = "Nenhuma ficha cadastrada para hoje!";
         workoutList.appendChild(noWorkoutPlaceholder);
     }
 }

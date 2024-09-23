@@ -3,6 +3,7 @@
 * {
     margin: 0;
     padding: 0;
+    box-sizing: border-box;
 }
 
 html {
@@ -178,17 +179,25 @@ main {
     margin-bottom: 15px;
 }
 
-#exercises {
-    list-style-type: none;
-}
-
-#exercises li {
+#exercise {
+    display: flex;
+    flex-wrap: wrap;
+    vertical-align: middle;
+    gap: 2.5rem;
     background-color: #222;
     padding: 10px;
     margin-bottom: 10px;
     border-radius: 8px;
     box-shadow: 0 2px 4px rgba(255, 102, 0, 0.4); 
     color: #ff6600;
+    width: 100%;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#exercise i {
+    cursor: pointer;
+    font-size: x-large;
 }
 
 #no-exercise-placeholder {
