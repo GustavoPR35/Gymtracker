@@ -179,3 +179,13 @@ i.fa-solid {
     /*Fim*/
 
 /*Fim*/
+
+label.ficha:hover{
+    cursor: pointer;
+}
+
+input#btn-confirmar:hover, input#btn-editar-ficha:hover{
+    cursor: pointer;
+    background-color: #b84900;
+    border-color: #b84900;
+}
