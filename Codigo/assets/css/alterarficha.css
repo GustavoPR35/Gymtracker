@@ -6,6 +6,7 @@ body {
     font-family: 'Roboto', sans-serif;
     background-color: #1a1a1a;
     color: white;
+    margin: 0px;
 }
 
 .topo-voltar {
@@ -53,20 +54,6 @@ i.fa-solid {
     box-shadow: 0px 0px 5px 3px #4b4b4b;
     width: 85%;
 }
-    /*Media query*/
-    @media (min-width: 600px) {
-        .container-fichas .subcontainer-fichas {
-            width: 80%; /* Largura para telas médias */
-        }
-    }
-    
-    /* Media query para telas grandes */
-    @media (min-width: 900px) {
-        .container-fichas .subcontainer-fichas {
-            width: 60%; /* Largura para telas grandes */
-        }
-    }
-    /*Fim*/
 
     /*Início lista das fichas*/
     .lista-fichas {
@@ -134,7 +121,7 @@ i.fa-solid {
         width: 100%;
     }
 
-    #btn-confirmar:active {
+    #btn-confirmar:enabled:active {
         border-color: white;
         font-size: small;
     }
@@ -149,7 +136,7 @@ i.fa-solid {
         width: 100%;
     }
 
-    #btn-editar-ficha:active {
+    #btn-editar-ficha:enabled:active {
         border-color: white;
         font-size: small;
     }
@@ -161,6 +148,34 @@ i.fa-solid {
         height: 35px;
     }
 
+    .btn-fichas input[type="submit"]:disabled {
+        background-color: #ccc;    /* Fundo cinza */
+        color: #666;               /* Texto cinza */
+        cursor: not-allowed;       /* Cursor indicando que está desativado */
+        opacity: 0.6;
+    }
+
+    /*Fim*/
+
+    /*Media query*/
+    @media (min-width: 600px) {
+        .container-fichas .subcontainer-fichas {
+            width: 80%; /* Largura para telas médias */
+        }
+        .lista-fichas {
+            height: 300px;
+        }
+    }
+    
+    /* Media query para telas grandes */
+    @media (min-width: 900px) {
+        .container-fichas .subcontainer-fichas {
+            width: 60%; /* Largura para telas grandes */
+        }
+        .lista-fichas {
+            height: 300px;
+        }
+    }
     /*Fim*/
 
 /*Fim*/
