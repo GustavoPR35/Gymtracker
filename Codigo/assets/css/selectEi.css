@@ -45,7 +45,7 @@ i.fa-solid {
 .divisoes {
     color: white;
     display: flex;
-    flex-direction: column;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: center;
     
@@ -59,6 +59,7 @@ i.fa-solid {
 
     /*Início divisão individual*/
     .divisao {
+        position: relative;
         border: solid;
         border-color: var(--laranja-gt);
         border-width: 3px;
@@ -76,12 +77,105 @@ i.fa-solid {
         color: white;
 
         box-sizing: border-box;
-        width: 100%;
-        height: 100px;
+        width: 225px;
+        height: 200px;
 
         font-weight: bold;
         font-size: 25px;
     }
+
+        /*Fundo com imagem*/
+
+        .d0::before { /*Peito*/
+            content: "";
+            position: absolute; /* Posiciona em relação ao pai */
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url(../images/chest.jpg);
+            background-size: cover; /* Faz o background cobrir todo o elemento */
+            border-radius: 20px; /* Garante que o fundo siga o border-radius */
+            opacity: 0.5; /* Altera a opacidade do fundo */
+            z-index: 1; /* Coloca o fundo atrás do texto */
+        }
+        
+        .d1::before { /*Costas*/
+            content: "";
+            position: absolute; /* Posiciona em relação ao pai */
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url(../images/back.jpg);
+            background-size: cover; /* Faz o background cobrir todo o elemento */
+            border-radius: 20px; /* Garante que o fundo siga o border-radius */
+            opacity: 0.5; /* Altera a opacidade do fundo */
+            z-index: 1; /* Coloca o fundo atrás do texto */
+        }
+
+        .d2::before { /*Pernas*/
+            content: "";
+            position: absolute; /* Posiciona em relação ao pai */
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url(../images/legs.jpg);
+            background-size: cover; /* Faz o background cobrir todo o elemento */
+            border-radius: 20px; /* Garante que o fundo siga o border-radius */
+            opacity: 0.5; /* Altera a opacidade do fundo */
+            z-index: 1; /* Coloca o fundo atrás do texto */
+        }
+        
+        .d3::before { /*Braços*/
+            content: "";
+            position: absolute; /* Posiciona em relação ao pai */
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url(../images/arm.jpg);
+            background-size: cover; /* Faz o background cobrir todo o elemento */
+            border-radius: 20px; /* Garante que o fundo siga o border-radius */
+            opacity: 0.5; /* Altera a opacidade do fundo */
+            z-index: 1; /* Coloca o fundo atrás do texto */
+        }
+
+        .d4::before { /*Ombros*/
+            content: "";
+            position: absolute; /* Posiciona em relação ao pai */
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url(../images/shoulders.jpg);
+            background-size: cover; /* Faz o background cobrir todo o elemento */
+            border-radius: 20px; /* Garante que o fundo siga o border-radius */
+            opacity: 0.5; /* Altera a opacidade do fundo */
+            z-index: 1; /* Coloca o fundo atrás do texto */
+        }
+
+        .d5::before { /*Abdômen*/
+            content: "";
+            position: absolute; /* Posiciona em relação ao pai */
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url(../images/abs.jpg);
+            background-size: cover; /* Faz o background cobrir todo o elemento */
+            background-position: center;
+            border-radius: 20px; /* Garante que o fundo siga o border-radius */
+            opacity: 0.5; /* Altera a opacidade do fundo */
+            z-index: 1; /* Coloca o fundo atrás do texto */
+        }
+
+        .divisao > * {
+            position: relative; /* Para que o texto fique acima do pseudo-elemento */
+            z-index: 2; /* Texto acima do fundo */
+        }
+        /*Fim*/
 
     input[type="radio"] { /*Tirar bolinhas de escolha*/
         display: none;
@@ -95,12 +189,40 @@ i.fa-solid {
     /*Media query*/
     /* Telas média */
     @media (min-width: 600px) {
-        
+        /*Imagens de divisões que ficam descentralizadas*/
+        .d1::before {
+            background-position: center;
+        }
+        /*Fim*/
     }
     
     /* Media query para telas grandes */
     @media (min-width: 900px) {
-        
+        .divisao {
+            width: calc(33.33% - 10px); /* 3 divisões por linha */
+        }
+    }
+
+    /* Media query para telas pequenas */
+    @media (max-width: 599px) {
+        .divisao {
+            width: calc(50% - 10px); /* 2 divisões por linha */
+            height: 150px;
+            font-size: 20px;
+        }
+        /*Imagens de divisões que ficam descentralizadas*/
+        .d0::before {
+            background-position: center;
+        }
+
+        .d1::before {
+            background-position: center;
+        }
+
+        .d5::before {
+            background-position: center;
+        }
+        /*Fim*/
     }
     /*Fim*/
 
