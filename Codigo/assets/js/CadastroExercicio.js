@@ -4,8 +4,6 @@ function deletarExercicio(index, dia) {
     if (fichaSelecionada && fichaSelecionada.exercicios && fichaSelecionada.exercicios[dia]) {
         if (index > -1 && index < fichaSelecionada.exercicios[dia].length) {
             fichaSelecionada.exercicios[dia].splice(index, 1);
-            
-            // Atualiza o localStorage apenas com o array de fichas
             const fichas = JSON.parse(localStorage.getItem('fichas')) || [];
             const indiceFicha = fichas.findIndex(ficha => ficha.nome === fichaSelecionada.nome);
             if (indiceFicha > -1) {
@@ -68,7 +66,7 @@ function showExercises(){
         });
         campoFicha.value = fichaSelecionada.nome;
     } else {
-        window.location.href = 'cadastro_ficha.html';
+        window.location.href = 'CadastroFicha.html';
     }
 }
 
@@ -77,7 +75,7 @@ document.addEventListener('DOMContentLoaded', function() {
     addExerciseBtns.forEach(btn => {
         btn.onclick = function() {
             localStorage.setItem("selectedDay", this.getAttribute("data-dia"));
-            window.location.href = 'SelecaoExercInicial.html';
+            window.location.href = 'SelecaoExercicio.html';
         }
     });
 });
@@ -86,7 +84,7 @@ function carregarFicha(nomeFicha){
     const fichas = JSON.parse(localStorage.getItem('fichas')) || [];
     fichaSelecionada = fichas.find(ficha => ficha.nome === nomeFicha);
     if(!fichaSelecionada)
-        window.location.href = 'cadastro_ficha.html';
+        window.location.href = 'CadastroFicha.html';
     showExercises();
 }
 
