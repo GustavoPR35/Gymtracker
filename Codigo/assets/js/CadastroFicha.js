@@ -23,7 +23,7 @@ function displayFichas() {
                 fichaInfo.classList.add("ficha-info-btn");
                 fichaInfo.addEventListener('click', function() {
                     localStorage.setItem('fichaSelecionada', `${ficha.nome}`);
-                    window.location.href = 'cadastro_exercicios.html';
+                    window.location.href = 'CadastroExercicio.html';
                 })
                 fichaDelete.innerHTML += `<i class="fa-solid fa-trash"></i>`;
                 fichaDelete.classList.add("ficha-delete-btn");
