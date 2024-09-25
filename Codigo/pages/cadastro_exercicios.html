@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Gymtracker - Cadastro de Exercícios</title>
-    <link rel="stylesheet" href="../assets/css/cadastro_ficha.css">
+    <link rel="stylesheet" href="../assets/css/cadastro_exercicio.css">
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap');
     </style>
@@ -34,51 +34,76 @@
 
     <main>
         <section>
-            <form id="workout-form">
-                <h2>Cadastro de Ficha</h2>
-                <label for="workout-name">Nome da Ficha:</label>
-                <input type="text" id="workout-name" placeholder="Ex: Ficha A" required>
+            <div id="ficha-selecionada">
+                <h1>Ficha selecionada:</h1>
+                <input type="text" id="nome-ficha-input" value="">
+            </div>
+            <div id="lista-exercicios">
+                <div id="segunda">
+                    <h1>Segunda-feira:</h1>
+                    <div class="exercicios-list"></div>
+                    <button class="add-exercicio-btn" data-dia="segunda">Adicionar Exercício</button>
+                </div>
+                <div id="terca">
+                    <h1>Terça-feira:</h1>
+                    <div class="exercicios-list"></div>
+                    <button class="add-exercicio-btn" data-dia="terca">Adicionar Exercício</button>
+                </div>
+                <div id="quarta">
+                    <h1>Quarta-feira:</h1>
+                    <div class="exercicios-list"></div>
+                    <button class="add-exercicio-btn" data-dia="quarta">Adicionar Exercício</button>
+                </div>
+                <div id="quinta">
+                    <h1>Quinta-feira:</h1>
+                    <div class="exercicios-list"></div>
+                    <button class="add-exercicio-btn" data-dia="quinta">Adicionar Exercício</button>
+                </div>
+                <div id="sexta">
+                    <h1>Sexta-feira:</h1>
+                    <div class="exercicios-list"></div>
+                    <button class="add-exercicio-btn" data-dia="sexta">Adicionar Exercício</button>
+                </div>
+                <div id="sabado">
+                    <h1>Sábado:</h1>
+                    <div class="exercicios-list"></div>
+                    <button class="add-exercicio-btn" data-dia="sabado">Adicionar Exercício</button>
+                </div>
+                <div id="domingo">
+                    <h1>Domingo:</h1>
+                    <div class="exercicios-list"></div>
+                    <button class="add-exercicio-btn" data-dia="domingo">Adicionar Exercício</button>
+                </div>
+            </div>
+            <div id="exercise-modal" class="modal">
+                <div class="modal-content">
+                    <span class="close-btn">&times;</span>
+                    <form id="exercise-form">
+                        <h2>Adicionar Exercício</h2>
+                        <label for="exercise-category">Categoria:</label>
+                        <select id="exercise-category" required>
+                            <option value="">Selecione a categoria</option>
+                            <option value="perna">Perna</option>
+                            <option value="braço">Braço</option>
+                            <option value="costa">Costa</option>
+                        </select>
+            
+                        <label for="exercise-name">Nome do Exercício:</label>
+                        <input type="text" id="exercise-name" placeholder="Ex: Agachamento" required>
+            
+                        <label for="exercise-weight">Peso (kg):</label>
+                        <input type="number" id="exercise-weight" placeholder="Ex: 50" required>
+            
+                        <label for="exercise-reps">Repetições:</label>
+                        <input type="text" id="exercise-reps" placeholder="Ex: 4x12">
 
-                <label for="workout-day">Dia da Semana:</label>
-                <select id="workout-day" required>
-                    <option value="">Selecione o dia</option>
-                    <option value="segunda">Segunda</option>
-                    <option value="terca">Terça</option>
-                    <option value="quarta">Quarta</option>
-                    <option value="quinta">Quinta</option>
-                    <option value="sexta">Sexta</option>
-                    <option value="sabado">Sábado</option>
-                    <option value="domingo">Domingo</option>
-                </select>
-
-                <h2>Cadastro de Exercício</h3>
-                <label for="exercise-category">Categoria:</label>
-                <select id="exercise-category" required>
-                    <option value="">Selecione a categoria</option>
-                    <option value="perna">Perna</option>
-                    <option value="braço">Braço</option>
-                    <option value="costa">Costa</option>
-                </select>
-
-                <label for="exercise-name">Nome do Exercício:</label>
-                <input type="text" id="exercise-name" placeholder="Ex: Agachamento" required>
-
-                <label for="exercise-weight">Peso (kg):</label>
-                <input type="number" id="exercise-weight" placeholder="Ex: 50" required>
-
-                <label for="exercise-notes">Observações:</label>
-                <input type="text" id="exercise-notes" placeholder="Opcional">
-
-                <button type="button" id="add-exercise-btn">Adicionar Exercício</button>
-
-                <h4>Exercícios Adicionados:</h4>
-                <ul id="added-exercises-list">
-                    <li id="no-exercise-placeholder">Nenhum exercício adicionado.</li>
-                </ul>
-
-                <button type="submit">Salvar Ficha</button>
-                <button onclick="window.location.href='tela_inicial.html';" class="btn"> Voltar</button>
-            </form>
+                        <label for="exercise-notes">Observações:</label>
+                        <input type="text" id="exercise-notes" placeholder="Opcional">
+            
+                        <button type="submit" id="save-exercise-btn">Salvar Exercício</button>
+                    </form>
+                </div>
+            </div>            
         </section>
     </main>
 
@@ -86,7 +111,7 @@
         GymTracker © 2024
     </footer>
 
-    <script src="../assets/js/cadastro_ficha.js"></script>
+    <script src="../assets/js/cadastro_exercicios.js"></script>
     <script src="../assets/js/navegacao.js"></script>
 </body>
 </html>
