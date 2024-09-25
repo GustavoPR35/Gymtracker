@@ -1,0 +1,104 @@
+:root {
+    --laranja-gt: #ff6600;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background-color: #1a1a1a;
+    margin: 0px;
+    color: white;
+}
+
+.topo-voltar {
+    background-color: #ff6600;
+    border-bottom: solid;
+    border-color: white;
+    box-sizing: border-box;
+    padding: 10px;
+    position: sticky;
+    top: 0;
+    width: 100%; /* Largura total */
+    z-index: 1; /* Garante que fique acima do restante */
+
+    /*Só pra deixar o ícone na parte direita*/
+    display: flex;
+    justify-content: flex-end; /*flex-end pro flex direction começar do fim*/
+}
+
+
+i.fa-solid {
+    color: white;
+}
+
+.container h2 {
+    font-weight: bold;
+    text-align: center;
+}
+
+.container {
+    padding-left: 20px;
+    padding-right: 20px;
+}
+
+/*Início container com os exercícios*/
+
+.exercicios {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    border-top: solid;
+    border-bottom: solid;
+    border-color: #616161;
+
+    padding-top: 20px;
+    padding-bottom: 20px;
+}
+
+.exercicios input[type=radio] {
+    display: none;
+}
+
+    /*Início exercícios individuais*/
+
+    .exercicios .exercicio {
+        border: solid;
+        border-color: var(--laranja-gt);
+        border-width: 3px;
+        border-radius: 20px;
+
+        background-color: #3d3d3d;
+
+        box-sizing: border-box;
+        width: 100%;
+
+        margin: 5px;
+        padding: 15px;
+
+        text-align: center;
+    }
+
+    /*Fim*/
+
+    /*Media query*/
+
+    /* Telas média */
+    @media (min-width: 600px) {
+
+    }
+
+    /* Media query para telas grandes */
+    @media (min-width: 900px) {
+        .exercicios .exercicio {
+            width: 50%;
+        }
+    }
+
+    /* Media query para telas pequenas*/
+    @media (max-width: 599px) {
+
+    }
+    /*Fim*/
+
+/*Fim*/
