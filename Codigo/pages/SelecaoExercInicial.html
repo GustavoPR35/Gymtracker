@@ -19,6 +19,13 @@
             let arrayExerc = [];
         
                 for(let j = 0; j < 6; j++) {
+                    if (i == 3 && j == 2) {
+                        arrayExerc.push(`SUPER ROSCA INSANA 2`);
+                        continue;
+                    }
+                    if (i == 2 && j == 1) {
+                        arrayExerc.push(`AGACHAMENTO COM ROLO COMPRESSOR SINGLE-DRUM`)
+                    }
                     arrayExerc.push(`Exercicio ${j} da divisão de ${nomes[i]}`);
                 }
                 

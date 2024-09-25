@@ -87,8 +87,31 @@ function listarFichas() {
     }
 }
 
+// Função para habilitar/desabilitar o botão com base nos radios selecionados
+function toggleButtonState() {
+    const radios = document.querySelectorAll('input[name="id-ficha"]');
+    const confirmButton = document.getElementById('btn-confirmar');
+    const editButton = document.getElementById('btn-editar-ficha')
+    
+    // Verifica se algum radio está selecionado
+    const isChecked = Array.from(radios).some(radio => radio.checked);
+    
+    // Habilita o botão se um radio for selecionado
+    confirmButton.disabled = !isChecked;
+    editButton.disabled = !isChecked;
+}
+
 function init() {
     listarFichas();
+
+    // Garantir que os botões estejam desabilitados quando carregar a página
+    toggleButtonState();
+
+    // Adiciona um event listener a todos os radios
+    const radios = document.querySelectorAll('input[name="id-ficha"]');
+    radios.forEach(radio => {
+        radio.addEventListener('change', toggleButtonState);
+    });
 }
 
 window.onload = init;

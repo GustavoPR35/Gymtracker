@@ -16,35 +16,43 @@
         <a href=""><i class="fa-solid fa-right-from-bracket fa-2x"></i></a>
     </div>
     <div class="container">
-        <h2 id="div-titulo">Exercícios para <span>aaaa</span></h2>
-        <form method="GET">
-            <div class="exercicios">
-                <label class="exercicio">
-                    <input type="radio" name="exercicio" value="0" onchange="this.form.submit()">
-                    <span>Exercício 1</span>
-                </label>
-                <label class="exercicio">
-                    <input type="radio" name="exercicio" value="1" onchange="this.form.submit()">
-                    <span>Exercício 2</span>
-                </label>
-                <label class="exercicio">
-                    <input type="radio" name="exercicio" value="2" onchange="this.form.submit()">
-                    <span>Exercício 3</span>
-                </label>
-                <label class="exercicio">
-                    <input type="radio" name="exercicio" value="3" onchange="this.form.submit()">
-                    <span>Exercício 4</span>
-                </label>
-                <label class="exercicio">
-                    <input type="radio" name="exercicio" value="4" onchange="this.form.submit()">
-                    <span>Exercício 5</span>
-                </label>
-                <label class="exercicio">
-                    <input type="radio" name="exercicio" value="5" onchange="this.form.submit()">
-                    <span>Exercício 6</span>
-                </label>
-            </div>
-        </form>
+        <div class="container-exercicios">
+            <h2 id="div-titulo">Selecione exercícios</h2>
+            <form method="GET" action="ficha.html">
+                <div class="exercicios">
+                    <label class="exercicio">
+                        <input type="checkbox" name="exercicios" value="0">
+                        <span>Exercício 1</span>
+                    </label>
+                    <label class="exercicio">
+                        <input type="checkbox" name="exercicios" value="1">
+                        <span>Exercício 2</span>
+                    </label>
+                    <label class="exercicio">
+                        <input type="checkbox" name="exercicios" value="2">
+                        <span>Exercício 3</span>
+                    </label>
+                    <label class="exercicio">
+                        <input type="checkbox" name="exercicios" value="3">
+                        <span>Exercício 4</span>
+                    </label>
+                    <label class="exercicio">
+                        <input type="checkbox" name="exercicios" value="4">
+                        <span>Exercício 5</span>
+                    </label>
+                    <label class="exercicio">
+                        <input type="checkbox" name="exercicios" value="5">
+                        <span>Exercício 6</span>
+                    </label>
+                </div>
+
+                <div class="container-btn">
+                    <div class="btn-exercs">
+                        <input type="submit" value="Adicionar" id="btn-confirmar">
+                    </div>
+                </div>
+            </form>
+        </div>
     </div>
 </body>
 </html>
