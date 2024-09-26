@@ -28,7 +28,7 @@ function criarDieta() {
     else {
         codDieta = 0;
     }
-    let nomeDieta = document.getElementById('tst-nome-dieta').value;
+    let nomeDieta = document.getElementById('tst-nome-dieta').value.trim();
 
     let dieta = {
         "id": codDieta,

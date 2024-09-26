@@ -1,11 +1,11 @@
 function criarListaDeFichas() {
     let fichas = [];
-    localStorage.setItem('testes', JSON.stringify(fichas));
+    localStorage.setItem('fichas', JSON.stringify(fichas));
     listarFichas();
 }
 
 function criarFicha() {
-    let fichas = JSON.parse(localStorage.getItem('testes')) || [];
+    let fichas = JSON.parse(localStorage.getItem('fichas')) || [];
 
     var codFicha;
     if (fichas.length > 0) {
@@ -14,7 +14,7 @@ function criarFicha() {
     else {
         codFicha = 0;
     }
-    let nomeFicha = document.getElementById("tst-nome-ficha").value;
+    let nomeFicha = document.getElementById("tst-nome-ficha").value.trim();
 
     let ficha = {
         "id": codFicha,
@@ -25,13 +25,13 @@ function criarFicha() {
     for(let i = 0; i < fichas.length; i++) {
         console.log(fichas[i]);
     }
-    localStorage.setItem('testes', JSON.stringify(fichas));
+    localStorage.setItem('fichas', JSON.stringify(fichas));
     listarFichas();
 }
 
 function listarFichas() {
     //Pegar o array de fichas do localStorage
-    let fichas = JSON.parse(localStorage.getItem('testes')) || [];
+    let fichas = JSON.parse(localStorage.getItem('fichas')) || [];
 
     //Pegar o div que vai ter as fichas
     //getElementsByClassName retorna uma coleção de elementos, por isso é preciso acessar na posição 0.
