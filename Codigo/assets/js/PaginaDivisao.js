@@ -5,7 +5,7 @@ function getQueryParam(param) {
 }
 
 function carregarListaExercicios() {
-    // Pegas o array com as divisões
+    // Pega o array com as divisões
     let divisoes = JSON.parse(localStorage.getItem('divisoes')) || [];
 
     const divisao = getQueryParam('divisao'); // Pegar o valor da divisão na url
@@ -24,15 +24,11 @@ function carregarListaExercicios() {
             const label = document.createElement('label');
             label.classList.add('exercicio');
 
-            // Cria um input de rádio para o exercício
+            // Cria um input de checkbox para o exercício
             const input = document.createElement('input');
-            input.type = 'radio';
-            input.name = 'exercicio';
+            input.type = 'checkbox';
+            input.name = 'exercicios'; // Mesma chave para todos os checkboxes
             input.value = index; // Define o valor como o índice do exercício
-            input.onchange = () => {
-                // Aqui você pode definir o que acontece ao selecionar um exercício
-                input.form.submit(); // Por exemplo, submeter o formulário
-            };
 
             // Cria um span para o nome do exercício
             const span = document.createElement('span');
@@ -49,14 +45,24 @@ function carregarListaExercicios() {
         console.error('Divisão inválida:', divisao);
         // Aqui você pode adicionar um tratamento de erro, se necessário
     }
+}
 
+// Função para habilitar/desabilitar o botão com base nos checkboxes selecionados
+function toggleButtonState() {
+    const checkboxes = document.querySelectorAll('input[name="exercicios"]');
+    const confirmButton = document.getElementById('btn-confirmar');
+    
+    // Verifica se algum checkbox está selecionado
+    const isChecked = Array.from(checkboxes).some(checkbox => checkbox.checked);
+    
+    // Habilita o botão se pelo menos um checkbox for selecionado
+    confirmButton.disabled = !isChecked;
 }
 
 // Define o action do formulário ao carregar a página
 window.onload = function() {
     const divisao = getQueryParam('divisao');  // Captura o valor da divisao
     const form = document.querySelector('form');
-    console.log(divisao);
     
     // Modifica o action do formulário para incluir a divisão
     form.action = `InfoExercicio.html?divisao=${divisao}`;
@@ -70,4 +76,13 @@ window.onload = function() {
     
     // Chama a função para carregar a lista de exercícios
     carregarListaExercicios();
+
+    // Garantir que os botões estejam desabilitados quando carregar a página
+    toggleButtonState(); // Garante que o botão esteja desabilitado no início
+
+    // Adiciona um event listener a todos os checkboxes
+    const checkboxes = document.querySelectorAll('input[name="exercicios"]');
+    checkboxes.forEach(checkbox => {
+        checkbox.addEventListener('change', toggleButtonState);
+    });
 };
