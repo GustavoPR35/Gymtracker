@@ -21,8 +21,6 @@ function criarFicha() {
         "nome": nomeFicha
     }
 
-    nomeFicha.value = "";
-
     fichas.push(ficha);
     for(let i = 0; i < fichas.length; i++) {
         console.log(fichas[i]);
