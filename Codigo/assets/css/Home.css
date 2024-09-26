@@ -145,7 +145,13 @@ main {
 #date-picker {
     display: flex;
     align-items: center;
-    gap: 1.5rem;
+    justify-content: center;
+    gap: 2.5rem;
+    background-color: #222; 
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 4px rgba(255, 102, 0, 0.4);
 }
 
 #date-picker i {
@@ -161,7 +167,7 @@ main {
     width: 20%;
 }
 
-#user-info, #date-picker, #exercise-schedule {
+#user-info, #exercise-schedule {
     background-color: #222; 
     padding: 15px;
     border-radius: 8px;
@@ -220,15 +226,16 @@ button, #edit-info, #diet-button, #change-schedule, #add-schedule, #voltar-inici
     cursor: pointer;
     border-radius: 5px;
     font-size: 16px;
-    margin-right: 10px;
 }
 
 button:hover, #edit-info:hover, #diet-button:hover, #change-schedule:hover, #add-schedule:hover, #voltar-inicial:hover {
     background-color: #e65c00;
 }
 
-#change-schedule{
-    margin-left: 50px;
+#changeFicha {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
 }
 
 input, select, textarea {

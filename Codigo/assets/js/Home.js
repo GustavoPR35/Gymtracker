@@ -35,6 +35,29 @@ function verificarDiasDeTreino(){
     return diasComTreino;
 }
 
+function displayFichaSelecionada() {
+    const fichas = JSON.parse(localStorage.getItem('fichas')) || [];
+    const divChangeFicha = document.getElementById('changeFicha');
+    const botaoAlterarFicha = document.createElement('button');
+    const nomeFicha = localStorage.getItem('fichaSelecionada');
+    botaoAlterarFicha.innerHTML += `Alterar ficha`;
+    botaoAlterarFicha.setAttribute("id", "change-schedule");
+    botaoAlterarFicha.onclick = function () {
+        window.location.href = 'CadastroFicha.html';
+    }
+    const nomeDaFichaSelecionada = document.createElement('span');
+    if(fichas){
+        const fichaSelecionada = fichas.find(ficha => ficha.nome === nomeFicha) || null;
+        if(fichaSelecionada){
+            nomeDaFichaSelecionada.innerHTML += `Ficha selecionada: ${fichaSelecionada.nome}`;
+        }
+    } else {
+        nomeDaFichaSelecionada.innerHTML += `Nenhuma ficha selecionada.`;
+    }
+    divChangeFicha.appendChild(nomeDaFichaSelecionada);
+    divChangeFicha.appendChild(botaoAlterarFicha);
+}
+
 function displayWorkouts() {
     let data = new Date();
     let diaAtual = data.getDay();
@@ -86,6 +109,7 @@ function displayDayOfWeek(){
 
 document.addEventListener('DOMContentLoaded', displayWorkouts);
 document.addEventListener('DOMContentLoaded', displayIMC);
+document.addEventListener('DOMContentLoaded', displayFichaSelecionada);
 document.addEventListener('DOMContentLoaded', displayDayOfWeek);
 document.addEventListener('DOMContentLoaded', () => {
     const modal = document.getElementById('calendarModal');
