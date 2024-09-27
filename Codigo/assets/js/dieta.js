@@ -1,17 +1,12 @@
 document.addEventListener('DOMContentLoaded', function () {
     function loadSavedData() {
-        const savedCarbs = localStorage.getItem('carbs');
-        const savedProteins = localStorage.getItem('proteins');
-        const savedFats = localStorage.getItem('fats');
+        const dietaId = getParameterByName('id-dieta');
+        const dieta = getDietaById(dietaId);
 
-        if (savedCarbs) {
-            document.getElementById('carbs-value').innerText = savedCarbs + ' g';
-        }
-        if (savedProteins) {
-            document.getElementById('proteins-value').innerText = savedProteins + ' g';
-        }
-        if (savedFats) {
-            document.getElementById('fats-value').innerText = savedFats + ' g';
+        if (dieta) {
+            document.getElementById('carbs-value').innerText = dieta.carboidratos + ' g';
+            document.getElementById('proteins-value').innerText = dieta.proteinas + ' g';
+            document.getElementById('fats-value').innerText = dieta.gordura + ' g';
         }
         updateTotalCalories();
     }
@@ -27,7 +22,9 @@ document.addEventListener('DOMContentLoaded', function () {
         const newValue = document.getElementById(macroId + '-input').value;
         if (newValue !== '') {
             document.getElementById(macroId + '-value').innerText = newValue + ' g';
-            localStorage.setItem(macroId, newValue); 
+
+            // Atualizar valor no objeto de dieta e no localStorage
+            updateDietaMacros(macroId, newValue); 
         }
         document.getElementById(macroId + '-value').style.display = 'block';
         document.getElementById(macroId + '-input').style.display = 'none';
@@ -36,14 +33,33 @@ document.addEventListener('DOMContentLoaded', function () {
         updateTotalCalories();
     }
 
+    function updateDietaMacros(macroId, value) {
+        const dietaId = getParameterByName('id-dieta');
+        let dietas = JSON.parse(localStorage.getItem('dietas')) || [];
+        const dietaIndex = dietas.findIndex(dieta => dieta.id == dietaId);
+
+        if (dietaIndex !== -1) {
+            if (macroId === 'carbs') {
+                dietas[dietaIndex].carboidratos = parseFloat(value);
+            } else if (macroId === 'proteins') {
+                dietas[dietaIndex].proteinas = parseFloat(value);
+            } else if (macroId === 'fats') {
+                dietas[dietaIndex].gordura = parseFloat(value);
+            }
+
+            // Atualizar o localStorage
+            localStorage.setItem('dietas', JSON.stringify(dietas));
+        }
+    }
+
     function updateTotalCalories() {
-        const carbs = parseFloat(localStorage.getItem('carbs')) || 0;
-        const proteins = parseFloat(localStorage.getItem('proteins')) || 0;
-        const fats = parseFloat(localStorage.getItem('fats')) || 0;
+        const dietaId = getParameterByName('id-dieta');
+        const dieta = getDietaById(dietaId);
 
-        const totalCalories = (carbs * 4) + (proteins * 4) + (fats * 9);
-
-        document.querySelector('.total-calories span').innerText = totalCalories + ' kcal';
+        if (dieta) {
+            const totalCalories = (dieta.carboidratos * 4) + (dieta.proteinas * 4) + (dieta.gordura * 9);
+            document.querySelector('.total-calories span').innerText = totalCalories + ' kcal';
+        }
     }
 
     document.querySelectorAll('.edit-icon').forEach(function (icon) {
@@ -61,6 +77,18 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 
     loadSavedData();
+
+    // Função para obter o parâmetro da URL
+    function getParameterByName(name) {
+        const urlParams = new URLSearchParams(window.location.search);
+        return urlParams.get(name);
+    }
+
+    // Função para recuperar a dieta do localStorage
+    function getDietaById(id) {
+        const dietas = JSON.parse(localStorage.getItem('dietas')) || [];
+        return dietas.find(dieta => dieta.id == id); 
+    }
 });
 
 document.addEventListener('DOMContentLoaded', function() {

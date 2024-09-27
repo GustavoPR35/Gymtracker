@@ -89,15 +89,31 @@ function displayWorkouts() {
     }
 }
 
-function displayIMC(){
-    const IMCfield = document.getElementById('user-imc');
-    IMCfield.innerHTML = '';
-    //implementar pegar dados o usuario pelo json
-    let weight = 75; //em kg
-    let height = 1.75 * 1.75 //em m;
-    let IMCCalc = weight/height;
-    IMCfield.innerHTML = IMCCalc.toFixed(2);
-}
+//function displayIMC() {
+//    const peso = document.getElementById('user-weight').textContent.trim();
+//    const altura = document.getElementById('user-height').textContent.trim();
+//
+//    const IMCfield = document.getElementById('user-imc');
+//    IMCfield.innerHTML = ''; 
+//
+//    let weight = parseFloat(peso); // em kg
+//    let height = parseFloat(altura); // em metros
+//
+//    if (isNaN(weight) || isNaN(height)) {
+//        IMCfield.innerHTML = 'Valores inválidos';
+//        return;
+//    }
+//
+//    // Verificar se altura está em metros, por exemplo, 2.05 metros
+//    if (height > 3) { // Considera que uma altura válida não pode ser maior que 3 metros
+//        IMCfield.innerHTML = 'Altura inválida';
+//        return;
+//    }
+//
+//    // Calcular IMC
+//    let IMCCalc = weight / (height * height);
+//    IMCfield.innerHTML = IMCCalc.toFixed(2);
+//}
 
 function displayDayOfWeek(){
     const todayDate = document.getElementById("today-date");
@@ -108,7 +124,7 @@ function displayDayOfWeek(){
 }
 
 document.addEventListener('DOMContentLoaded', displayWorkouts);
-document.addEventListener('DOMContentLoaded', displayIMC);
+//document.addEventListener('DOMContentLoaded', displayIMC);
 document.addEventListener('DOMContentLoaded', displayFichaSelecionada);
 document.addEventListener('DOMContentLoaded', displayDayOfWeek);
 document.addEventListener('DOMContentLoaded', () => {
@@ -180,5 +196,19 @@ document.addEventListener('DOMContentLoaded', () => {
             'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'
         ];
         return months[monthIndex];
+    }
+});
+
+document.addEventListener('DOMContentLoaded', function() {
+    // Verifica se os dados do perfil estão armazenados no localStorage
+    const perfil = JSON.parse(localStorage.getItem('perfil'));
+
+    if (perfil) {
+        // Atualiza o conteúdo da página com os dados do perfil
+        document.getElementById('user-name').textContent = perfil.nome;
+        document.getElementById('user-weight').textContent = perfil.peso + ' kg';
+        document.getElementById('user-height').textContent = perfil.altura + ' m';
+        document.getElementById('user-age').textContent = perfil.idade + ' anos';
+        document.getElementById('user-imc').textContent = perfil.imc
     }
 });
