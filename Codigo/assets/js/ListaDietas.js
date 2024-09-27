@@ -102,7 +102,7 @@ function listarDietas() {
         if (selectedDiet) {
             const dietaId = selectedDiet.value; // Obter o ID da dieta
             // Redirecionar para a nova página com o ID na URL
-            window.location.href = `dieta.html?id-dieta=${dietaId}`;
+            window.location.href = `Dieta.html?id-dieta=${dietaId}`;
         } else {
             alert("Por favor, selecione uma dieta."); // Avisar se nenhuma dieta foi selecionada
         }
