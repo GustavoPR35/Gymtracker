@@ -15,9 +15,16 @@
     <div class="topo-voltar">
         <a href=""><i class="fa-solid fa-right-from-bracket fa-2x"></i></a>
     </div>
+    <div id="container-criar-dieta">
+        <div class="criacao-aux">
+            <label for="tst-nome-dieta">Nome da dieta:</label><span id="fechar-criacao">&times</span>
+        </div>
+        <input type="text" id="tst-nome-dieta"><br>
+        <button id="btn-tst-criar-dietas" onclick="criarDieta()">Confirmar</button><br>
+    </div>
     <div class="container-dietas">
         <div class="subcontainer-dietas">
-            <h2>Suas dietas:</h2>
+            <h2>Minhas dietas:</h2>
             <form action="">
                 <div class="lista-dietas">
                     <label class="dieta" for="1">
@@ -50,15 +57,15 @@
                     <div class="btn-dietas">
                         <input type="submit" value="Visualizar dieta" id="btn-visualizar-dieta">
                     </div>
+                    <div class="btn-abrir-criacao">
+                        <button id="btn-abrir-criacao" type="button" onclick="abrirCriacaoDieta()">Criar dieta</button>
+                    </div>
                 </div>
             </form>
         </div>
     </div>
         <div class="teste">
             <button id="tst-criar-array-dietas" onclick="criarLSdietas()">Criar array de dietas</button><br>
-            <button id="btn-tst-criar-dietas" onclick="criarDieta()">Criar dieta</button><br>
-            <label for="tst-nome-dieta">Nome da dieta:</label>
-            <input type="text" id="tst-nome-dieta"><br>
         </div>
 </body>
 </html>
