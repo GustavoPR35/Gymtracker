@@ -9,7 +9,7 @@ body {
     background-color: #1a1a1a;
     color: #fff;
     padding-bottom: 60px; 
-    margin: 0 10px;
+    margin: 0;
 }
 
 header {
@@ -41,6 +41,7 @@ h1 {
 
 main {
     padding: 20px 0;
+    margin: 0px 10px;
 }
 
 #diet-info {

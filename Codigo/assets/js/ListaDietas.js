@@ -39,7 +39,10 @@ function criarDieta() {
         "id": codDieta,
         "nome": nomeDieta,
         "objetivo": "",
-        "data_criacao": dataFormatada
+        "data_criacao": dataFormatada,
+        "carboidratos": 0,
+        "proteinas": 0,
+        "gordura": 0
     };
 
     // Adicionar a dieta ao array e atualizar o localStorage
