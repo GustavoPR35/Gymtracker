@@ -107,7 +107,7 @@ main {
 #scan-label {
     display: block;
     background-color: #ff6600;
-    color: #000;
+    color: white;
     border: none;
     padding: 12px;
     margin-top: 20px;
