@@ -174,16 +174,23 @@ main {
 }
 
 #loaded-ficha {
-    display: flex;
+    border: solid;
+    border-color: #ff6600;
+    border-width: 3px;
+    border-radius: 5px;
+    background: rgb(110,110,110);
+    background: linear-gradient(180deg, rgb(116, 116, 116) 0%, rgba(82,82,82,1) 100%);
+    padding: 10px;
     margin-top: 10px;
     margin-bottom: 10px;
-    background-color: #222;
-    padding: 20px;
-    border-radius: 8px;
-    box-shadow: 0 2px 4px rgba(255, 102, 0, 0.4);
-    color: #ff6600;
-    justify-content: space-between;
-    align-items: center;
+    text-align: center;
+    color: white;
+    cursor: pointer;
+}
+
+#loaded-ficha:hover {
+    font-weight: 1000;
+    color: white;
 }
 
 .ficha-buttons{

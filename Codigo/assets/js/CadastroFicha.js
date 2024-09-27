@@ -16,26 +16,16 @@ function displayFichas() {
         fichas.forEach((ficha, index) => {
                 const nomeFicha = document.createElement('span');
                 const fichaButtons = document.createElement('span');
-                const fichaInfo = document.createElement('span');
-                const fichaDelete = document.createElement('span');
                 nomeFicha.innerHTML += `${ficha.nome}`;
-                fichaInfo.innerHTML += `<i class="fa-solid fa-circle-info"></i>`;
-                fichaInfo.classList.add("ficha-info-btn");
-                fichaInfo.addEventListener('click', function() {
-                    localStorage.setItem('fichaSelecionada', `${ficha.nome}`);
-                    window.location.href = 'CadastroExercicio.html';
-                })
-                fichaDelete.innerHTML += `<i class="fa-solid fa-trash"></i>`;
-                fichaDelete.classList.add("ficha-delete-btn");
-                fichaDelete.addEventListener('click', function() {
-                    deletarFicha(index);
-                });
+                nomeFicha.classList.add("nome-da-ficha");
                 fichaButtons.classList.add("ficha-buttons");
                 const fichaDiv = document.createElement('div');
                 fichaDiv.setAttribute("id", "loaded-ficha");
+                fichaDiv.addEventListener('click', function() {
+                    localStorage.setItem('fichaSelecionada', `${ficha.nome}`);
+                    window.location.href = 'CadastroExercicio.html';
+                })
                 fichaDiv.appendChild(nomeFicha);
-                fichaButtons.appendChild(fichaInfo);
-                fichaButtons.appendChild(fichaDelete);
                 fichaDiv.appendChild(fichaButtons)
                 fichasList.appendChild(fichaDiv);
         });
