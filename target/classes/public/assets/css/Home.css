@@ -1,0 +1,387 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Roboto", sans-serif;
+    margin: 0;
+    padding: 0;
+    color: white;
+    box-sizing: border-box;
+    overflow-x: hidden;
+    background-color: #1a1a1a;
+}
+
+img.logo {
+    margin-left: 20px;
+}
+
+nav.navbar {
+    background-color: #2c2c2c;
+    box-shadow: 0 1px 2px #ff6600;
+    color: #fff;
+    padding: 10px 0;
+    top: 0;
+    transition: all 0.3 ease-in-out;
+}
+
+div.container-nav {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    transition: all 0.3 ease-in-out;
+    justify-content: space-between;
+    height: 6vh;
+}
+
+.nav-links {
+    display: flex;
+    list-style-type: none;
+    align-items: center;
+}
+
+.nav-links li {
+    margin: 40px;
+}
+
+.nav-links li a {
+    display: inline-block;
+    color: #fff;
+    font-size: x-large;
+    text-decoration: none;
+    opacity: 0.6;
+    transition: all 0.3s ease;
+}
+
+.nav-links li a:hover {
+    text-decoration: underline;
+    transform: scale(1.3);
+    text-underline-offset: 10px;
+    opacity: 1;
+}
+
+h1 {
+    margin: 0;
+}
+
+main {
+    margin: 10px;
+}
+
+#date-picker {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2.5rem;
+    background-color: rgb(90, 90, 110);
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+#date-picker i {
+    font-size: xx-large;
+}
+
+#date-picker span {
+    font-weight: bold;
+}
+
+#selected-date {
+    width: 20%;
+}
+
+#user-info, #exercise-schedule {
+    background-color: #222; 
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+#user-details h2, #exercise-list h3 {
+    margin-bottom: 10px;
+    color: #ff6600; 
+}
+
+#exercise-list h3 {
+    margin-top: 15px;
+    margin-bottom: 15px;
+}
+
+#exercise {
+    display: flex;
+    flex-wrap: wrap;
+    vertical-align: middle;
+    gap: 2.5rem;
+    background-color: #222;
+    padding: 10px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(255, 102, 0, 0.4); 
+    color: #ff6600;
+    width: 100%;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#exercise i {
+    cursor: pointer;
+    font-size: x-large;
+}
+
+#no-exercise-placeholder {
+    color: #666;
+    text-align: center;
+}
+
+#datas {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: wrap;
+    text-align: center;
+}
+
+button, #edit-info, #diet-button, #change-schedule, #add-schedule, #voltar-inicial {
+    background-color: #ff6600;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    cursor: pointer;
+    border-radius: 5px;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+#new-schedule {
+    display: flex;
+    justify-content: center;
+}
+
+#changeFicha {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+input, select, textarea {
+    background-color: #333;
+    color: #fff;
+    border: 1px solid #ff6f00; 
+    padding: 10px;
+    width: 100%;
+    margin-bottom: 10px;
+    border-radius: 5px;
+}
+
+footer {
+    text-align: center;
+    padding: 10px;
+    background-color: #000;
+    position: fixed;
+    width: 100%;
+    bottom: 0;
+    color: #ff6600;
+}
+
+/* MODAL CALENDARIO */
+
+#calendario-da-silva {
+    cursor: pointer;
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 999;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.4);
+}
+
+.modal-content {
+    background-color: #222;
+    margin: 10% auto;
+    padding: 20px;
+    border: 1px solid #888;
+    width: 300px;
+    border-radius: 10px;
+}
+
+.close {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.close:hover,
+.close:focus {
+    color: black;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.calendar-days {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    text-align: center;
+    font-weight: bold;
+}
+
+.calendar-dates {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    text-align: center;
+    margin-top: 10px;
+}
+
+.calendar-dates div {
+    padding: 10px;
+}
+
+.day-div:hover{
+    background-color: #ddd;
+    border-radius: 70%;
+    cursor: pointer;
+}
+
+.treino-dia {
+    background-color: rgba(255, 102, 0, 0.3);
+    border-radius: 50%;
+}
+
+/* ALTERAÇÕES NOVAS */
+#aux-user-info {
+    justify-content: center;
+    display: flex;
+    gap: 0.5rem;
+
+    margin-bottom: 0.5rem;
+}
+
+#aux-user-info .user-presentation,
+#aux-user-info .user-personalInfo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 1; /* Distribui o espaço de forma igualitária */
+    min-width: 0; /* Garante que os elementos possam encolher */
+
+    border-radius: 10px;
+
+    padding: 20px;
+}
+
+.user-presentation {
+    background-color:#ff6f00;
+}
+.user-personalInfo {
+    background-color: rgb(65, 65, 175);
+}
+
+#aux-user-info .user-personalInfo {
+    flex-direction: column;
+    gap: 0.5rem;
+
+    color: white;
+    font-weight: bold;
+    font-size: large;
+}
+
+#user-aux-imc {
+    background-color: rgb(96, 96, 209);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: white;
+    font-weight: bold;
+    font-size: large;
+
+    border-radius: 5px;
+    
+    margin-bottom: 0.5rem;
+    padding: 15px;
+}
+
+#btns-user-info {
+    display: flex;
+    gap: 0.5rem;
+    justify-content: center;
+    align-items: center;
+
+    color: white;
+}
+
+#btns-user-info button {
+    width: 50%;
+    flex-grow: 1;
+}
+
+#btns-user-info #diet-button {
+    background-color: rgb(65, 65, 175);
+}
+#diet-button:hover {
+    background-color: rgb(52, 52, 143);
+}
+
+#btns-user-info #edit-info {
+    background-color: #ff6f00;
+}
+
+/* Estilo para a barra de navegação fixa na parte inferior */
+
+#bottom-nav {
+    display: none;
+}
+
+/* Tela de celular */
+@media (max-width: 768px) {
+
+    header {
+        display: none;
+    }
+
+    #bottom-nav {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+
+        background-color: #ff6600;
+
+        display: flex;
+        justify-content: space-around;
+        align-items: center;
+
+        padding: 0.5rem 0;
+    }
+
+    #bottom-nav a {
+        color: white;
+    }
+
+    #bottom-nav a:hover {
+        text-decoration: underline;
+    }
+
+}
+/* FIM */

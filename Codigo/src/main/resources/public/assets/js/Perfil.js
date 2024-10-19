@@ -1,26 +1,36 @@
-document.addEventListener('DOMContentLoaded', function() {
-    document.getElementById('form-cadastro').addEventListener('submit', function(event) {
-        event.preventDefault(); // Evita o envio padrão do formulário
+async function atualizarDadosUsuario(event) {
+    event.preventDefault(); // Evita o envio do formulário
 
-        // Pega os valores do formulário
-        const nome = document.getElementById('nome-cadastro').value;
-        const peso = document.getElementById('peso-cadastro').value;
-        const altura = document.getElementById('altura-cadastro').value;
-        const idade = document.getElementById('idade-cadastro').value;
+    const updateForm = document.getElementById('form-cadastro');
+    const formData = new FormData(updateForm);
 
-        // Cria um objeto com os dados do perfil
-        const perfil = {
-            nome: nome,
-            peso: peso,
-            altura: altura,
-            idade: idade,
-            imc: (peso/(altura*altura)).toFixed(2)
-        };
+    // Pega o ID do usuário armazenado no localStorage
+    const usuarioLogado = JSON.parse(localStorage.getItem('usuarioLogado'));
+    if (usuarioLogado && usuarioLogado.id) {
+        formData.append('id', usuarioLogado.id); // Adiciona o ID ao FormData
+    }
 
-        // Salva os dados do perfil no localStorage
-        localStorage.setItem('perfil', JSON.stringify(perfil));
+    const userData = new URLSearchParams(formData);
 
-        // Redireciona para a página Home.html (ou outra página desejada)
-        window.location.href = 'Home.html';
-    });
-});
+    try {
+        const response = await fetch('/usuario/update', {
+            method: 'POST',
+            body: userData
+        });
+        
+        if (response.ok) {
+            const usuario = await response.json();
+            armazenarUsuarioLogado(usuario);
+            window.location.href = '/pages/Home.html';
+        } else {
+            const result = await response.json();
+            document.getElementById('mensagem-aviso').innerText = result.mensagem;
+        }
+    } catch (error) {
+        document.getElementById('mensagem-aviso').innerText = 'Erro ao atualizar usuário: ' + error.message;
+    }
+}
+
+function armazenarUsuarioLogado(usuario) {
+    localStorage.setItem('usuarioLogado', JSON.stringify(usuario));
+}

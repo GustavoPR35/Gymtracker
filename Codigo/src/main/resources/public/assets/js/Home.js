@@ -47,7 +47,7 @@ function displayFichaSelecionada() {
     const divChangeFicha = document.getElementById('changeFicha');
     const botaoAlterarFicha = document.createElement('button');
     const nomeFicha = localStorage.getItem('fichaSelecionada');
-    botaoAlterarFicha.innerHTML += `Alterar ficha`;
+    botaoAlterarFicha.innerHTML += `Alterar ficha exibida`;
     botaoAlterarFicha.setAttribute("id", "change-schedule");
     botaoAlterarFicha.onclick = function () {
         window.location.href = 'CadastroFicha.html';
@@ -57,6 +57,7 @@ function displayFichaSelecionada() {
         const fichaSelecionada = fichas.find(ficha => ficha.nome === nomeFicha) || null;
         if(fichaSelecionada){
             nomeDaFichaSelecionada.innerHTML += `Ficha selecionada: ${fichaSelecionada.nome}`;
+            nomeDaFichaSelecionada.style.fontWeight = "bold";
         }
     } else {
         nomeDaFichaSelecionada.innerHTML += `Nenhuma ficha selecionada.`;
@@ -89,8 +90,10 @@ function displayWorkouts() {
                 workoutList.appendChild(exercise);
         })} else {
             const noWorkoutPlaceholder = document.createElement('li');
+            noWorkoutPlaceholder.style.listStyleType = "none";
             noWorkoutPlaceholder.id = "no-workout-placeholder";
-            noWorkoutPlaceholder.textContent = "Nenhuma exercício cadastrado para hoje!";
+            noWorkoutPlaceholder.textContent = "Nenhum exercício cadastrado para hoje!";
+            noWorkoutPlaceholder.style.textAlign = "center";
             workoutList.appendChild(noWorkoutPlaceholder);
         }
     }
@@ -208,14 +211,32 @@ document.addEventListener('DOMContentLoaded', () => {
 
 document.addEventListener('DOMContentLoaded', function() {
     // Verifica se os dados do perfil estão armazenados no localStorage
-    const perfil = JSON.parse(localStorage.getItem('perfil'));
+    const perfil = JSON.parse(localStorage.getItem('usuarioLogado'));
 
     if (perfil) {
+        //const idade = calcularIdade(new Date(perfil.dataNascimento));
+        const imc = calcularIMC(perfil.peso, perfil.altura);
+        const primeiroNome = perfil.nome.split(' ')[0];
+
         // Atualiza o conteúdo da página com os dados do perfil
-        document.getElementById('user-name').textContent = perfil.nome;
-        document.getElementById('user-weight').textContent = perfil.peso + ' kg';
+        document.getElementById('user-name').textContent = primeiroNome;
         document.getElementById('user-height').textContent = perfil.altura + ' m';
-        document.getElementById('user-age').textContent = perfil.idade + ' anos';
-        document.getElementById('user-imc').textContent = perfil.imc
+        document.getElementById('user-weight').textContent = perfil.peso + ' kg';
+        //document.getElementById('user-age').textContent = idade + ' anos';
+        document.getElementById('user-imc').textContent = imc.toFixed(2);
     }
 });
+
+function calcularIdade(dataNascimento) {
+    const hoje = new Date();
+    let idade = hoje.getFullYear() - dataNascimento.getFullYear();
+    const mes = hoje.getMonth() - dataNascimento.getMonth();
+    if (mes < 0 || (mes === 0 && hoje.getDate() < dataNascimento.getDate())) {
+        idade--;
+    }
+    return idade;
+}
+
+function calcularIMC(peso, altura) {
+    return peso / (altura * altura);
+}
