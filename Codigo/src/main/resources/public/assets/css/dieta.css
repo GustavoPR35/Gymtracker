@@ -211,11 +211,7 @@ footer {
 
 /* Tela de celular */
 @media (max-width: 768px) {
-
-    header {
-        display: none;
-    }
-
+    
     #bottom-nav {
         position: fixed;
         bottom: 0;
