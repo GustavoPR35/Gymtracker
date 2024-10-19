@@ -15,31 +15,40 @@
     <header>
         <nav class="navbar">
             <div class="container-nav">
-                <img src="../assets/images/LogoGymTracker.png" alt="logo" class="logo" style="width: 128px; height: 128px;" draggable="false">
-                <div class="mobile-menu">
-                    <div class="line1"></div>
-                    <div class="line2"></div>
-                    <div class="line3"></div>
+                <img src="../assets/images/LogoGymTracker.png" alt="logo" class="logo" style="width: 90px; height: 90px;" draggable="false">
+                <div id="nav-links">
+                    <div id="nav-links-links">
+                        <ul class="nav-links">
+                            <li><a href="Home.html"><i class="fa-solid fa-house"></i></a></li>
+                            <li><a href="CadastroFicha.html"><i class="fa-solid fa-dumbbell"></i></a></li>
+                            <li><a href="Dieta.html"><i class="fa-solid fa-burger"></i></a></li>
+                            <li><a href="Perfil.html"><i class="fa-solid fa-user"></i></a></li>
+                        </ul>
+                    </div>
                 </div>
-                <ul class="nav-links">
-                    <li><a href="Home.html"><i class="fa-solid fa-house"></i></a></li>
-                    <li><a href="CadastroFicha.html"><i class="fa-solid fa-dumbbell"></i></a></li>
-                    <li><a href="SelecaoDieta.html"><i class="fa-solid fa-burger"></i></a></li>
-                    <li><a href="Perfil.html"><i class="fa-solid fa-user"></i></a></li>
-                </ul>
             </div>
         </nav>
     </header>
     <main>
         <section id="user-info">
             <div id="user-details">
-                <h2><i class="bi bi-person"></i> Nome: <span id="user-name">Fulano</span></h2>
-                <p>Peso: <span id="user-weight">75 kg</span></p>
-                <p>Altura: <span id="user-height">1.75 m</span></p>
-                <p>Idade: <span id="user-age">28 anos</span></p>
-                <p>IMC: <span id="user-imc"></span></p>
-                <button id="edit-info" onclick="window.location.href='Perfil.html'"><i class="bi bi-pencil"></i> Alterar info</button>
-                <button id="diet-button" onclick="window.location.href='SelecaoDieta.html'"><i class="fas fa-apple-alt"></i> Dieta</button>
+                <div id="aux-user-info">
+                    <div class="user-presentation">
+                        <h3>Olá, <span id="user-name">Fulano</span>!</h3>
+                    </div>
+                    <div class="user-personalInfo">
+                        <p><span id="user-weight">75 kg</span></p>
+                        <p><span id="user-height">1.75 m</span></p>
+                    </div>
+                </div>
+                <div id="user-aux-imc">
+                    <p>IMC: <span id="user-imc"></span></p>
+                </div>
+                <!--<p>Idade: <span id="user-age">28 anos</span></p>-->
+                <div id="btns-user-info">
+                    <button id="edit-info" onclick="window.location.href='Perfil.html'"><i class="fa-solid fa-pencil"></i> Modificar</button>
+                    <button id="diet-button" onclick="window.location.href='SelecaoDieta.html'"><i class="fas fa-apple-alt"></i> Dieta</button>
+                </div>
             </div>
         </section>
         <section id="exercise-schedule">
@@ -49,6 +58,9 @@
                     <span id="day-of-week"></span>
                 </div>
                 <i id="calendario-da-silva" class="fa-solid fa-calendar"></i>
+            </div>
+            
+            <div>
                 <div id="changeFicha">
                 </div>
             </div>
@@ -85,10 +97,13 @@
             </div>
         </div>
     </div>
+    <!-- Barra de navegação fixa na parte inferior -->
+    <nav id="bottom-nav">
+        <a href="SelecaoDieta.html" class="nav-link"><i class="fas fa-apple-alt"></i></a>
+        <a href="Home.html" class="nav-link"><i class="fas fa-home"></i></a>
+        <a href="CadastroFicha.html" class="nav-link"><i class="fas fa-plus"></i></a>
+    </nav>
     </main>
-    <footer>
-        GymTracker © 2024
-    </footer>
     <script src="../assets/js/Home.js"></script>
     <script src="../assets/js/Navbar.js"></script>
 </body>
