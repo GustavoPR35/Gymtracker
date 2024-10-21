@@ -184,4 +184,8 @@ document.addEventListener('DOMContentLoaded', function() {
     // Executar as funções para atualizar a página
     updateDietaInfo();
     updateDayOfWeek();
+<<<<<<< HEAD
 });
+=======
+});
+>>>>>>> f671fb27031a089c8693405ccba3e92ad870b6ad

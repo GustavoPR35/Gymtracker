@@ -87,6 +87,45 @@ main {
     padding: 10px;
     border-radius: 20px;
     border: 2.5px solid white;
+<<<<<<< HEAD
+<<<<<<< Updated upstream
+=======
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0, 0, 0, 0.4);
+  }
+  
+.modal-content {
+    background-color: #1a1a1a;
+    margin: 15% auto;
+    padding: 20px;
+    border: 1px solid #888;
+    width: 80%;
+}
+
+.close {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.close:hover, .close:focus {
+    color: black;
+    text-decoration: none;
+    cursor: pointer;
+>>>>>>> Stashed changes
+=======
+>>>>>>> f671fb27031a089c8693405ccba3e92ad870b6ad
 }
 
 .modal {
@@ -267,4 +306,8 @@ footer {
         text-decoration: underline;
     }
 
+<<<<<<< HEAD
 }
+=======
+}
+>>>>>>> f671fb27031a089c8693405ccba3e92ad870b6ad
