@@ -1,3 +1,54 @@
+// Carregar os alimentos do banco de dados (por exemplo, via fetch)
+let alimentos = []; // Esta será preenchida com os alimentos
+
+// Função para popular a lista de alimentos
+function carregarAlimentos() {
+  fetch('/alimentos') // Ajuste a URL para onde a lista de alimentos está sendo disponibilizada
+    .then(response => response.json())
+    .then(data => {
+      alimentos = data;
+      atualizarListaAlimentos(alimentos);
+    });
+}
+
+// Atualizar a lista de alimentos no modal
+function atualizarListaAlimentos(alimentos) {
+  const lista = document.getElementById("lista-alimentos");
+  lista.innerHTML = ""; // Limpar a lista atual
+
+  alimentos.forEach(alimento => {
+    const li = document.createElement("li");
+    li.textContent = alimento.nome;
+    li.onclick = () => selecionarAlimento(alimento);
+    lista.appendChild(li);
+  });
+}
+
+// Função para filtrar alimentos
+function filtrarAlimentos() {
+  const query = document.getElementById("pesquisa-alimento").value.toLowerCase();
+  const alimentosFiltrados = alimentos.filter(alimento => alimento.nome.toLowerCase().includes(query));
+  atualizarListaAlimentos(alimentosFiltrados);
+}
+
+// Abre o modal
+function abrirModal() {
+    document.getElementById("modal-alimentos").style.display = "block";
+}
+  
+// Fecha o modal
+function fecharModal() {
+    document.getElementById("modal-alimentos").style.display = "none";
+}
+
+// Fecha o modal ao clicar fora dele
+window.onclick = function(event) {
+    if (event.target == document.getElementById("modal-alimentos")) {
+        fecharModal();
+    }
+}
+
+
 document.addEventListener('DOMContentLoaded', function () {
     function loadSavedData() {
         const dietaId = getParameterByName('id-dieta');
