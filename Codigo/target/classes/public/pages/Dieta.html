@@ -20,6 +20,27 @@
     </header>
 
     <main>
+        <div id="modal-alimentos" class="modal">
+            <div class="modal-content">
+              <span class="close">&times;</span>
+              <h2>Adicionar Alimento</h2>
+              
+              <!-- Input de pesquisa -->
+              <input type="text" id="pesquisa-alimento" placeholder="Pesquisar alimento..." oninput="filtrarAlimentos()">
+              
+              <!-- Lista de alimentos (inicialmente oculta ou com todos os alimentos) -->
+              <ul id="lista-alimentos">
+                <!-- Lista será preenchida dinamicamente -->
+              </ul>
+              
+              <!-- Formulário para adicionar a quantidade -->
+              <div id="form-adicionar-alimento" style="display:none;">
+                <label for="quantidade">Quantidade (em gramas):</label>
+                <input type="number" id="quantidade-gramas" min="1">
+                <button onclick="adicionarAlimentoSelecionado()">Adicionar</button>
+              </div>
+            </div>
+          </div>
         <section id="diet-info">
             <div class="date-picker">
                 <p>Dia da semana</p>
@@ -50,6 +71,7 @@
                 </div>
             </div>
             <button id="scan-label">Escanear Rótulo</button>
+            <button id="add-alimento" onclick="abrirModal()">Adicionar alimento</button>
         </section>
         <!-- Barra de navegação fixa na parte inferior -->
         <nav id="bottom-nav">
