@@ -32,32 +32,49 @@ function showExercises(){
                     const exercicioItem = document.createElement('div');
                     exercicioItem.setAttribute("id", "div-exercicio");
                     const exercicioNome = document.createElement('span');
+
+                    exercicioNome.setAttribute("class", "exerc-nome");
+
                     const exercicioPeso = document.createElement('span');
                     const exercicioReps = document.createElement('span');
+
+                    exercicioReps.setAttribute("class", "exerc-reps");
+
                     const exercicioObs = document.createElement('span');
+
+                    exercicioObs.setAttribute("class", "exerc-obs");
+
                     const exercicioMusculo = document.createElement('span');
+
+                    exercicioMusculo.setAttribute("class", "exerc-musculo");
+
                     const exercicioDelete = document.createElement('span');
                     exercicioNome.innerHTML += exercicio.nome;
-                    exercicioPeso.innerHTML += exercicio.peso + "kg";
-                    exercicioReps.innerHTML += exercicio.repeticoes;
+
+                    exercicioPeso.innerHTML += exercicio.peso + " Kg";
+                    exercicioReps.innerHTML += exercicio.repeticoes + " Reps";
                     if(exercicio.observacoes)
                         exercicioObs.innerHTML += exercicio.observacoes;
                     else
-                        exercicioObs.innerHTML += "Sem observacoes";
-                    exercicioMusculo.innerHTML += exercicio.categoria;
+                        exercicioObs.innerHTML += "Sem observações";
+                    exercicioMusculo.innerHTML += "Músculo: " + exercicio.categoria;
                     exercicioDelete.innerHTML += `<i class="fa-solid fa-trash"></i>`;
                     exercicioDelete.classList.add("ficha-delete-btn");
                     exercicioDelete.addEventListener('click', function() {
                         deletarExercicio(index, dia);
                     });
                     exercicioItem.appendChild(exercicioNome);
+                    exercicioItem.appendChild(exercicioMusculo);
                     exercicioItem.appendChild(exercicioPeso);
                     exercicioItem.appendChild(exercicioReps);
                     exercicioItem.appendChild(exercicioObs);
-                    exercicioItem.appendChild(exercicioMusculo);
                     exercicioItem.appendChild(exercicioDelete);
                     divDia.appendChild(exercicioItem);
                 });
+                const lastChildMargin = document.getElementsByClassName("exercicios-list");
+                for (let i = 0; i < lastChildMargin.length; i++) {
+                    lastChildMargin[i].setAttribute("id", "lista-exercicio-id");
+                }
             } else {
                 const noExerciseText = document.createElement('div');
                 noExerciseText.textContent = "Nenhum exercício";

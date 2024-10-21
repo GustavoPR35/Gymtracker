@@ -121,15 +121,31 @@ main {
     flex-wrap: wrap;
     vertical-align: middle;
     gap: 2.5rem;
-    background-color: #222;
+    background-color: #313131;
     padding: 10px;
     margin-bottom: 10px;
     border-radius: 8px;
-    box-shadow: 0 2px 4px rgba(255, 102, 0, 0.4); 
     color: #ff6600;
     width: 100%;
     justify-content: space-between;
     align-items: center;
+
+    border-right: solid;
+    border-bottom: solid;
+    border-width: 2px;
+
+    border-color: #e47e39;
+
+    border-bottom-left-radius: 0px;
+    border-top-right-radius: 0px;
+}
+
+.exerc-nome {
+    color: rgb(196, 196, 196);
+    font-weight: bold;
+}
+.exerc-reps {
+    color: rgb(148, 148, 202);
 }
 
 #exercise i {
@@ -160,6 +176,13 @@ button, #edit-info, #diet-button, #change-schedule, #add-schedule, #voltar-inici
     font-weight: bold;
 }
 
+#new-schedule button:hover {
+    background-color: #bb5100;
+}
+#new-schedule button:active {
+    border: 1px solid white;
+}
+
 #new-schedule {
     display: flex;
     justify-content: center;
@@ -169,6 +192,12 @@ button, #edit-info, #diet-button, #change-schedule, #add-schedule, #voltar-inici
     display: flex;
     flex-direction: column;
     gap: 0.5rem;
+}
+#changeFicha button:hover {
+    background-color: #bb5100;
+}
+#changeFicha button:active {
+    border: 1px solid white;
 }
 
 input, select, textarea {
@@ -336,15 +365,24 @@ footer {
     flex-grow: 1;
 }
 
-#btns-user-info #diet-button {
+#btns-user-info button#diet-button {
     background-color: rgb(65, 65, 175);
 }
-#diet-button:hover {
+#btns-user-info button#diet-button:hover {
     background-color: rgb(52, 52, 143);
 }
+#btns-user-info button#diet-button:active {
+    border: 1px solid white;
+}
 
-#btns-user-info #edit-info {
+#btns-user-info button#edit-info {
     background-color: #ff6f00;
+}
+#btns-user-info button#edit-info:hover {
+    background-color: #bb5100;
+}
+#btns-user-info button#edit-info:active {
+    border: 1px solid white;
 }
 
 /* Estilo para a barra de navegação fixa na parte inferior */
@@ -358,6 +396,10 @@ footer {
 
     header {
         display: none;
+    }
+
+    #new-schedule {
+        margin-bottom: 55px; /* Pra barrinha de menu de celular n ficar tampando o botão */
     }
 
     #bottom-nav {
