@@ -2,11 +2,8 @@ package dao;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
-<<<<<<< HEAD
 import java.util.ArrayList;
 import java.util.List;
-=======
->>>>>>> 5971cb37a0db6acc663e2d556f469a586b324df4
 import model.Dieta;
 
 public class DietaDAO extends DAO {
@@ -45,7 +42,6 @@ public class DietaDAO extends DAO {
         }
         return generatedId;
 	}
-<<<<<<< HEAD
 	public boolean update(Dieta dieta) {
 	    boolean status = false;
 	    String sql = "UPDATE dieta SET nome = ?, id_usuario = ?, calorias_total = ?, carbo_total = ?, proteina_total = ?, gordura_total = ? WHERE id = ?";
@@ -80,8 +76,6 @@ public class DietaDAO extends DAO {
 		}
 		return status;
 	}
-=======
->>>>>>> 5971cb37a0db6acc663e2d556f469a586b324df4
 	public Dieta get(int id) {
 		Dieta dieta = null;
 		String sql = "SELECT * FROM dieta WHERE id = ?";
@@ -105,7 +99,6 @@ public class DietaDAO extends DAO {
 		} catch (SQLException e) {
 			System.err.println("Erro ao procurar alimento: " + e.getMessage()); 
 		}
-<<<<<<< HEAD
 		return dieta;
 	}
 	public List<Dieta> getDietasByUsuario(int id_usuario) {
@@ -154,9 +147,4 @@ public class DietaDAO extends DAO {
 	    }
 	    return dietas;
 	}
-=======
-		
-		return dieta;
-	}
->>>>>>> 5971cb37a0db6acc663e2d556f469a586b324df4
 }
