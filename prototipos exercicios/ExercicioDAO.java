@@ -151,7 +151,7 @@ public class ExercicioDAO extends DAO {
             try (ResultSet rs = pst.executeQuery()) {
                 while (rs.next()) {
                     Exercicio exercicio = new Exercicio(
-                        rs.getInt("id"),
+                        rs.getInt("id_exercicio"),
                         rs.getString("nome"),
                         rs.getString("musculo"),
                         rs.getString("execucao")
