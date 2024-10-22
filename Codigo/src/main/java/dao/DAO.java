@@ -18,7 +18,7 @@ public class DAO implements AutoCloseable {
 		String serverName = "localhost";
 		String mydatabase = "gymtracker";
 		int porta = 5432;
-		String url = "jdbc:postgresql://" + serverName + ":" + porta +"/" + mydatabase;
+		String url = "jdbc:postgresql://" + serverName + ":" + porta +"/" + mydatabase + "?useUnicode=true&characterEncoding=UTF-8";
 		String username = "postgres";
 		String password = "ti2cc";
 		boolean status = false;

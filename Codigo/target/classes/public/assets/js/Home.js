@@ -79,9 +79,13 @@ function displayWorkouts() {
         if(exercicios[dias[diaAtual]].length > 0) {
             exercicios[dias[diaAtual]].forEach(exercicio => {
                 //vai ter que bolar um jeito do ? ser clicavel e levar pra pagina do exercicio em questao
+                // ^ true dog
                 const exerciseItself = document.createElement('span');
                 const exerciseInfoButton = document.createElement('span');
-                exerciseItself.innerHTML += `${exercicio.nome} | Reps: (${exercicio.reps})<br>Carga: ${exercicio.weight}kg`;
+                exerciseItself.innerHTML += 
+                `<span class="exerc-nome">${exercicio.nome}</span>
+                 | <span class="exerc-reps">Reps: ${exercicio.reps}</span><br>
+                <span class="exerc-carga">Carga: ${exercicio.weight} Kg</span>`;
                 exerciseInfoButton.innerHTML += `<i class="fa-solid fa-circle-question"></i>`;
                 const exercise = document.createElement('div');
                 exercise.setAttribute("id", "exercise");
@@ -92,7 +96,7 @@ function displayWorkouts() {
             const noWorkoutPlaceholder = document.createElement('li');
             noWorkoutPlaceholder.style.listStyleType = "none";
             noWorkoutPlaceholder.id = "no-workout-placeholder";
-            noWorkoutPlaceholder.textContent = "Nenhum exercício cadastrado para hoje!";
+            noWorkoutPlaceholder.textContent = "Nenhum exercício hoje!";
             noWorkoutPlaceholder.style.textAlign = "center";
             workoutList.appendChild(noWorkoutPlaceholder);
         }

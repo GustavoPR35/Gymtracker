@@ -34,3 +34,13 @@ async function atualizarDadosUsuario(event) {
 function armazenarUsuarioLogado(usuario) {
     localStorage.setItem('usuarioLogado', JSON.stringify(usuario));
 }
+
+window.onload = function() {
+    const usuarioLogado = JSON.parse(localStorage.getItem('usuarioLogado'));
+    if (usuarioLogado) {
+        document.getElementById('nome-cadastro').value = usuarioLogado.nome;
+        document.getElementById('altura-cadastro').value = usuarioLogado.altura;
+        document.getElementById('peso-cadastro').value = usuarioLogado.peso;
+        document.getElementById('data-nascimento-cadastro').value = usuarioLogado.dataNascimento;
+    }
+}

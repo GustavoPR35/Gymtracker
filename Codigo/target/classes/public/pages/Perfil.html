@@ -37,15 +37,19 @@
             <form action="/usuario/update" id="form-cadastro" onsubmit="atualizarDadosUsuario(event)">
                 <div class="campo-cadastro">
                     <label for="nome-cadastro">Nome:</label><br>
-                    <input type="text" id="nome-cadastro" name="nome" required><br>
+                    <input type="text" id="nome-cadastro" name="nome" required placeholder="Nome atual"><br>
                 </div>
                 <div class="campo-cadastro">
-                    <label for="altura-cadastro">Altura:</label><br>
-                    <input type="text" id="altura-cadastro" name="altura" required><br>
+                    <label for="altura-cadastro">Altura (cm):</label><br>
+                    <input type="text" id="altura-cadastro" name="altura" required oninput="formatarEntrada(this)" placeholder="Altura atual"><br>
                 </div>
                 <div class="campo-cadastro">
-                    <label for="peso-cadastro">Peso:</label><br>
-                    <input type="text" id="peso-cadastro" name="peso" required><br>
+                    <label for="peso-cadastro">Peso (kg):</label><br>
+                    <input type="text" id="peso-cadastro" name="peso" required oninput="this.value = this.value.replace(/[^0-9.]/g, '');" placeholder="Peso atual"><br>
+                </div>
+                <div class="campo-cadastro">
+                    <label for="data-nascimento-cadastro">Data de Nascimento:</label><br>
+                    <input type="date" id="data-nascimento-cadastro" name="dataNascimento" required placeholder="Data atual"/><br>
                 </div>
                 <div class="campo-cadastro btn-cadastro">
                     <input type="submit" value="Salvar alterações" id="btn-cadastrar">
@@ -60,4 +64,16 @@
         <a href="CadastroFicha.html" class="nav-link"><i class="fas fa-plus"></i></a>
     </nav>
 </body>
+<script>
+    function formatarEntrada(input) {
+    input.value = input.value.replace(/[^0-9.]/g, '');
+    
+    input.value = input.value.replace(/\.{2,}/g, '.');
+
+    const partes = input.value.split('.');
+    if (partes.length > 2) {
+        input.value = partes[0] + '.' + partes.slice(1).join('');
+    }
+}
+</script>
 </html>
