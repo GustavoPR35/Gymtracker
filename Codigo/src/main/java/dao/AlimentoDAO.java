@@ -44,6 +44,7 @@ public class AlimentoDAO extends DAO {
         }
         return generatedId;
 	}
+<<<<<<< HEAD
 	public boolean update(Alimento alimento) {
 	    boolean status = false;
 	    String sql = "UPDATE alimentos SET nome = ?, calorias = ?, carboidratos = ?, proteinas = ?, gordura = ? WHERE id = ?";
@@ -77,6 +78,8 @@ public class AlimentoDAO extends DAO {
 		}
 		return status;
 	}
+=======
+>>>>>>> 5971cb37a0db6acc663e2d556f469a586b324df4
 	public Alimento get(int id) {
 		Alimento alimento = null;
 		String sql = "SELECT * FROM alimentos WHERE id = ?";
@@ -102,7 +105,11 @@ public class AlimentoDAO extends DAO {
 		
 		return alimento;
 	}
+<<<<<<< HEAD
 	public List<Alimento> listar() {
+=======
+	public List<Alimento> getAll() {
+>>>>>>> 5971cb37a0db6acc663e2d556f469a586b324df4
 	    List<Alimento> alimentos = new ArrayList<>();
 	    String sql = "SELECT * FROM alimentos";
 
@@ -113,6 +120,7 @@ public class AlimentoDAO extends DAO {
 	                rs.getInt("id"),
 	                rs.getString("nome"),
 	                rs.getInt("calorias"),
+<<<<<<< HEAD
 	                rs.getDouble("carboidratos"),
 	                rs.getDouble("proteinas"),
 	                rs.getDouble("gordura")
@@ -126,6 +134,12 @@ public class AlimentoDAO extends DAO {
 	            if (Double.isNaN(alimento.getGordura())) {
 	                alimento.setGordura(0.0);
 	            }
+=======
+	                rs.getFloat("carboidratos"),
+	                rs.getFloat("proteinas"),
+	                rs.getFloat("gordura")
+	            );
+>>>>>>> 5971cb37a0db6acc663e2d556f469a586b324df4
 	            alimentos.add(alimento);
 	        }
 	    } catch (SQLException e) {

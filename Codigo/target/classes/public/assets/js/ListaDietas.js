@@ -11,48 +11,38 @@ function toggleButtonState() {
 }
 
 // Função para criar uma dieta
-function criarDieta() {
-    // Pegar o array de dietas
-    let dietas = JSON.parse(localStorage.getItem('dietas')) || [];
+async function criarDieta() {
+    const nomeDieta = document.getElementById('tst-nome-dieta').value;
     
-    let codDieta;
-    if (dietas.length > 0) {
-        codDieta = parseInt(dietas[dietas.length-1].id) + 1;
-    } else {
-        codDieta = 0;
+    // Pega o ID do usuário armazenado no localStorage
+    const usuarioLogado = JSON.parse(localStorage.getItem('usuarioLogado'));
+    if (!nomeDieta || !usuarioLogado) {
+        alert("Por favor, insira um nome para a dieta e certifique-se de que o usuário está logado.");
+        return;
     }
-
-    let nomeDieta = document.getElementById('tst-nome-dieta').value.trim();
-
-    if (nomeDieta === '') {
-        let botao = document.getElementById('btn-tst-criar-dietas');
-        botao.innerHTML = "Insira um nome!";
-        return; // Sai da função se o nome estiver vazio
+    const dietaData = new URLSearchParams();
+    dietaData.append('nome', nomeDieta);
+    dietaData.append('id_usuario', usuarioLogado.id);
+    try {
+        const response = await fetch('/dieta/criar', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/x-www-form-urlencoded'
+            },
+            body: dietaData.toString()
+        });
+        
+        if (response.ok) {
+            const resultado = await response.json();
+            alert('Dieta criada com sucesso! ID: ' + resultado.id); // Mostra a ID da nova dieta
+            // Você pode redirecionar para a página de visualização das dietas aqui, se desejar
+        } else {
+            const result = await response.json();
+            alert('Erro ao criar dieta: ' + result.mensagem);
+        }
+    } catch (error) {
+        alert('Erro ao enviar requisição: ' + error.message);
     }
-
-    // Formatar a data
-    let data = new Date();
-    let dataFormatada = data.toISOString().split('T')[0]; // Formatar data para 'YYYY-MM-DD'
-
-    // Criar objeto da dieta
-    let dieta = {
-        "id": codDieta,
-        "nome": nomeDieta,
-        "objetivo": "",
-        "data_criacao": dataFormatada,
-        "carboidratos": 0,
-        "proteinas": 0,
-        "gordura": 0
-    };
-
-    // Adicionar a dieta ao array e atualizar o localStorage
-    dietas.push(dieta);
-    localStorage.setItem('dietas', JSON.stringify(dietas));
-    listarDietas();
-
-    // Fechar o modal após a criação da dieta
-    const modal = document.getElementById('container-criar-dieta');
-    modal.style.display = 'none'; // Oculta o modal
 }
 
 // Função para listar as dietas

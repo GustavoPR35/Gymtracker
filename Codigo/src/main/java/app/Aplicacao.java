@@ -3,7 +3,10 @@ package app;
 import service.UsuarioService;
 import service.AlimentoService;
 import service.DietaService;
+<<<<<<< HEAD
 import service.DietaAlimentoService;
+=======
+>>>>>>> 5971cb37a0db6acc663e2d556f469a586b324df4
 
 import static spark.Spark.port;
 import static spark.Spark.post;
@@ -15,7 +18,10 @@ public class Aplicacao {
 	private static final UsuarioService usuarioService = new UsuarioService();
 	private static final AlimentoService alimentoService = new AlimentoService();
 	private static final DietaService dietaService = new DietaService();
+<<<<<<< HEAD
 	private static final DietaAlimentoService dietaAlimentoService = new DietaAlimentoService();
+=======
+>>>>>>> 5971cb37a0db6acc663e2d556f469a586b324df4
 	
 	public static void main(String[] args) {
 		
@@ -23,6 +29,7 @@ public class Aplicacao {
 		
 		staticFiles.externalLocation("src/main/resources/public");
 		
+<<<<<<< HEAD
 		post("/dieta/alimento/adicionar", (request, response) -> dietaAlimentoService.adicionar(request, response));
 		
 		post("/dieta/alimento/remover", (request, response) -> dietaAlimentoService.remover(request, response));
@@ -33,6 +40,8 @@ public class Aplicacao {
 		
 		get("/dieta/:id", (request, response) -> dietaService.getDietaById(request, response));		
 
+=======
+>>>>>>> 5971cb37a0db6acc663e2d556f469a586b324df4
 		post("/dieta/criar", (request, response) -> dietaService.criarDieta(request, response));
 		
 		get("/alimentos", (request, response) -> alimentoService.getAlimentos(request, response) );
@@ -43,9 +52,12 @@ public class Aplicacao {
 
 		post("/usuario/update", (request, response) -> usuarioService.update(request, response) );
 	}
+<<<<<<< HEAD
 
 	private static void delete(String string, Object object) {
 		// TODO Auto-generated method stub
 		
 	}
+=======
+>>>>>>> 5971cb37a0db6acc663e2d556f469a586b324df4
 }

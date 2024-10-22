@@ -20,9 +20,17 @@
 		<nature>org.eclipse.jdt.core.javanature</nature>
 		<nature>org.eclipse.m2e.core.maven2Nature</nature>
 	</natures>
+<<<<<<< HEAD
 	<filteredResources>
 		<filter>
 			<id>1729628679286</id>
+=======
+<<<<<<< Updated upstream
+=======
+	<filteredResources>
+		<filter>
+			<id>1729462251217</id>
+>>>>>>> 5971cb37a0db6acc663e2d556f469a586b324df4
 			<name></name>
 			<type>30</type>
 			<matcher>
@@ -31,4 +39,8 @@
 			</matcher>
 		</filter>
 	</filteredResources>
+<<<<<<< HEAD
+=======
+>>>>>>> Stashed changes
+>>>>>>> 5971cb37a0db6acc663e2d556f469a586b324df4
 </projectDescription>

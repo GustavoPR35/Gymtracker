@@ -4,6 +4,13 @@ org.eclipse.jdt.core.compiler.compliance=1.8
 org.eclipse.jdt.core.compiler.problem.enablePreviewFeatures=disabled
 org.eclipse.jdt.core.compiler.problem.forbiddenReference=warning
 org.eclipse.jdt.core.compiler.problem.reportPreviewFeatures=ignore
+<<<<<<< HEAD
 org.eclipse.jdt.core.compiler.processAnnotations=disabled
+=======
+<<<<<<< Updated upstream
+=======
+org.eclipse.jdt.core.compiler.processAnnotations=disabled
+>>>>>>> Stashed changes
+>>>>>>> 5971cb37a0db6acc663e2d556f469a586b324df4
 org.eclipse.jdt.core.compiler.release=disabled
 org.eclipse.jdt.core.compiler.source=1.8

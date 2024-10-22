@@ -35,6 +35,10 @@ async function criarDieta() {
         if (response.ok) {
             const resultado = await response.json();
             alert('Dieta criada com sucesso! ID: ' + resultado.id); // Mostra a ID da nova dieta
+<<<<<<< HEAD
+=======
+            // Você pode redirecionar para a página de visualização das dietas aqui, se desejar
+>>>>>>> 5971cb37a0db6acc663e2d556f469a586b324df4
         } else {
             const result = await response.json();
             alert('Erro ao criar dieta: ' + result.mensagem);
@@ -44,6 +48,7 @@ async function criarDieta() {
     }
 }
 
+<<<<<<< HEAD
 async function listarDietas() {
     const usuarioLogado = JSON.parse(localStorage.getItem('usuarioLogado'));
 
@@ -83,10 +88,36 @@ function preencherListaDietas(dietas) {
         label.setAttribute('for', dieta.id);
 
         const input = document.createElement('input');
+=======
+// Função para listar as dietas
+function listarDietas() {
+    let dietas = JSON.parse(localStorage.getItem('dietas')) || [];
+    let dietasContainer = document.getElementsByClassName('lista-dietas')[0];
+    let btnVisualizar = document.getElementById("btn-visualizar-dieta");
+
+    // Se não houver dietas
+    if (dietas.length == 0) {
+        dietasContainer.innerHTML = '<p>Você não possui nenhuma dieta.</p>';
+        btnVisualizar.disabled = true;
+        return;
+    }
+
+    // Limpar o container antes de adicionar novas dietas
+    dietasContainer.innerHTML = '';
+    
+    // Adicionar cada dieta ao container
+    dietas.forEach((dieta) => {
+        let label = document.createElement('label');
+        label.classList.add('dieta');
+        label.setAttribute('for', dieta.id);
+    
+        let input = document.createElement('input');
+>>>>>>> 5971cb37a0db6acc663e2d556f469a586b324df4
         input.type = 'radio';
         input.id = dieta.id;
         input.name = 'id-dieta';
         input.value = dieta.id;
+<<<<<<< HEAD
 
         const span = document.createElement('span');
         span.textContent = dieta.nome;
@@ -96,6 +127,36 @@ function preencherListaDietas(dietas) {
 
         listaDietasContainer.appendChild(label);
     });
+=======
+    
+        let span = document.createElement('span');
+        span.innerText = dieta.nome;
+
+        // Append do input e do span no label
+        label.appendChild(input);
+        label.appendChild(span);
+        dietasContainer.appendChild(label);
+    });
+
+    // Habilitar o botão visualizar se houver dietas
+    btnVisualizar.disabled = false;
+
+    // Aqui, adiciona o evento ao botão de visualizar
+    document.getElementById("btn-visualizar-dieta").onclick = function(event) {
+        event.preventDefault(); // Evitar o envio do formulário padrão
+
+        // Obter a dieta selecionada
+        const selectedDiet = document.querySelector('input[name="id-dieta"]:checked');
+
+        if (selectedDiet) {
+            const dietaId = selectedDiet.value; // Obter o ID da dieta
+            // Redirecionar para a nova página com o ID na URL
+            window.location.href = `Dieta.html?id-dieta=${dietaId}`;
+        } else {
+            alert("Por favor, selecione uma dieta."); // Avisar se nenhuma dieta foi selecionada
+        }
+    };
+>>>>>>> 5971cb37a0db6acc663e2d556f469a586b324df4
 }
 
 // Adicionar listeners ao carregar a página
@@ -103,7 +164,10 @@ document.addEventListener('DOMContentLoaded', function() {
     const modal = document.getElementById('container-criar-dieta');
     const openModalBtn = document.getElementById('btn-abrir-criacao');
     const closeModal = document.getElementById('fechar-criacao');
+<<<<<<< HEAD
     const visualizarDietaBtn = document.getElementById('btn-visualizar-dieta');
+=======
+>>>>>>> 5971cb37a0db6acc663e2d556f469a586b324df4
     
     // Abrir o modal
     openModalBtn.onclick = function() {
@@ -123,6 +187,7 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     };
 
+<<<<<<< HEAD
     // Pegar o ID da dieta que quer visualizar
     visualizarDietaBtn.addEventListener("click", function() {
         const selectedDieta = document.querySelector('input[name="id-dieta"]:checked');
@@ -134,6 +199,8 @@ document.addEventListener('DOMContentLoaded', function() {
         } 
     })
 
+=======
+>>>>>>> 5971cb37a0db6acc663e2d556f469a586b324df4
     // Adicionar listener ao input para habilitar/desabilitar o botão
     const nomeDietaInput = document.getElementById('tst-nome-dieta');
     nomeDietaInput.addEventListener('input', toggleButtonState);
@@ -150,6 +217,14 @@ function init() {
     });
 }
 
+<<<<<<< HEAD
 window.onload = function() {
     init();
 }
+=======
+<<<<<<< HEAD
+window.onload = init;
+=======
+window.onload = init;
+>>>>>>> f671fb27031a089c8693405ccba3e92ad870b6ad
+>>>>>>> 5971cb37a0db6acc663e2d556f469a586b324df4

@@ -1,9 +1,12 @@
 package service;
 
+<<<<<<< HEAD
 import java.util.List;
 
 import com.google.gson.Gson;
 
+=======
+>>>>>>> 5971cb37a0db6acc663e2d556f469a586b324df4
 import dao.DietaDAO;
 import model.Dieta;
 import spark.Request;
@@ -43,6 +46,7 @@ public class DietaService {
             return "{ \"mensagem\": \"Erro ao criar a dieta: " + e.getMessage() + "\" }";
         }
     }
+<<<<<<< HEAD
     public Object getDietaById(Request request, Response response) {
     	
         try {
@@ -74,4 +78,11 @@ public class DietaService {
             return "{ \"mensagem\": \"Erro ao buscar dietas: " + e.getMessage() + "\" }";
         }
     }
+=======
+
+    public Dieta obterDieta(int id) {
+        return dietaDAO.get(id);
+    }
+
+>>>>>>> 5971cb37a0db6acc663e2d556f469a586b324df4
 }

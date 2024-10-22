@@ -1,6 +1,64 @@
+<<<<<<< HEAD:Codigo/target/classes/public/assets/js/dieta.js
 let limite = 20; // Limite inicial de alimentos a serem exibidos
 let alimentosExibidos = 0; // Contador de alimentos exibidos
 let alimentosFiltrados = []; // Array para armazenar os alimentos filtrados
+=======
+// Carregar os alimentos do banco de dados (por exemplo, via fetch)
+let alimentos = []; // Esta será preenchida com os alimentos
+
+// Função para popular a lista de alimentos
+function carregarAlimentos() {
+  fetch('/alimentos') // Ajuste a URL para onde a lista de alimentos está sendo disponibilizada
+    .then(response => response.json())
+    .then(data => {
+      alimentos = data;
+      atualizarListaAlimentos(alimentos);
+    });
+}
+
+// Atualizar a lista de alimentos no modal
+function atualizarListaAlimentos(alimentos) {
+  const lista = document.getElementById("lista-alimentos");
+  lista.innerHTML = ""; // Limpar a lista atual
+
+  alimentos.forEach(alimento => {
+    const li = document.createElement("li");
+    li.textContent = alimento.nome;
+    li.onclick = () => selecionarAlimento(alimento);
+    lista.appendChild(li);
+  });
+}
+
+// Função para filtrar alimentos
+function filtrarAlimentos() {
+  const query = document.getElementById("pesquisa-alimento").value.toLowerCase();
+  const alimentosFiltrados = alimentos.filter(alimento => alimento.nome.toLowerCase().includes(query));
+  atualizarListaAlimentos(alimentosFiltrados);
+}
+
+// Abre o modal
+function abrirModal() {
+    document.getElementById("modal-alimentos").style.display = "block";
+}
+  
+// Fecha o modal
+function fecharModal() {
+    document.getElementById("modal-alimentos").style.display = "none";
+}
+
+// Fecha o modal ao clicar fora dele
+window.onclick = function(event) {
+    if (event.target == document.getElementById("modal-alimentos")) {
+        fecharModal();
+    }
+}
+
+
+document.addEventListener('DOMContentLoaded', function () {
+    function loadSavedData() {
+        const dietaId = getParameterByName('id-dieta');
+        const dieta = getDietaById(dietaId);
+>>>>>>> 5971cb37a0db6acc663e2d556f469a586b324df4:Codigo/src/main/resources/public/assets/js/dieta.js
 
 // Função para pegar o ID da dieta da URL
 function getDietaId() {
@@ -72,6 +130,7 @@ async function carregarAlimentos() {
     }
 }
 
+<<<<<<< HEAD:Codigo/target/classes/public/assets/js/dieta.js
 function filtrarAlimentos() {
     const pesquisa = document.getElementById('pesquisa-alimento').value.toLowerCase();
     const listaAlimentos = document.getElementById('lista-alimentos');
@@ -182,3 +241,13 @@ window.onload = function() {
         filtrarAlimentos(); // Chama novamente a função de filtragem para exibir mais alimentos
     });
 }
+=======
+    // Executar as funções para atualizar a página
+    updateDietaInfo();
+    updateDayOfWeek();
+<<<<<<< HEAD
+});
+=======
+});
+>>>>>>> f671fb27031a089c8693405ccba3e92ad870b6ad
+>>>>>>> 5971cb37a0db6acc663e2d556f469a586b324df4:Codigo/src/main/resources/public/assets/js/dieta.js
