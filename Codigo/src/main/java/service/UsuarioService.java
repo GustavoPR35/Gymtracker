@@ -19,7 +19,7 @@ public class UsuarioService {
 		this.usuarioDAO = usuarioDAO;
 	}
 	
-	/*
+	/*S
 	 * Cadastrar usuário
 	 */
 	public Object add(Request request, Response response) {
