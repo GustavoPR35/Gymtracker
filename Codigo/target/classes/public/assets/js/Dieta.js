@@ -39,6 +39,7 @@ async function carregarDieta() {
             let proteinaTotal = Math.round(dieta.proteinaTotal * Math.pow(10, 2)) / Math.pow(10, 2);
             let gorduraTotal = Math.round(dieta.gorduraTotal * Math.pow(10, 2)) / Math.pow(10, 2);
             document.querySelector('h1').innerText = dieta.nome;
+            document.title = dieta.nome + " - Gymtracker";
             document.getElementById('carbs-value').innerText = carboTotal + " g";
             document.getElementById('proteins-value').innerText = proteinaTotal + " g";
             document.getElementById('fats-value').innerText = gorduraTotal + " g";
