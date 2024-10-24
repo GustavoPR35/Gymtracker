@@ -86,34 +86,63 @@ public class FichasService {
 		}
     }
 
+    /* UPDATE ANTIGO */
+    //public Object update(Request request, Response response) {
+    //    try {
+    //        int id_ficha = Integer.parseInt(request.params(":id_ficha"));
+    //        String nome = request.params(":nome");
+//
+    //        if (nome == null || nome.isEmpty() || nome.length() > 50) {
+    //            response.status(400);
+    //            return criarRespostaJson("Nome deve ter até 50 caracteres.");
+    //        }
+//
+    //        Fichas ficha = fichasDAO.get(id_ficha);
+    //        ficha.setNome(nome);
+    //        boolean sucesso = fichasDAO.update(ficha);
+    //        
+    //        if (sucesso) {
+    //            response.status(200);
+	//			return criarRespostaJson("Ficha atualizado com sucesso");
+	//		} else {
+	//			response.status(500);
+	//			return criarRespostaJson("Erro ao atualizar a ficha");
+	//		}
+//
+    //    } catch (NumberFormatException e) {
+	//		response.status(400);
+    //        return criarRespostaJson("ID deve ser um número");
+	//	} catch (Exception e) {
+	//		response.status(500);
+    //        return criarRespostaJson("Erro ao atualizar ficha: ");
+    //    }
+    //}
+    /* */
+
+    @SuppressWarnings("UseSpecificCatch")
     public Object update(Request request, Response response) {
         try {
             int id_ficha = Integer.parseInt(request.params(":id_ficha"));
-            String nome = request.params(":nome");
 
-            if (nome == null || nome.isEmpty() || nome.length() > 50) {
-                response.status(400);
-                return criarRespostaJson("Nome deve ter até 50 caracteres.");
+            // Parse the request body to get the updated data
+            Fichas updatedFicha = gson.fromJson(request.body(), Fichas.class);
+
+            boolean status = fichasDAO.updateNome(id_ficha, updatedFicha.getNome());
+
+            if (status) {
+                response.status(200); // OK
+                return "Ficha atualizada com sucesso.";
+            } else {
+                response.status(500);
+                return "Não foi possível atualizar a ficha.";
             }
 
-            Fichas ficha = fichasDAO.get(id_ficha);
-            ficha.setNome(nome);
-            boolean sucesso = fichasDAO.update(ficha);
-            
-            if (sucesso) {
-                response.status(200);
-				return criarRespostaJson("Ficha atualizado com sucesso");
-			} else {
-				response.status(500);
-				return criarRespostaJson("Erro ao atualizar a ficha");
-			}
-
         } catch (NumberFormatException e) {
-			response.status(400);
-            return criarRespostaJson("ID deve ser um número");
-		} catch (Exception e) {
-			response.status(500);
-            return criarRespostaJson("Erro ao atualizar ficha: ");
+            response.status(400);
+            return "ID deve ser um número";
+        } catch (Exception e) {
+            response.status(500);
+            return "Erro ao atualizar ficha: " + e.getMessage();
         }
     }
 

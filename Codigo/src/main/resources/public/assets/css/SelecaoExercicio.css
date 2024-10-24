@@ -166,7 +166,8 @@ i.fa-solid {
     
     border-top: solid;
     border-bottom: solid;
-    border-color: #616161;
+    border-color: wheat;
+    border-radius: 4px;
 
     padding-top: 20px;
     padding-bottom: 20px;

@@ -108,6 +108,21 @@ public class FichasDAO extends DAO{
         return status;
     }
 
+    public boolean updateNome(int id_ficha, String nome) {
+        String sql = "UPDATE fichas SET nome = ? WHERE id_ficha = ?";
+
+        try (PreparedStatement pst = conexao.prepareStatement(sql)) {
+            pst.setString(1, nome);
+            pst.setInt(2, id_ficha);
+
+            int rowsAffected = pst.executeUpdate();
+            return rowsAffected > 0;
+        } catch (SQLException e) {
+            System.err.println("Erro ao atualizar ficha: " + e.getMessage());
+            return false;
+        }
+    }
+
     public boolean delete(int id) {
         boolean status = false;
         String sql = "DELETE FROM fichas WHERE id_ficha = ?";

@@ -1,5 +1,6 @@
 package service;
 
+import java.sql.SQLException;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -34,7 +35,13 @@ public class Ficha_ExerciciosService {
             int id_ficha = Integer.parseInt(request.queryParams("id_ficha"));
             int id_exercicio = Integer.parseInt(request.queryParams("id_exercicio"));
             String diaSemana = request.queryParams("dia_semana");
-            
+
+            // Verifica se a combinação de id_ficha, id_exercicio e diaSemana já existe
+            if (ficha_exerciciosDAO.exists(id_ficha, id_exercicio, diaSemana)) {
+                response.status(409); // Status HTTP 409 Conflict
+                return "Exercício já cadastrado para este dia.";
+            }
+
             Ficha_Exercicios ficha_exercicio = new Ficha_Exercicios(id_ficha, id_exercicio, diaSemana);
             int idGerado = ficha_exerciciosDAO.insert(ficha_exercicio); // Insere a ficha e obtém o ID gerado
 
@@ -50,44 +57,86 @@ public class Ficha_ExerciciosService {
         } catch (NumberFormatException e) {
             response.status(400);
             return "ID do usuário inválido.";
+        } catch (SQLException e) {
+            response.status(500);
+            return "Erro ao cadastrar a ficha: " + e.getMessage();
+        } catch (Exception e) {
+            response.status(500);
+            return "Erro ao cadastrar a ficha: " + e.getMessage();
         }
     }
 
+    /* UPDATE ANTIGO, TALVEZ EU PRECISE USAR DPS */
+    //public Object update(Request request, Response response) {
+    //    try {
+    //        int id_ficha = Integer.parseInt(request.queryParams("id_ficha"));
+    //        int id_exercicio = Integer.parseInt(request.queryParams("id_exercicio"));
+    //        String diaSemana = request.queryParams("dia_semana");
+    //        int series = Integer.parseInt(request.queryParams("series"));
+    //        int repeticoes = Integer.parseInt(request.queryParams("repeticoes"));
+    //        String observacoes = request.queryParams("observacoes");
+    //        
+    //        Ficha_Exercicios ficha_exercicio = ficha_exerciciosDAO.get(id_ficha);
+//
+    //        if (ficha_exercicio == null) {
+    //            response.status(404); // 404 Not Found
+    //            return "Ficha de exercícios não encontrada.";
+    //        }
+//
+    //        ficha_exercicio.setIdExercicio(id_exercicio);
+    //        ficha_exercicio.setDiaSemana(diaSemana);
+    //        ficha_exercicio.setSeries(series);
+    //        ficha_exercicio.setRepeticoes(repeticoes);
+    //        ficha_exercicio.setObservacoes(observacoes);
+//
+    //        boolean sucesso = ficha_exerciciosDAO.update(ficha_exercicio);
+//
+    //        if (sucesso) {
+    //            response.status(200); // 200 OK
+    //            return null;
+    //        } else {
+    //            response.status(500); // 500 Internal Server Error
+    //            return criarRespostaJson("Erro ao atualizar a ficha de exercícios.");
+    //        }
+//
+    //    } catch (NumberFormatException e) {
+    //        response.status(400);
+    //        return "ID do usuário inválido.";
+    //    }
+    //}
+
+    @SuppressWarnings("UseSpecificCatch") /* Exception vive dando warning ali embaixo */
     public Object update(Request request, Response response) {
         try {
-            int id_ficha = Integer.parseInt(request.queryParams("id_ficha"));
-            int id_exercicio = Integer.parseInt(request.queryParams("id_exercicio"));
-            String diaSemana = request.queryParams("dia_semana");
-            int series = Integer.parseInt(request.queryParams("series"));
-            int repeticoes = Integer.parseInt(request.queryParams("repeticoes"));
-            String observacoes = request.queryParams("observacoes");
-            
-            Ficha_Exercicios ficha_exercicio = ficha_exerciciosDAO.get(id_ficha);
+            int id_ficha = Integer.parseInt(request.params(":id_ficha"));
+            int id_exercicio = Integer.parseInt(request.params(":id_exercicio"));
+            String diaSemana = request.params(":dia_semana");
 
-            if (ficha_exercicio == null) {
-                response.status(404); // 404 Not Found
-                return "Ficha de exercícios não encontrada.";
+            JsonObject jsonObject = gson.fromJson(request.body(), JsonObject.class);
+            int reps = jsonObject.get("reps").getAsInt();
+            int sets = jsonObject.get("sets").getAsInt();
+            String observacoes = jsonObject.get("observacoes").getAsString();
+
+            if (observacoes.isEmpty()) {
+                observacoes = "Nenhuma observação";
             }
 
-            ficha_exercicio.setIdExercicio(id_exercicio);
-            ficha_exercicio.setDiaSemana(diaSemana);
-            ficha_exercicio.setSeries(series);
-            ficha_exercicio.setRepeticoes(repeticoes);
-            ficha_exercicio.setObservacoes(observacoes);
+            boolean status = ficha_exerciciosDAO.update(id_ficha, id_exercicio, diaSemana, reps, sets, observacoes);
 
-            boolean sucesso = ficha_exerciciosDAO.update(ficha_exercicio);
-
-            if (sucesso) {
-                response.status(200); // 200 OK
-                return null;
+            if (status) {
+                response.status(200); // OK
+                return "Exercício atualizado com sucesso.";
             } else {
-                response.status(500); // 500 Internal Server Error
-                return criarRespostaJson("Erro ao atualizar a ficha de exercícios.");
+                response.status(500);
+                return "Não foi possível atualizar o exercício.";
             }
 
         } catch (NumberFormatException e) {
             response.status(400);
-            return "ID do usuário inválido.";
+            return "ID deve ser um número";
+        } catch (Exception e) {
+            response.status(500);
+            return "Erro ao atualizar exercício: " + e.getMessage();
         }
     }
 
@@ -100,6 +149,7 @@ public class Ficha_ExerciciosService {
             List<ExercicioDetalhado> exerciciosDetalhados = fichaExercicios.stream().map(fichaExercicio -> {
                 Exercicio exercicio = exercicioDAO.get(fichaExercicio.getIdExercicio());
                 return new ExercicioDetalhado(
+                    exercicio.getId(),
                     exercicio.getNome(),
                     exercicio.getMusculo(),
                     fichaExercicio.getDiaSemana(),
@@ -121,11 +171,12 @@ public class Ficha_ExerciciosService {
         try {
             int id_ficha = Integer.parseInt(request.params(":id_ficha"));
             int id_exercicio = Integer.parseInt(request.params(":id_exercicio"));
+            String diaSemana = request.params(":dia_semana");
 
-            boolean status = ficha_exerciciosDAO.delete(id_ficha, id_exercicio);
+            boolean status = ficha_exerciciosDAO.delete(id_ficha, id_exercicio, diaSemana);
 
             if (status) {
-                response.status(204); // No Content
+                response.status(200); // No Content
                 return "Exercício removido com sucesso.";
             }
             else {
@@ -163,6 +214,8 @@ public class Ficha_ExerciciosService {
     // Classe interna para representar os detalhes do exercício
     private class ExercicioDetalhado {
         @SuppressWarnings("unused")
+        private final int id_exercicio;
+        @SuppressWarnings("unused")
         private final String nome;
         @SuppressWarnings("unused")
         private final String musculo;
@@ -175,7 +228,8 @@ public class Ficha_ExerciciosService {
         @SuppressWarnings("unused")
         private final String observacoes;
 
-        public ExercicioDetalhado(String nome, String musculo, String diadasemana, int reps, int sets, String observacoes) {
+        public ExercicioDetalhado(int id, String nome, String musculo, String diadasemana, int reps, int sets, String observacoes) {
+            this.id_exercicio = id;
             this.nome = nome;
             this.musculo = musculo;
             this.diadasemana = diadasemana;
@@ -188,9 +242,9 @@ public class Ficha_ExerciciosService {
     /*
 	 * Método pra dar uma resposta em JSON pra cada caso
 	*/
-	private String criarRespostaJson(String mensagem) {
-        JsonObject json = new JsonObject();
-        json.addProperty("mensagem", mensagem);
-        return json.toString();
-    }
+	//private String criarRespostaJson(String mensagem) {
+    //    JsonObject json = new JsonObject();
+    //    json.addProperty("mensagem", mensagem);
+    //    return json.toString();
+    //}
 }

@@ -4,9 +4,11 @@ import service.ExercicioService;
 import service.Ficha_ExerciciosService;
 import service.FichasService;
 import service.UsuarioService;
+import static spark.Spark.delete;
 import static spark.Spark.get;
 import static spark.Spark.port;
 import static spark.Spark.post;
+import static spark.Spark.put;
 import static spark.Spark.staticFiles;
 
 public class Aplicacao {
@@ -37,5 +39,15 @@ public class Aplicacao {
 		get("/fichas/:id_usuario", (request, response) -> fichasService.obterFichasPorIdUsuario(request, response));
 
 		get("/fichas/:id/exercicios", (request, response) -> ficha_exerciciosService.obterExerciciosPorFichaId(request, response));
+
+		delete("/fichas/:id_ficha/exercicios/:id_exercicio/:dia_semana", (request, response) -> ficha_exerciciosService.remove(request, response));
+	
+		delete("/fichas/:id_ficha", (request, response) -> fichasService.remove(request, response));
+
+		put("/fichas/:id_ficha/exercicios/:id_exercicio/:dia_semana", (request, response) -> ficha_exerciciosService.update(request, response));
+
+		post("/fichas/exercicios", (request, response) -> ficha_exerciciosService.add(request, response));
+
+		put("/fichas/:id_ficha", (request, response) -> fichasService.update(request, response));
 	}
 }

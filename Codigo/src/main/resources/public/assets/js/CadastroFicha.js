@@ -43,8 +43,18 @@ function displayFichas() {
                             localStorage.setItem('fichaSelecionada', JSON.stringify({ id: ficha.id_ficha, nome: ficha.nome }));
                             window.location.href = 'CadastroExercicio.html';
                         });
+
+                        const fichaDelete = document.createElement('span');
+                        fichaDelete.innerHTML += `<i class="fa-solid fa-trash"></i>`;
+                        fichaDelete.addEventListener('click', async function(event) {
+                            event.stopPropagation(); // Impede que o clique no ícone de lixeira acione o clique na div da ficha
+                            await deletarFicha(ficha.id_ficha);
+                            displayFichas(); // Atualiza a lista de fichas após a exclusão
+                        });
+
                         fichaDiv.appendChild(nomeFicha);
                         fichaDiv.appendChild(fichaButtons);
+                        fichaDiv.appendChild(fichaDelete);
                         fichasList.appendChild(fichaDiv);
                     });
                 } else {
@@ -61,6 +71,21 @@ function displayFichas() {
             });
     } else {
         console.error('ID do usuário não encontrado no localStorage');
+    }
+}
+
+async function deletarFicha(id_ficha) {
+    try {
+        const response = await fetch(`/fichas/${id_ficha}`, {
+            method: 'DELETE'
+        });
+        if (!response.ok) {
+            throw new Error('Erro ao deletar ficha');
+        }
+        alert('Ficha deletada com sucesso');
+    } catch (error) {
+        console.error('Erro ao deletar ficha:', error);
+        alert('Erro ao deletar ficha');
     }
 }
 

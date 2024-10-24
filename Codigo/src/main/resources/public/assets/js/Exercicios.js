@@ -1,4 +1,9 @@
 document.addEventListener('DOMContentLoaded', function() {
+    const urlParams = new URLSearchParams(window.location.search);
+    const divisao = urlParams.get('divisao');
+    const fichaSelecionada = JSON.parse(localStorage.getItem('fichaSelecionada'));
+    const selectedDay = localStorage.getItem('selectedDay');
+
     fetch('/exercicios')
         .then(response => {
             if (!response.ok) {
@@ -8,13 +13,59 @@ document.addEventListener('DOMContentLoaded', function() {
         })
         .then(exercicios => {
             console.log(exercicios); // Exibe a lista de exercícios no console
+            // Filtra os exercícios de acordo com a divisão
+            const exerciciosFiltrados = filtrarExerciciosPorDivisao(exercicios, divisao);
             // Chama a função para criar o formulário de exercícios
-            criarFormularioExercicios(exercicios);
+            criarFormularioExercicios(exerciciosFiltrados);
         })
         .catch(error => {
             console.error('Erro:', error);
         });
+
+        const formExercicios = document.getElementById('form-exercicios');
+        formExercicios.addEventListener('submit', async function(event) {
+            event.preventDefault(); // Impede o envio padrão do formulário
+    
+            const checkboxes = formExercicios.querySelectorAll('input[name="exercicios"]:checked');
+            const promises = [];
+    
+            checkboxes.forEach(checkbox => {
+                const id_exercicio = checkbox.value;
+                const data = new URLSearchParams();
+                data.append('id_ficha', fichaSelecionada.id);
+                data.append('id_exercicio', id_exercicio);
+                data.append('dia_semana', selectedDay);
+    
+                promises.push(fetch('/fichas/exercicios', {
+                    method: 'POST',
+                    body: data
+                }));
+            });
+    
+            try {
+                await Promise.all(promises);
+                alert('Exercícios adicionados com sucesso');
+                window.location.href = '/pages/CadastroExercicio.html';
+            } catch (error) {
+                console.error('Erro ao adicionar exercícios:', error);
+                alert('Erro ao adicionar exercícios');
+            }
+        });
 });
+
+function filtrarExerciciosPorDivisao(exercicios, divisao) {
+    const divisoes = {
+        0: 'peitoral',
+        1: 'costas',
+        2: 'pernas',
+        3: 'bracos',
+        4: 'ombros',
+        5: 'abdomen'
+    };
+
+    const categoria = divisoes[divisao];
+    return exercicios.filter(exercicio => exercicio.musculo.toLowerCase() === categoria);
+}
 
 function criarFormularioExercicios(exercicios) {
     const formExercicios = document.getElementById('form-exercicios');
