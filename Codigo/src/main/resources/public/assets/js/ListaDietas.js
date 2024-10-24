@@ -12,6 +12,7 @@ function toggleButtonState() {
 
 // Função para criar uma dieta
 async function criarDieta() {
+    const modal = document.getElementById('container-criar-dieta');
     const nomeDieta = document.getElementById('tst-nome-dieta').value;
     
     // Pega o ID do usuário armazenado no localStorage
@@ -35,6 +36,8 @@ async function criarDieta() {
         if (response.ok) {
             const resultado = await response.json();
             alert('Dieta criada com sucesso! ID: ' + resultado.id); // Mostra a ID da nova dieta
+            listarDietas();
+            modal.style.display = 'none';
         } else {
             const result = await response.json();
             alert('Erro ao criar dieta: ' + result.mensagem);
