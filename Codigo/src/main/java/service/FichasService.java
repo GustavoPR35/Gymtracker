@@ -31,9 +31,7 @@ public class FichasService {
             // Validações
             if (nome == null || nome.isEmpty() || nome.length() > 50) {
                 response.status(400);
-                JsonObject jsonResponse = new JsonObject();
-                jsonResponse.addProperty("mensagem", "Nome deve ter até 50 caracteres.");
-                return jsonResponse.toString();
+                return criarRespostaJson("Nome deve ter até 50 caracteres.");
             }
 
             Fichas ficha = new Fichas(id_usuario, nome);
@@ -42,20 +40,14 @@ public class FichasService {
             // O insert retorna -1 se houver algum erro ao inserir a ficha
             if (idGerado != -1) {
                 response.status(201); // Status HTTP 201 Created
-                JsonObject jsonResponse = new JsonObject();
-                jsonResponse.addProperty("mensagem", "Ficha salva com sucesso!");
-                return jsonResponse.toString();
+                return criarRespostaJson("Ficha salva com sucesso!");
             } else {
                 response.status(500); // 500 Internal Server Error
-                JsonObject jsonResponse = new JsonObject();
-                jsonResponse.addProperty("mensagem", "Erro ao cadastrar a ficha.");
-                return jsonResponse.toString();
+                return criarRespostaJson("Erro ao cadastrar a ficha.");
             }
         } catch (NumberFormatException e) {
             response.status(400);
-            JsonObject jsonResponse = new JsonObject();
-            jsonResponse.addProperty("mensagem", "ID do usuário inválido.");
-            return jsonResponse.toString();
+            return criarRespostaJson("ID do usuário inválido.");
         }
     }
 
@@ -72,4 +64,110 @@ public class FichasService {
         }
     }
 
+    public Object obterFichaPorId(Request request, Response response) {
+        try {
+            int id = Integer.parseInt(request.params(":id_ficha"));
+            Fichas ficha = fichasDAO.get(id);
+
+            if (ficha != null) {
+                response.status(200); // OK
+                return ficha;
+            }
+            else {
+                response.status(500);
+                return "Não foi possível obter a ficha.";
+            }
+        } catch (NumberFormatException e) {
+			response.status(400);
+			return "ID deve ser um número";
+		} catch (Exception e) {
+			response.status(500);
+			return "Erro ao obter ficha: " + e.getMessage();
+		}
+    }
+
+    public Object update(Request request, Response response) {
+        try {
+            int id_ficha = Integer.parseInt(request.params(":id_ficha"));
+            String nome = request.params(":nome");
+
+            if (nome == null || nome.isEmpty() || nome.length() > 50) {
+                response.status(400);
+                return criarRespostaJson("Nome deve ter até 50 caracteres.");
+            }
+
+            Fichas ficha = fichasDAO.get(id_ficha);
+            ficha.setNome(nome);
+            boolean sucesso = fichasDAO.update(ficha);
+            
+            if (sucesso) {
+                response.status(200);
+				return criarRespostaJson("Ficha atualizado com sucesso");
+			} else {
+				response.status(500);
+				return criarRespostaJson("Erro ao atualizar a ficha");
+			}
+
+        } catch (NumberFormatException e) {
+			response.status(400);
+            return criarRespostaJson("ID deve ser um número");
+		} catch (Exception e) {
+			response.status(500);
+            return criarRespostaJson("Erro ao atualizar ficha: ");
+        }
+    }
+
+    public Object remove(Request request, Response response) {
+        try {
+            int id_ficha = Integer.parseInt(request.params(":id_ficha"));
+
+            Fichas ficha = fichasDAO.get(id_ficha);
+
+            if (ficha != null) {
+                boolean status = fichasDAO.delete(id_ficha);
+				if (status) {
+					response.status(204); // No Content
+					return "Ficha removida com sucesso.";
+				}
+				else {
+					response.status(500);
+					return "Não foi possível remover a ficha.";
+				}
+            }
+            else {
+                response.status(500);
+                return "Não foi possível encontrar a ficha.";
+            }
+        } catch (NumberFormatException e) {
+			response.status(400);
+			return "ID deve ser um número";
+		} catch (Exception e) {
+			response.status(500);
+			return "Erro ao deletar ficha: " + e.getMessage();
+		}
+    }
+
+    public Object listar(Request request, Response response) {
+        try {
+            List<Fichas> fichas = fichasDAO.getAll();
+
+            if (fichas != null && !fichas.isEmpty()) {
+                response.status(200); // OK
+                return fichas;
+            }
+            else {
+                response.status(404); // Não encontrado
+                return "Nenhuma ficha encontrada";
+            }
+        } catch (Exception e) {
+            response.status(500);
+            return "Erro ao listar fichas: " + e.getMessage();
+        }
+    }
+
+    private String criarRespostaJson(String mensagem) {
+        JsonObject json = new JsonObject();
+        json.addProperty("mensagem", mensagem);
+        return json.toString();
+    }
 }

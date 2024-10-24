@@ -127,6 +127,80 @@ public class ExercicioService {
             return gson.toJson(exercicio); // Converte o exercício para JSON
         }
     }
+
+    public Object update(Request request, Response response) {
+        try {
+            int id = Integer.parseInt(request.queryParams("id"));
+            String nome = request.queryParams("nome");
+            String musculo = request.queryParams("musculo");
+            String execucao = request.queryParams("execucao");
+
+            if (nome == null || nome.isEmpty() || nome.length() > 50) {
+                response.status(400);
+                return criarRespostaJson("Nome não deve ser vazio e conter até 50 caracteres");
+            }
+            if (musculo == null || nome.isEmpty()) {
+                response.status(400);
+                return criarRespostaJson("Um músculo precisa ser especificado");
+            }
+
+            if (execucao == null || execucao.isEmpty()) {
+                response.status(400);
+                return criarRespostaJson("Uma execução precisa ser incluída");
+            }
+
+            Exercicio exercicio = exercicioDAO.get(id);
+            exercicio.setNome(nome);
+            exercicio.setMusculo(musculo);
+            exercicio.setExecucao(execucao);
+            boolean sucesso = exercicioDAO.update(exercicio);
+
+            if (sucesso) {
+				response.status(200);
+				return criarRespostaJson("Exercício atualizado com sucesso");
+			} else {
+				response.status(500);
+				return criarRespostaJson("Erro ao atualizar o exercício");
+			}
+        } catch (NumberFormatException e) {
+			response.status(400);
+			return criarRespostaJson("ID deve ser um número");
+		} catch (Exception e) {
+			response.status(500);
+			return criarRespostaJson("Erro ao atualizar o exercício: " + e.getMessage());
+		}
+    }
+
+    public Object remove(Request request, Response response) {
+        try {
+            int id = Integer.parseInt(request.params(":id"));
+
+            Exercicio exercicio = exercicioDAO.get(id);
+
+            if (exercicio != null) {
+				boolean status = exercicioDAO.remove(id);
+				if (status) {
+					response.status(204); // No Content
+					return "Exercício removido com sucesso.";
+				}
+				else {
+					response.status(500);
+					return "Não foi possível remover o exercício.";
+				}
+			}
+			else {
+				response.status(500);
+				return "Não foi possível encontrar o exercício.";
+			}
+        } catch (NumberFormatException e) {
+			response.status(400);
+			return "ID deve ser um número";
+		} catch (Exception e) {
+			response.status(500);
+			return "Erro ao deletar exercício: " + e.getMessage();
+		}
+    }
+
     /*
 	 * Método pra dar uma resposta em JSON pra cada caso
 	*/

@@ -1,5 +1,7 @@
 package service;
 
+import java.util.List;
+
 import com.google.gson.JsonObject;
 
 import dao.UsuarioDAO;
@@ -156,6 +158,76 @@ public class UsuarioService {
 			response.status(500);
 			return criarRespostaJson("Erro ao atualizar o usuário: " + e.getMessage());
 		}
+	}
+
+	public Object remove(Request request, Response response) {
+		try {
+			int id = Integer.parseInt(request.params(":id"));
+
+			Usuario usuario = usuarioDAO.get(id);
+
+			if (usuario != null) {
+				boolean status = usuarioDAO.remove(id);
+				if (status) {
+					response.status(204); // No Content
+					return "Usuário removido com sucesso.";
+				}
+				else {
+					response.status(500);
+					return "Não foi possível remover o usuário.";
+				}
+			}
+			else {
+				response.status(500);
+				return "Não foi possível encontrar o usuário.";
+			}
+		} catch (NumberFormatException e) {
+			response.status(400);
+			return "ID deve ser um número";
+		} catch (Exception e) {
+			response.status(500);
+			return "Erro ao deletar usuário: " + e.getMessage();
+		}
+	}
+
+	public Object get(Request request, Response response) {
+		try {
+			int id = Integer.parseInt(request.params(":id"));
+
+			Usuario usuario = usuarioDAO.get(id);
+
+			if (usuario != null) {
+				response.status(200); // OK
+				return usuario;
+			}
+			else {
+				response.status(500);
+				return "Não foi possível encontrar o usuário.";
+			}
+		} catch (NumberFormatException e) {
+			response.status(400);
+			return "ID deve ser um número";
+		} catch (Exception e) {
+			response.status(500);
+			return "Erro ao buscar usuário: " + e.getMessage();
+		}
+	}
+
+	public Object listar(Request request, Response response) {
+		try {
+        	List<Usuario> usuarios = usuarioDAO.listar();
+			
+        	if (usuarios != null && !usuarios.isEmpty()) {
+        	    response.status(200); // OK
+        	    return usuarios;
+        	} else {
+        	    response.status(404); // Não encontrado
+        	    return "Nenhum usuário encontrado.";
+        	}
+    	} catch (Exception e) {
+    	    response.status(500);
+    	    return "Erro ao listar usuários: " + e.getMessage();
+    	}
 	}
 
 	/*

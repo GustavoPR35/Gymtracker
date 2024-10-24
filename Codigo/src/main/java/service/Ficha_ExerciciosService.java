@@ -117,6 +117,49 @@ public class Ficha_ExerciciosService {
         }
     }
 
+    public Object remove(Request request, Response response) {
+        try {
+            int id_ficha = Integer.parseInt(request.params(":id_ficha"));
+            int id_exercicio = Integer.parseInt(request.params(":id_exercicio"));
+
+            boolean status = ficha_exerciciosDAO.delete(id_ficha, id_exercicio);
+
+            if (status) {
+                response.status(204); // No Content
+                return "Exercício removido com sucesso.";
+            }
+            else {
+                response.status(500);
+                return "Não foi possível remover o exercício.";
+            }
+
+        } catch (NumberFormatException e) {
+			response.status(400);
+			return "ID deve ser um número";
+		} catch (Exception e) {
+			response.status(500);
+			return "Erro ao deletar exercício: " + e.getMessage();
+		}
+    }
+
+    public Object listar(Request request, Response response) {
+        try {
+            List<Ficha_Exercicios> exerciciosDaFicha = ficha_exerciciosDAO.getAll();
+
+            if (exerciciosDaFicha != null && !exerciciosDaFicha.isEmpty()) {
+                response.status(200); // OK
+                return exerciciosDaFicha;
+            }
+            else {
+                response.status(404);
+                return "Nenhum exercício das fichas encotrado.";
+            }
+        } catch (Exception e) {
+    	    response.status(500);
+    	    return "Erro ao listar exercícios das fichas: " + e.getMessage();
+    	}
+    }
+
     // Classe interna para representar os detalhes do exercício
     private class ExercicioDetalhado {
         @SuppressWarnings("unused")

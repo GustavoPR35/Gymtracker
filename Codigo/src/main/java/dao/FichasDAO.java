@@ -91,28 +91,36 @@ public class FichasDAO extends DAO{
         return fichas;
     }
 
-    public void update(Fichas ficha) {
+    public boolean update(Fichas ficha) {
+        boolean status = false;
         String sql = "UPDATE fichas SET nome = ? WHERE id_ficha = ?";
 
         try (PreparedStatement pst = conexao.prepareStatement(sql)) {
             pst.setString(1, ficha.getNome());
             pst.setInt(2, ficha.getIdFicha());
 
-            pst.executeUpdate();
+            int rowsAffected = pst.executeUpdate();
+	        status = (rowsAffected > 0);
         } catch (SQLException e) {
             System.err.println("Erro ao atualizar ficha: " + e.getMessage());
         }
+
+        return status;
     }
 
-    public void delete(int id) {
+    public boolean delete(int id) {
+        boolean status = false;
         String sql = "DELETE FROM fichas WHERE id_ficha = ?";
 
         try (PreparedStatement pst = conexao.prepareStatement(sql)) {
             pst.setInt(1, id);
-            pst.executeUpdate();
+            
+            int rowsAffected = pst.executeUpdate();
+	        status = (rowsAffected > 0);
         } catch (SQLException e) {
             System.err.println("Erro ao deletar ficha: " + e.getMessage());
         }
+        return status;
     }
 
     public List<Fichas> getAll() {
