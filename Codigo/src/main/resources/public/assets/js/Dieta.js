@@ -183,6 +183,7 @@ function atualizarQuantidade(element) {
     .then(data => {
         if (data.mensagem) {
             alert(data.mensagem);
+            atualizarMacros(getDietaId());
         }
     })
     .catch(error => {
