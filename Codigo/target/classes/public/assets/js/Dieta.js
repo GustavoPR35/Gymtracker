@@ -247,11 +247,29 @@ window.onclick = function(event) {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-    atualizarMacros(getDietaId());
-    carregarDieta();
-    listarAlimentosDaDieta();
-    document.getElementById('load-more').addEventListener('click', () => {
-        limite += 20; // Aumenta o limite em 20 quando o botão é clicado
-        filtrarAlimentos(); // Chama novamente a função de filtragem para exibir mais alimentos
-    });
+    let usuarioLogado = JSON.parse(localStorage.getItem('usuarioLogado'));
+    let idDieta = getDietaId();
+    if (!usuarioLogado) {
+        window.location.href = "Login.html";
+        return;
+    }
+    fetch(`/dieta/verify?id_usuario=${usuarioLogado.id}&id_dieta=${idDieta}`, {
+        method: 'GET'
+    }).then(response => {
+        if(response.status === 401){
+            alert("Você não tem permissão para acessar esta dieta.");
+            window.location.href = "Home.html";
+            return;
+        } else {
+            atualizarMacros(getDietaId());
+            carregarDieta();
+            listarAlimentosDaDieta();
+            document.getElementById('load-more').addEventListener('click', () => {
+                limite += 20;
+                filtrarAlimentos(); 
+            });
+        }
+    }).catch(error => {
+        console.error('Erro na requisicao: ', error);
+    })
 })

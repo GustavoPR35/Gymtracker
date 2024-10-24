@@ -31,6 +31,8 @@ public class Aplicacao {
 
 		get("/dieta/alimento", (request, response) -> dietaAlimentoService.listar(request, response));
 
+		get("/dieta/verify", (request, response) -> dietaService.verifyOwner(request, response));
+
 		post("/dieta/atualizarMacros", (request, response) -> dietaService.atualizarMacros(request, response));
 
 		get("/dieta/listar", (request, response) -> dietaService.getDietasPorUsuario(request, response));

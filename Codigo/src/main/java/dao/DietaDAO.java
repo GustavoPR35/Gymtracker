@@ -4,13 +4,8 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
-
-import com.google.gson.Gson;
-
-import model.AlimentoDieta;
 import model.Dieta;
-import spark.Request;
-import spark.Response;
+
 
 public class DietaDAO extends DAO {
 	public DietaDAO() {
@@ -186,5 +181,23 @@ public class DietaDAO extends DAO {
 			e.printStackTrace();
 		}
 		return dietaAtualizada;
+	}
+	public boolean verifyOwner(int idUsuario, int idDieta){
+		String sql = "SELECT COUNT(*) FROM dieta WHERE id = ? AND id_usuario = ?";
+		boolean res = false;
+		try (PreparedStatement pst = conexao.prepareStatement(sql)) {
+			pst.setInt(1, idDieta);
+			pst.setInt(2, idUsuario);
+			ResultSet rs = pst.executeQuery();
+			if(rs.next()){
+				int count = rs.getInt(1);
+				if (count > 0) {
+					res = true;
+				}
+			}
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
+		return res;
 	}
 }

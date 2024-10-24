@@ -91,4 +91,21 @@ public class DietaService {
 			return "{ \"mensagem\": \"Erro ao atualizar macros: " + e.getMessage() + "\" }";
 		}
 	}
+    public Object verifyOwner(Request request, Response response) {
+        try{
+            int idUsuario = Integer.parseInt(request.queryParams("id_usuario"));
+            int idDieta = Integer.parseInt(request.queryParams("id_dieta"));
+            boolean res = dietaDAO.verifyOwner(idUsuario, idDieta);
+            if (!res) {
+                response.status(401);
+                return "Usuário não autorizado a acessar esta dieta.";
+            }
+            
+            response.status(200);
+            return "Acesso autorizado.";
+        } catch (Exception e) {
+            response.status(500);
+            return "Erro no servidor ao verificar a propriedade da dieta.";
+        }
+    }
 }
