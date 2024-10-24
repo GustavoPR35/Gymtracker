@@ -25,7 +25,7 @@ async function atualizarDadosUsuario(event) {
         if (response.ok) {
             const usuario = await response.json();
             armazenarUsuarioLogado(usuario);
-            //window.location.href = '/pages/Home.html';
+            window.location.href = '/pages/Home.html';
         } else {
             const result = await response.json();
             document.getElementById('mensagem-aviso').innerText = result.mensagem;
