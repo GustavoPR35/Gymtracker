@@ -62,7 +62,7 @@ async function carregarAlimentosDoBanco() {
 
         alimentos.forEach(alimento => {
             const li = document.createElement('li');
-            li.textContent = alimento.nome; // Supondo que 'nome' é a propriedade que contém o nome do alimento
+            li.textContent = alimento.nome; 
             li.setAttribute('data-id', alimento.id); // Adiciona o ID do alimento para uso posterior
             li.onclick = function() {
                 selecionarAlimento(alimento.id, alimento.nome); // Chama a função para selecionar o alimento

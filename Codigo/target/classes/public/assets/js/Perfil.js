@@ -3,7 +3,12 @@ async function atualizarDadosUsuario(event) {
 
     const updateForm = document.getElementById('form-cadastro');
     const formData = new FormData(updateForm);
-
+    let altura = parseFloat(formData.get('altura'));
+    let peso = parseFloat(formData.get('peso'));
+    altura = altura.toFixed(2);
+    peso = peso.toFixed(2);
+    formData.set('altura', altura);
+    formData.set('peso', peso);
     // Pega o ID do usuário armazenado no localStorage
     const usuarioLogado = JSON.parse(localStorage.getItem('usuarioLogado'));
     if (usuarioLogado && usuarioLogado.id) {
@@ -11,7 +16,6 @@ async function atualizarDadosUsuario(event) {
     }
 
     const userData = new URLSearchParams(formData);
-
     try {
         const response = await fetch('/usuario/update', {
             method: 'POST',
@@ -21,7 +25,7 @@ async function atualizarDadosUsuario(event) {
         if (response.ok) {
             const usuario = await response.json();
             armazenarUsuarioLogado(usuario);
-            window.location.href = '/pages/Home.html';
+            //window.location.href = '/pages/Home.html';
         } else {
             const result = await response.json();
             document.getElementById('mensagem-aviso').innerText = result.mensagem;
