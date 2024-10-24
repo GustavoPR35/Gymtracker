@@ -66,4 +66,9 @@ document.getElementById('workout-form').addEventListener('submit', function(even
     displayFichas();
 });
 
-document.addEventListener('DOMContentLoaded', displayFichas);
+document.addEventListener('DOMContentLoaded', function() {
+    const perfil = JSON.parse(localStorage.getItem('usuarioLogado'));
+    if(!perfil)
+        window.location.href = "Login.html";
+    displayFichas();
+});

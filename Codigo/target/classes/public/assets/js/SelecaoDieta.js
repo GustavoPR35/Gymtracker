@@ -51,7 +51,7 @@ async function listarDietas() {
     const usuarioLogado = JSON.parse(localStorage.getItem('usuarioLogado'));
 
     if (!usuarioLogado) {
-        alert("Usuário não está logado.");
+        window.location.href = "Login.html";
         return;
     }
 

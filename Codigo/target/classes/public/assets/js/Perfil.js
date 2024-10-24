@@ -43,10 +43,12 @@ function logout(){
 
 window.onload = function() {
     const usuarioLogado = JSON.parse(localStorage.getItem('usuarioLogado'));
-    if (usuarioLogado) {
-        document.getElementById('nome-cadastro').value = usuarioLogado.nome;
-        document.getElementById('altura-cadastro').value = usuarioLogado.altura;
-        document.getElementById('peso-cadastro').value = usuarioLogado.peso;
-        document.getElementById('data-nascimento-cadastro').value = usuarioLogado.dataNascimento;
+    if (!usuarioLogado) {
+        window.location.href = "Login.html";
+        return;
     }
+    document.getElementById('nome-cadastro').value = usuarioLogado.nome;
+    document.getElementById('altura-cadastro').value = usuarioLogado.altura;
+    document.getElementById('peso-cadastro').value = usuarioLogado.peso;
+    document.getElementById('data-nascimento-cadastro').value = usuarioLogado.dataNascimento;
 }
