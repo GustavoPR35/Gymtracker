@@ -86,6 +86,20 @@ public class DietaAlimentoDAO extends DAO {
 		}
 		return status;
 	}
+	public boolean removeAll(int idDieta){
+		boolean status = false;
+		String sql = "DELETE FROM dietas_alimentos WHERE id_dieta = ?";
+		try (PreparedStatement pst = conexao.prepareStatement(sql)) {
+			pst.setInt(1, idDieta);
+			int rowsAffected = pst.executeUpdate();
+			if (rowsAffected > 0) {
+				status = true;
+			}
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
+		return status;
+	}
     public List<AlimentoDieta> listar(int idDieta) {
         List<AlimentoDieta> alimentos = new ArrayList<>();
 		String sql = "SELECT dietas_alimentos.id AS id_dieta_alimento, alimentos.id AS id_alimento, alimentos.nome, dietas_alimentos.quantidade FROM alimentos JOIN dietas_alimentos ON alimentos.id = dietas_alimentos.id_alimento WHERE dietas_alimentos.id_dieta = ?";        
@@ -106,4 +120,17 @@ public class DietaAlimentoDAO extends DAO {
         }        
         return alimentos;
     }
+	public int contarAlimentos(int dietaId){
+		String sql = "SELECT COUNT(*) FROM dietas_alimentos WHERE id_dieta = ?";
+		try (PreparedStatement pst = conexao.prepareStatement(sql)) {
+			pst.setInt(1, dietaId);
+			ResultSet rs = pst.executeQuery();
+			if(rs.next()){
+				return rs.getInt(1);
+			}
+		} catch (SQLException e){
+			e.printStackTrace();
+		}
+		return 0;
+	}
 }

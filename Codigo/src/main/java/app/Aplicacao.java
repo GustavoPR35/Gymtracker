@@ -8,6 +8,7 @@ import service.DietaAlimentoService;
 import static spark.Spark.port;
 import static spark.Spark.post;
 import static spark.Spark.get;
+import static spark.Spark.delete;
 import static spark.Spark.staticFiles;
 
 public class Aplicacao {
@@ -27,15 +28,21 @@ public class Aplicacao {
 		
 		post("/dieta/alimento/remover", (request, response) -> dietaAlimentoService.remover(request, response));
 
+		delete("/dieta/alimento/removerAll/:id", (request, response) -> dietaAlimentoService.removerAll(request, response));
+
 		post("/dieta/alimento/atualizar", (request, response) -> dietaAlimentoService.atualizar(request, response));
 
 		get("/dieta/alimento", (request, response) -> dietaAlimentoService.listar(request, response));
+
+		get("/dieta/alimento/quantidade/:id", (request, response) -> dietaAlimentoService.contarAlimentos(request, response));
 
 		get("/dieta/verify", (request, response) -> dietaService.verifyOwner(request, response));
 
 		post("/dieta/atualizarMacros", (request, response) -> dietaService.atualizarMacros(request, response));
 
 		get("/dieta/listar", (request, response) -> dietaService.getDietasPorUsuario(request, response));
+
+		delete("/dieta/:id", (request, response) -> dietaService.deletarDieta(request, response));
 
 		get("/dieta/:id", (request, response) -> dietaService.getDietaById(request, response));		
 		

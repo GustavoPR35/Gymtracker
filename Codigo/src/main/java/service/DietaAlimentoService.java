@@ -71,4 +71,30 @@ public class DietaAlimentoService {
 	        return "{ \"mensagem\": \"Erro ao listar alimentos: " + e.getMessage() + "\" }";
 	    }
 	}
+	public Object removerAll(Request request, Response response){
+		try {
+			int idDieta = Integer.parseInt(request.params(":id"));
+			boolean res = dietaAlimentoDAO.removeAll(idDieta);
+			if(res){
+				response.status(200);
+				return "{ \"mensagem\": \"Alimentos removidos da dieta com sucesso!\" }";
+			} else {
+				response.status(400);
+				return "{ \"mensagem\": \"Erro ao remover os alimentos da dieta\" }";
+			}
+		} catch (Exception e) {
+			response.status(500);
+			return "{ \"mensagem\": \"Erro ao remover alimentos: " + e.getMessage() + "\" }";
+		}
+	}
+	public Object contarAlimentos(Request request, Response response){
+		try {
+			int idDieta = Integer.parseInt(request.params(":id"));
+			int quantidadeAlimentos = dietaAlimentoDAO.contarAlimentos(idDieta);
+			return quantidadeAlimentos;
+		} catch (Exception e) {
+			response.status(500);
+			return "{ \"mensagem\": \"Erro ao contar alimentos: " + e.getMessage() + "\" }";
+		}
+	}
 }

@@ -239,7 +239,48 @@ function abrirModal() {
 function fecharModal() {
     document.getElementById("modal-alimentos").style.display = "none";
 }
-  
+ 
+function removerDieta(){
+    let dietaId = getDietaId();
+    let qtdAlimentos = 0;
+    fetch(`/dieta/alimento/quantidade/${dietaId}`, {
+        method: 'GET',
+        headers: {
+            'Content-Type': 'application/json'
+        }
+    }).then(response => {
+        if(!response.ok) {
+            throw new Error("Erro ao contar alimentos");
+        }
+        return response.json();
+    }).then(data => {
+        qtdAlimentos = data;
+        if(qtdAlimentos > 0){
+            fetch(`/dieta/alimento/removerAll/${dietaId}`, {
+                method: 'DELETE',
+                headers: {
+                    'Content-Type': 'application/json'
+                }
+            }).catch(error => console.error('Erro: ', error));
+        }
+        fetch(`/dieta/${dietaId}`, {
+            method: 'DELETE',
+            headers: {
+                'Content-Type': 'application/json'
+            }
+        }).then(response => {
+            if(response.ok) {
+                alert("Dieta removida com sucesso");
+                window.location.href = "SelecaoDieta.html";
+            } else {
+                console.log("Erro ao remover a dieta");
+            }
+        }).catch(error => console.error('Erro: ', error));
+    }).catch(error => {
+        console.error("Erro: ", error);
+    })
+}
+
   // Fecha o modal ao clicar fora dele
 window.onclick = function(event) {
     if (event.target == document.getElementById("modal-alimentos")) {

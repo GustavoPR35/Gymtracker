@@ -1,5 +1,7 @@
 package service;
 
+import static spark.Spark.routes;
+
 import java.util.List;
 
 import com.google.gson.Gson;
@@ -100,12 +102,28 @@ public class DietaService {
                 response.status(401);
                 return "Usuário não autorizado a acessar esta dieta.";
             }
-            
             response.status(200);
             return "Acesso autorizado.";
         } catch (Exception e) {
             response.status(500);
             return "Erro no servidor ao verificar a propriedade da dieta.";
+        }
+    }
+    public Object deletarDieta(Request request, Response response){
+        try {
+            int idDieta = Integer.parseInt(request.params(":id"));
+            boolean res = dietaDAO.remove(idDieta);
+            if(res){
+                response.status(200);
+                return "Dieta removida com sucesso";
+            } else {
+                response.status(400);
+                return "Erro ao remover dieta";
+            }
+        } catch (Exception e) {
+            response.status(500);
+            System.out.println(e);
+            return "Erro no servidor ao tentar remover a dieta";
         }
     }
 }
