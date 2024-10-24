@@ -4,7 +4,13 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
+
+import com.google.gson.Gson;
+
+import model.AlimentoDieta;
 import model.Dieta;
+import spark.Request;
+import spark.Response;
 
 public class DietaDAO extends DAO {
 	public DietaDAO() {
@@ -146,5 +152,39 @@ public class DietaDAO extends DAO {
 	        System.err.println("Erro ao buscar alimentos: " + e.getMessage());
 	    }
 	    return dietas;
+	}
+	public Dieta atualizarMacros(int idDieta) {
+		String sql = "SELECT ROUND(SUM(a.calorias * da.quantidade / 100)::numeric, 2) AS total_calorias, ROUND(SUM(a.carboidratos * da.quantidade / 100)::numeric, 2) AS total_carboidratos, ROUND(SUM(a.proteinas * da.quantidade / 100)::numeric, 2) AS total_proteinas, ROUND(SUM(a.gordura * da.quantidade / 100)::numeric, 2) AS total_gordura FROM alimentos a JOIN dietas_alimentos da ON a.id = da.id_alimento WHERE da.id_dieta = ?";
+		Dieta dietaAtualizada = new Dieta();
+	
+		try (PreparedStatement pst = conexao.prepareStatement(sql)) {
+			pst.setInt(1, idDieta);
+			ResultSet rs = pst.executeQuery();
+	
+			if (rs.next()) {
+				int totalCalorias = rs.getInt("total_calorias");
+				double totalCarboidratos = rs.getDouble("total_carboidratos");
+				double totalProteinas = rs.getDouble("total_proteinas");
+				double totalGordura = rs.getDouble("total_gordura");
+	
+				String updateSql = "UPDATE dieta SET calorias_total = ?, carbo_total = ?, proteina_total = ?, gordura_total = ? WHERE id = ?";
+				try (PreparedStatement updatePst = conexao.prepareStatement(updateSql)) {
+					updatePst.setInt(1, totalCalorias);
+					updatePst.setDouble(2, totalCarboidratos);
+					updatePst.setDouble(3, totalProteinas);
+					updatePst.setDouble(4, totalGordura);
+					updatePst.setInt(5, idDieta);
+					updatePst.executeUpdate();
+				}
+				dietaAtualizada.setId(idDieta);
+				dietaAtualizada.setCaloriasTotal(totalCalorias);
+				dietaAtualizada.setCarboTotal(totalCarboidratos);
+				dietaAtualizada.setProteinaTotal(totalProteinas);
+				dietaAtualizada.setGorduraTotal(totalGordura);
+			}
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
+		return dietaAtualizada;
 	}
 }

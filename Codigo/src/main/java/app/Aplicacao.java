@@ -21,18 +21,22 @@ public class Aplicacao {
 		
 		port(4919);
 		
-		staticFiles.externalLocation("src/main/resources/public");
+		staticFiles.externalLocation("C:\\Users\\PC\\Desktop\\gymtracker\\Codigo\\src\\main\\resources\\public");
 		
 		post("/dieta/alimento/adicionar", (request, response) -> dietaAlimentoService.adicionar(request, response));
 		
 		post("/dieta/alimento/remover", (request, response) -> dietaAlimentoService.remover(request, response));
-		
-		get("/dieta/:id/alimentos", (request, response) -> dietaAlimentoService.listar(request, response));
-		
-		get("/dieta/listar", (request, response) -> dietaService.getDietasPorUsuario(request, response));
-		
-		get("/dieta/:id", (request, response) -> dietaService.getDietaById(request, response));		
 
+		post("/dieta/alimento/atualizar", (request, response) -> dietaAlimentoService.atualizar(request, response));
+
+		get("/dieta/alimento", (request, response) -> dietaAlimentoService.listar(request, response));
+
+		post("/dieta/atualizarMacros", (request, response) -> dietaService.atualizarMacros(request, response));
+
+		get("/dieta/listar", (request, response) -> dietaService.getDietasPorUsuario(request, response));
+
+		get("/dieta/:id", (request, response) -> dietaService.getDietaById(request, response));		
+		
 		post("/dieta/criar", (request, response) -> dietaService.criarDieta(request, response));
 		
 		get("/alimentos", (request, response) -> alimentoService.getAlimentos(request, response) );
@@ -42,10 +46,5 @@ public class Aplicacao {
 		post("/usuario/login", (request, response) -> usuarioService.verificarLogin(request, response) );
 
 		post("/usuario/update", (request, response) -> usuarioService.update(request, response) );
-	}
-
-	private static void delete(String string, Object object) {
-		// TODO Auto-generated method stub
-		
 	}
 }

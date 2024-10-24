@@ -1,0 +1,14 @@
+service\UsuarioService.class
+model\Alimento.class
+service\DietaAlimentoService.class
+service\DietaService.class
+dao\DAO.class
+app\Aplicacao.class
+service\AlimentoService.class
+model\AlimentoDieta.class
+model\Dieta.class
+model\Usuario.class
+dao\DietaAlimentoDAO.class
+dao\UsuarioDAO.class
+dao\DietaDAO.class
+dao\AlimentoDAO.class

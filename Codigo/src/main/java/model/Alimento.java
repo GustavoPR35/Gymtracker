@@ -42,6 +42,22 @@ public class Alimento {
 	public double getQuantidade() {
 		return this.quantidade;
 	}
+	public int getCalorias(double quantidade) {
+		double caloriasTotais = (getCarboidratos(quantidade) * 4) + (getProteinas(quantidade) * 4) + (getGordura(quantidade) * 9);
+		return (int)caloriasTotais;
+	}
+	public double getCarboidratos(double quantidade) {
+		double carboPorGrama = this.carboidratos / 100;
+		return carboPorGrama * quantidade;
+	}
+	public double getProteinas(double quantidade) {
+		double proteinaPorGrama = this.proteinas / 100;
+		return proteinaPorGrama * quantidade;
+	}
+	public double getGordura(double quantidade) {
+		double gorduraPorGrama = this.gordura / 100; 
+		return gorduraPorGrama * quantidade;
+	}
 	public void setId(int id) {
 		this.id = id;
 	}

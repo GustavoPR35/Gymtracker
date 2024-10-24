@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Página da Dieta</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="../assets/css/Dieta.css">
+    <script src="../assets/js/Dieta.js"></script>
+    <script src="https://kit.fontawesome.com/fd3c424b96.js" crossorigin="anonymous"></script>
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="container-nav">
+                <button class="back-button" onclick="window.location.href='SelecaoDieta.html'">&#x2190;</button>
+                <h1>Nome da Dieta</h1>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <div id="modal-alimentos" class="modal">
+            <div class="modal-content">
+              <span class="close" onclick='fecharModal()'>&times;</span>
+              <h2>Adicionar Alimento</h2>
+              
+              <!-- Input de pesquisa -->
+              <input type="text" id="pesquisa-alimento" placeholder="Pesquisar alimento..." oninput="filtrarAlimentos()">
+              
+              <!-- Lista de alimentos (inicialmente oculta ou com todos os alimentos) -->
+              <ul id="lista-alimentos">
+                <!-- Lista será preenchida dinamicamente -->
+              </ul>
+              <button id="load-more" style="display:none;">Carregar mais</button>
+              <!-- Formulário para adicionar a quantidade -->
+              <div id="form-adicionar-alimento" style="display:none;">
+                <label for="quantidade">Quantidade (em gramas):</label>
+                <input type="number" id="quantidade-gramas" min="1">
+                <button onclick="adicionarAlimentoSelecionado()">Adicionar</button>
+            </div>
+        </div>
+        </div>
+        <section id="diet-info">
+            <div class="total-calories">
+                <p>Calorias Totais: <span id="total-calorias">xxx kcal</span></p>
+            </div>
+            <div class="nutrients">
+                <div class="nutri" id="carbs">
+                    <p>Carboidratos <i class="bi bi-pencil-square edit-icon"></i></p>
+                    <span id="carbs-value">xx g</span>
+                    <input type="number" class="edit-input" id="carbs-input" style="display: none;">
+                    <button class="save-button" id="carbs-save" style="display: none;">Salvar</button>
+                </div>
+                <div class="divisao-nutri"></div> <!-- Divisão visual no css -->
+                <div class="nutri" id="proteins">
+                    <p>Proteínas <i class="bi bi-pencil-square edit-icon"></i></p>
+                    <span id="proteins-value">xx g</span>
+                    <input type="number" class="edit-input" id="proteins-input" style="display: none;">
+                    <button class="save-button" id="proteins-save" style="display: none;">Salvar</button>
+                </div>
+                <div class="divisao-nutri"></div>
+                <div class="nutri" id="fats">
+                    <p>Gorduras <i class="bi bi-pencil-square edit-icon"></i></p>
+                    <span id="fats-value">xx g</span>
+                    <input type="number" class="edit-input" id="fats-input" style="display: none;">
+                    <button class="save-button" id="fats-save" style="display: none;">Salvar</button>
+                </div>
+            </div>
+            <button id="scan-label">Escanear Rótulo</button>
+            <button id="add-alimento" onclick="abrirModal()">Adicionar alimento</button>
+        </section>
+        <div id="lista_dos_alimentos_dieta">
+            <ul id="lista-alimentos-dieta">
+
+            </ul>
+        </div>
+        <!-- Barra de navegação fixa na parte inferior -->
+        <nav id="bottom-nav">
+            <a href="SelecaoDieta.html" class="nav-link"><i class="fas fa-apple-alt"></i></a>
+            <a href="Home.html" class="nav-link"><i class="fas fa-home"></i></a>
+            <a href="CadastroFicha.html" class="nav-link"><i class="fas fa-plus"></i></a>
+        </nav>
+    </main>
+</body>
+</html>

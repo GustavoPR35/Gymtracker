@@ -5,6 +5,7 @@ import java.util.List;
 import com.google.gson.Gson;
 
 import dao.DietaDAO;
+import model.AlimentoDieta;
 import model.Dieta;
 import spark.Request;
 import spark.Response;
@@ -74,4 +75,20 @@ public class DietaService {
             return "{ \"mensagem\": \"Erro ao buscar dietas: " + e.getMessage() + "\" }";
         }
     }
+	public Object atualizarMacros(Request request, Response response) {
+		try {
+			String body = request.body();
+			Gson gson = new Gson();
+			AlimentoDieta alimentoDTO = gson.fromJson(body, AlimentoDieta.class);
+			int idDieta = alimentoDTO.getIdDieta(); // Pegando o idDieta do parâmetro da URL
+			// Chame o método que atualiza os macros na tabela de dietas
+			Dieta dietaAtualizada = dietaDAO.atualizarMacros(idDieta);
+            gson = new Gson();
+			response.status(200);
+			return gson.toJson(dietaAtualizada);
+		} catch (Exception e) {
+			response.status(500);
+			return "{ \"mensagem\": \"Erro ao atualizar macros: " + e.getMessage() + "\" }";
+		}
+	}
 }

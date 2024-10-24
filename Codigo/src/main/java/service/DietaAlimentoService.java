@@ -3,8 +3,6 @@ package service;
 import java.util.List;
 import model.AlimentoDieta;
 import com.google.gson.Gson;
-
-import model.Alimento;
 import dao.DietaAlimentoDAO;
 import spark.Request;
 import spark.Response;
@@ -18,7 +16,6 @@ public class DietaAlimentoService {
 		this.dietaAlimentoDAO = dietaAlimentoDAO;
 	}
 	public Object adicionar(Request request, Response response) {
-		System.out.println("caguei na ropa");
 	    try {
 	        String body = request.body();
 	        Gson gson = new Gson();
@@ -34,12 +31,28 @@ public class DietaAlimentoService {
 	        return "{ \"mensagem\": \"Erro ao adicionar alimento: " + e.getMessage() + "\" }";
 	    }
 	}
+	public Object atualizar(Request request, Response response) {
+	    try {
+			String body = request.body();
+			Gson gson = new Gson();
+			AlimentoDieta alimentoDTO = gson.fromJson(body, AlimentoDieta.class);
+	        int id = alimentoDTO.getId();
+	        double quantidade = alimentoDTO.getQuantidade();
+	        dietaAlimentoDAO.update(id, quantidade);
+	        response.status(200);
+	        return "{ \"mensagem\": \"Quantidade atualizada com sucesso!\" }";
+	    } catch (Exception e) {
+	        response.status(500);
+	        return "{ \"mensagem\": \"Erro ao alterar a quantidade: " + e.getMessage() + "\" }";
+	    }
+	}
 	public Object remover(Request request, Response response) {
 	    try {
-	        int idDieta = Integer.parseInt(request.queryParams("id_dieta"));
-	        int idAlimento = Integer.parseInt(request.queryParams("id_alimento"));
-
-	        dietaAlimentoDAO.remove(idDieta, idAlimento);
+			String body = request.body();
+			Gson gson = new Gson();
+			AlimentoDieta alimentoDTO = gson.fromJson(body, AlimentoDieta.class);
+	        int id = alimentoDTO.getId();
+	        dietaAlimentoDAO.remove(id);
 	        response.status(200);
 	        return "{ \"mensagem\": \"Alimento removido da dieta com sucesso!\" }";
 	    } catch (Exception e) {
@@ -49,8 +62,8 @@ public class DietaAlimentoService {
 	}
 	public Object listar(Request request, Response response) {
 	    try {
-	        int idDieta = Integer.parseInt(request.params(":id"));
-	        List<Alimento> alimentos = dietaAlimentoDAO.listar(idDieta);
+	        int idDieta = Integer.parseInt(request.queryParams("id_dieta"));
+	        List<AlimentoDieta> alimentos = dietaAlimentoDAO.listar(idDieta);
 	        response.type("application/json");
 	        return new Gson().toJson(alimentos);
 	    } catch (Exception e) {

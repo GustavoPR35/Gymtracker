@@ -202,6 +202,67 @@ main {
     margin-bottom: 10px;
 }
 
+#lista_dos_alimentos_dieta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 2.5rem;
+    margin-top: 10px;
+    border-radius: 10px;
+    box-shadow: rgba(0, 0, 0, 0.3);
+    padding: 10px;
+    background-color: #222;
+}
+
+#alimento-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10rem;
+}
+
+#nome-do-alimento {
+    font-weight: bold;
+    text-align: center;
+}
+
+#quantidade-do-alimento {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+#quantidade-do-alimento input{
+    padding: 5px;
+}
+
+#quantidade-do-alimento input:focus{
+    outline: none;
+}
+
+#lista_dos_alimentos_dieta li {
+    list-style: none;
+    background-color: #313131;
+    padding: 20px;
+    border-radius: 8px;
+    color: #ff6600;
+    display: flex;
+    justify-content: space-between;
+    margin-right: 10px;
+    margin-bottom: 10px;
+    border-right: solid;
+    border-bottom: solid;
+    border-width: 2px;
+    border-color: #e47e39;
+    border-bottom-left-radius: 0px;
+    border-top-right-radius: 0px;
+}
+
+#icon-excluir-alimento {
+    cursor: pointer;
+}
+
 @media (max-width: 768px) {
     .divisao-nutri {
         margin-left: 15px;
