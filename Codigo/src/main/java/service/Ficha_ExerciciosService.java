@@ -1,0 +1,153 @@
+package service;
+
+import java.util.List;
+import java.util.stream.Collectors;
+
+import com.google.gson.Gson;
+import com.google.gson.JsonObject;
+
+import dao.ExercicioDAO;
+import dao.Ficha_ExerciciosDAO;
+import model.Exercicio;
+import model.Ficha_Exercicios;
+import spark.Request;
+import spark.Response;
+
+public class Ficha_ExerciciosService {
+    
+    private final Ficha_ExerciciosDAO ficha_exerciciosDAO;
+    private final ExercicioDAO exercicioDAO;
+    private final Gson gson = new Gson();
+
+    public Ficha_ExerciciosService() {
+        this.ficha_exerciciosDAO = new Ficha_ExerciciosDAO();
+        this.exercicioDAO = new ExercicioDAO();
+    }
+
+    public Ficha_ExerciciosService(Ficha_ExerciciosDAO ficha_exerciciosDAO, ExercicioDAO exercicioDAO) {
+        this.ficha_exerciciosDAO = ficha_exerciciosDAO;
+        this.exercicioDAO = exercicioDAO;
+    }
+
+    public Object add(Request request, Response response) {
+        try {
+            int id_ficha = Integer.parseInt(request.queryParams("id_ficha"));
+            int id_exercicio = Integer.parseInt(request.queryParams("id_exercicio"));
+            String diaSemana = request.queryParams("dia_semana");
+            
+            Ficha_Exercicios ficha_exercicio = new Ficha_Exercicios(id_ficha, id_exercicio, diaSemana);
+            int idGerado = ficha_exerciciosDAO.insert(ficha_exercicio); // Insere a ficha e obtém o ID gerado
+
+            // O insert retorna -1 se houver algum erro ao inserir a ficha
+            if (idGerado != -1) {
+                response.status(201); // Status HTTP 201 Created
+                response.redirect("/pages/Home.html");
+                return null;
+            } else {
+                response.status(500); // 500 Internal Server Error
+                return "Erro ao cadastrar a ficha.";
+            }
+        } catch (NumberFormatException e) {
+            response.status(400);
+            return "ID do usuário inválido.";
+        }
+    }
+
+    public Object update(Request request, Response response) {
+        try {
+            int id_ficha = Integer.parseInt(request.queryParams("id_ficha"));
+            int id_exercicio = Integer.parseInt(request.queryParams("id_exercicio"));
+            String diaSemana = request.queryParams("dia_semana");
+            int series = Integer.parseInt(request.queryParams("series"));
+            int repeticoes = Integer.parseInt(request.queryParams("repeticoes"));
+            String observacoes = request.queryParams("observacoes");
+            
+            Ficha_Exercicios ficha_exercicio = ficha_exerciciosDAO.get(id_ficha);
+
+            if (ficha_exercicio == null) {
+                response.status(404); // 404 Not Found
+                return "Ficha de exercícios não encontrada.";
+            }
+
+            ficha_exercicio.setIdExercicio(id_exercicio);
+            ficha_exercicio.setDiaSemana(diaSemana);
+            ficha_exercicio.setSeries(series);
+            ficha_exercicio.setRepeticoes(repeticoes);
+            ficha_exercicio.setObservacoes(observacoes);
+
+            boolean sucesso = ficha_exerciciosDAO.update(ficha_exercicio);
+
+            if (sucesso) {
+                response.status(200); // 200 OK
+                return null;
+            } else {
+                response.status(500); // 500 Internal Server Error
+                return criarRespostaJson("Erro ao atualizar a ficha de exercícios.");
+            }
+
+        } catch (NumberFormatException e) {
+            response.status(400);
+            return "ID do usuário inválido.";
+        }
+    }
+
+    public Object obterExerciciosPorFichaId(Request request, Response response) {
+        try {
+            int idFicha = Integer.parseInt(request.params(":id"));
+            List<Ficha_Exercicios> fichaExercicios = ficha_exerciciosDAO.getByFichaId(idFicha);
+
+            // Adiciona os detalhes dos exercícios
+            List<ExercicioDetalhado> exerciciosDetalhados = fichaExercicios.stream().map(fichaExercicio -> {
+                Exercicio exercicio = exercicioDAO.get(fichaExercicio.getIdExercicio());
+                return new ExercicioDetalhado(
+                    exercicio.getNome(),
+                    exercicio.getMusculo(),
+                    fichaExercicio.getDiaSemana(),
+                    fichaExercicio.getRepeticoes(),
+                    fichaExercicio.getSeries(),
+                    fichaExercicio.getObservacoes()
+                );
+            }).collect(Collectors.toList());
+
+            response.status(200); // 200 OK
+            return gson.toJson(exerciciosDetalhados);
+        } catch (NumberFormatException e) {
+            response.status(400);
+            return "ID da ficha inválido.";
+        }
+    }
+
+    // Classe interna para representar os detalhes do exercício
+    private class ExercicioDetalhado {
+        @SuppressWarnings("unused")
+        private final String nome;
+        @SuppressWarnings("unused")
+        private final String musculo;
+        @SuppressWarnings("unused")
+        private final String diadasemana;
+        @SuppressWarnings("unused")
+        private final int reps;
+        @SuppressWarnings("unused")
+        private final int sets;
+        @SuppressWarnings("unused")
+        private final String observacoes;
+
+        public ExercicioDetalhado(String nome, String musculo, String diadasemana, int reps, int sets, String observacoes) {
+            this.nome = nome;
+            this.musculo = musculo;
+            this.diadasemana = diadasemana;
+            this.reps = reps;
+            this.sets = sets;
+            this.observacoes = observacoes;
+        }
+    }
+
+    /*
+	 * Método pra dar uma resposta em JSON pra cada caso
+	*/
+	private String criarRespostaJson(String mensagem) {
+        JsonObject json = new JsonObject();
+        json.addProperty("mensagem", mensagem);
+        return json.toString();
+    }
+}

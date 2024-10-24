@@ -20,68 +20,83 @@ function deletarExercicio(index, dia) {
     showExercises();
 }
 
-function showExercises(){
-    if(fichaSelecionada) {
+document.addEventListener('DOMContentLoaded', function() {
+    showExercises();
+});
+
+async function showExercises() {
+    const fichaSelecionada = JSON.parse(localStorage.getItem('fichaSelecionada'));
+
+    if (fichaSelecionada && fichaSelecionada.id) {
         const campoFicha = document.getElementById('nome-ficha-input');
-        const diasSemana = ['segunda', 'terca', 'quarta', 'quinta', 'sexta', 'sabado', 'domingo'];
-        diasSemana.forEach(dia => {
-            const divDia = document.getElementById(dia).querySelector('.exercicios-list');
-            divDia.innerHTML = "";
-            if (fichaSelecionada.exercicios[dia] && fichaSelecionada.exercicios[dia].length > 0) {
-                fichaSelecionada.exercicios[dia].forEach((exercicio, index) => {
-                    const exercicioItem = document.createElement('div');
-                    exercicioItem.setAttribute("id", "div-exercicio");
-                    const exercicioNome = document.createElement('span');
-
-                    exercicioNome.setAttribute("class", "exerc-nome");
-
-                    const exercicioPeso = document.createElement('span');
-                    const exercicioReps = document.createElement('span');
-
-                    exercicioReps.setAttribute("class", "exerc-reps");
-
-                    const exercicioObs = document.createElement('span');
-
-                    exercicioObs.setAttribute("class", "exerc-obs");
-
-                    const exercicioMusculo = document.createElement('span');
-
-                    exercicioMusculo.setAttribute("class", "exerc-musculo");
-
-                    const exercicioDelete = document.createElement('span');
-                    exercicioNome.innerHTML += exercicio.nome;
-
-                    exercicioPeso.innerHTML += exercicio.peso + " Kg";
-                    exercicioReps.innerHTML += exercicio.repeticoes + " Reps";
-                    if(exercicio.observacoes)
-                        exercicioObs.innerHTML += exercicio.observacoes;
-                    else
-                        exercicioObs.innerHTML += "Sem observações";
-                    exercicioMusculo.innerHTML += "Músculo: " + exercicio.categoria;
-                    exercicioDelete.innerHTML += `<i class="fa-solid fa-trash"></i>`;
-                    exercicioDelete.classList.add("ficha-delete-btn");
-                    exercicioDelete.addEventListener('click', function() {
-                        deletarExercicio(index, dia);
-                    });
-                    exercicioItem.appendChild(exercicioNome);
-                    exercicioItem.appendChild(exercicioMusculo);
-                    exercicioItem.appendChild(exercicioPeso);
-                    exercicioItem.appendChild(exercicioReps);
-                    exercicioItem.appendChild(exercicioObs);
-                    exercicioItem.appendChild(exercicioDelete);
-                    divDia.appendChild(exercicioItem);
-                });
-                const lastChildMargin = document.getElementsByClassName("exercicios-list");
-                for (let i = 0; i < lastChildMargin.length; i++) {
-                    lastChildMargin[i].setAttribute("id", "lista-exercicio-id");
-                }
-            } else {
-                const noExerciseText = document.createElement('div');
-                noExerciseText.textContent = "Nenhum exercício";
-                divDia.appendChild(noExerciseText);
-            }
-        });
         campoFicha.value = fichaSelecionada.nome;
+
+        try {
+            const response = await fetch(`/fichas/${fichaSelecionada.id}/exercicios`);
+            if (!response.ok) {
+                throw new Error('Erro ao obter exercícios');
+            }
+            const exercicios = await response.json();
+
+            const diasSemana = ['segunda', 'terca', 'quarta', 'quinta', 'sexta', 'sabado', 'domingo'];
+            diasSemana.forEach(dia => {
+                const divDia = document.getElementById(dia).querySelector('.exercicios-list');
+                divDia.innerHTML = "";
+                const exerciciosDoDia = exercicios.filter(exercicio => exercicio.diadasemana.toLowerCase() === dia);
+                if (exerciciosDoDia.length > 0) {
+                    exerciciosDoDia.forEach((exercicio, index) => {
+                        const exercicioItem = document.createElement('div');
+                        exercicioItem.setAttribute("id", "div-exercicio");
+
+                        const exercicioNome = document.createElement('span');
+                        exercicioNome.setAttribute("class", "exerc-nome");
+                        exercicioNome.innerHTML += exercicio.nome;
+
+                        const exercicioMusculo = document.createElement('span');
+                        exercicioMusculo.setAttribute("class", "exerc-musculo");
+                        exercicioMusculo.innerHTML += "Músculo: " + exercicio.musculo;
+
+                        const exercicioReps = document.createElement('span');
+                        exercicioReps.setAttribute("class", "exerc-reps");
+                        exercicioReps.innerHTML += exercicio.reps + " Reps";
+
+                        const exercicioSets = document.createElement('span');
+                        exercicioSets.setAttribute("class", "exerc-sets");
+                        exercicioSets.innerHTML += exercicio.sets + " Sets";
+
+                        const exercicioObs = document.createElement('span');
+                        exercicioObs.setAttribute("class", "exerc-obs");
+                        exercicioObs.innerHTML += exercicio.observacoes ? exercicio.observacoes : "Sem observações";
+
+                        const exercicioDelete = document.createElement('span');
+                        exercicioDelete.innerHTML += `<i class="fa-solid fa-trash"></i>`;
+                        exercicioDelete.classList.add("ficha-delete-btn");
+                        exercicioDelete.addEventListener('click', function() {
+                            deletarExercicio(index, dia);
+                        });
+
+                        exercicioItem.appendChild(exercicioNome);
+                        exercicioItem.appendChild(exercicioMusculo);
+                        exercicioItem.appendChild(exercicioReps);
+                        exercicioItem.appendChild(exercicioSets);
+                        exercicioItem.appendChild(exercicioObs);
+                        exercicioItem.appendChild(exercicioDelete);
+                        divDia.appendChild(exercicioItem);
+                    });
+
+                    const lastChildMargin = document.getElementsByClassName("exercicios-list");
+                    for (let i = 0; i < lastChildMargin.length; i++) {
+                        lastChildMargin[i].setAttribute("id", "lista-exercicio-id");
+                    }
+                } else {
+                    const noExerciseText = document.createElement('div');
+                    noExerciseText.textContent = "Nenhum exercício";
+                    divDia.appendChild(noExerciseText);
+                }
+            });
+        } catch (error) {
+            console.error('Erro:', error);
+        }
     } else {
         window.location.href = 'CadastroFicha.html';
     }
@@ -97,13 +112,13 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 });
 
-function carregarFicha(nomeFicha){
-    const fichas = JSON.parse(localStorage.getItem('fichas')) || [];
-    fichaSelecionada = fichas.find(ficha => ficha.nome === nomeFicha);
-    if(!fichaSelecionada)
-        window.location.href = 'CadastroFicha.html';
-    showExercises();
-}
+//function carregarFicha(nomeFicha){
+//    const fichas = JSON.parse(localStorage.getItem('fichas')) || [];
+//    fichaSelecionada = fichas.find(ficha => ficha.nome === nomeFicha);
+//    if(!fichaSelecionada)
+//        window.location.href = 'CadastroFicha.html';
+//    showExercises();
+//}
 
-carregarFicha(localStorage.getItem('fichaSelecionada'))
-document.addEventListener('DOMContentLoaded', showExercises());
+//carregarFicha(localStorage.getItem('fichaSelecionada'))
+//document.addEventListener('DOMContentLoaded', showExercises());

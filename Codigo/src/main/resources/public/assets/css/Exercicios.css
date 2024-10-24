@@ -192,11 +192,43 @@ section {
     font-weight: bold;
 }
 
+.exercicio input[type="checkbox"] {
+    display: none;
+}
+
+.exercicio:hover {
+    font-size: large;
+    color: #e47e39;
+    cursor: pointer;
+}
+
+.exercicio.checked {
+    color: white;
+    background-color: #414141;
+}
+
+.exercicio-container {
+    display: flex;
+    justify-content: space-between; /* Espaça os itens igualmente */
+    width: 100%;
+}
+
+.exercicio-container .exercicio-info i {
+    color: #ff6600;
+    font-size: larger;
+}
+
+.exercicio-container .exercicio-info i:hover {
+    color: wheat;
+}
+
 .btn-exercs {
     display: flex;
     justify-content: center; /*Alinhas horizontalmente (direção inline)*/
     margin-top: 15px;
     height: 35px;
+
+    font-size: 16px;
 }
 
 #btn-confirmar {
@@ -310,4 +342,14 @@ i.fa-solid {
     background-color: #2c2c2c;
     padding: 15px 10px;
     box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+}
+
+input#btn-confirmar:hover {
+    background-color: #bb5100;
+    border-color: #bb5100;
+    cursor: pointer;
+}
+
+input#btn-confirmar:active {
+    border: 1px solid white;
 }
