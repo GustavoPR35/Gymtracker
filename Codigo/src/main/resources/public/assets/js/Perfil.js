@@ -35,6 +35,12 @@ function armazenarUsuarioLogado(usuario) {
     localStorage.setItem('usuarioLogado', JSON.stringify(usuario));
 }
 
+function logout(){
+    localStorage.clear();
+    alert("Logout efetuado com sucesso.");
+    window.location.href = "Home.html";
+}
+
 window.onload = function() {
     const usuarioLogado = JSON.parse(localStorage.getItem('usuarioLogado'));
     if (usuarioLogado) {
