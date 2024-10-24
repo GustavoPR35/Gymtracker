@@ -50,6 +50,10 @@ async function showExercises() {
                         exercicioSets.setAttribute("class", "exerc-sets");
                         exercicioSets.innerHTML += exercicio.sets + " Sets";
 
+                        const exercicioPeso = document.createElement('span');
+                        exercicioPeso.setAttribute("clas", "exerc-peso");
+                        exercicioPeso.innerHTML += exercicio.peso + " Kg";
+
                         const exercicioObs = document.createElement('span');
                         exercicioObs.setAttribute("class", "exerc-obs");
                         exercicioObs.innerHTML += exercicio.observacoes ? exercicio.observacoes : "Sem observações";
@@ -66,6 +70,7 @@ async function showExercises() {
                         exercicioItem.appendChild(exercicioMusculo);
                         exercicioItem.appendChild(exercicioReps);
                         exercicioItem.appendChild(exercicioSets);
+                        exercicioItem.appendChild(exercicioPeso);
                         exercicioItem.appendChild(exercicioObs);
                         exercicioItem.appendChild(exercicioDelete);
                         divDia.appendChild(exercicioItem);
@@ -110,11 +115,12 @@ async function deletarExercicio(id_ficha, id_exercicio, dia_semana) {
     }
 }
 
-async function salvarExercicio(id_ficha, id_exercicio, dia_semana, reps, sets, observacoes) {
+async function salvarExercicio(id_ficha, id_exercicio, dia_semana, reps, sets, peso, observacoes) {
     try {
         const data = {
             reps: reps,
             sets: sets,
+            peso: peso,
             observacoes: observacoes
         };
         const response = await fetch(`/fichas/${id_ficha}/exercicios/${id_exercicio}/${dia_semana}`, {
@@ -207,6 +213,14 @@ function editarExercicio(exercicioItem, exercicio, id_ficha, dia) {
         event.stopPropagation();
     });
 
+    const exercicioPeso = document.createElement('input');
+    exercicioPeso.setAttribute("class", "exerc-peso");
+    exercicioPeso.type = "number";
+    exercicioPeso.value = exercicio.peso;
+    exercicioPeso.addEventListener('click', function(event) {
+        event.stopPropagation();
+    });
+
     const exercicioObsButton = document.createElement('button');
     exercicioObsButton.setAttribute("class", "exerc-obs-button");
     exercicioObsButton.innerHTML = "Ver Observação";
@@ -226,7 +240,7 @@ function editarExercicio(exercicioItem, exercicio, id_ficha, dia) {
     exercicioSave.innerHTML = "Salvar";
     exercicioSave.addEventListener('click', async function(event) {
         event.stopPropagation();
-        await salvarExercicio(id_ficha, exercicio.id_exercicio, dia, exercicioReps.value, exercicioSets.value, exercicioObsEdit.value);
+        await salvarExercicio(id_ficha, exercicio.id_exercicio, dia, exercicioReps.value, exercicioSets.value, exercicioPeso.value, exercicioObsEdit.value);
         showExercises(); // Atualiza a lista de exercícios após a edição
     });
 
@@ -234,6 +248,7 @@ function editarExercicio(exercicioItem, exercicio, id_ficha, dia) {
     exercicioItem.appendChild(exercicioMusculo);
     exercicioItem.appendChild(exercicioReps);
     exercicioItem.appendChild(exercicioSets);
+    exercicioItem.appendChild(exercicioPeso);
     exercicioItem.appendChild(exercicioObsButton);
     exercicioItem.appendChild(exercicioObsEdit);
     exercicioItem.appendChild(exercicioSave);

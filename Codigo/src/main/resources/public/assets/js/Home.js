@@ -92,7 +92,8 @@ async function displayWorkouts() {
                     exerciseItself.innerHTML += 
                     `<span class="exerc-nome">${exercicio.nome}</span>
                      | <span class="exerc-sets">Sets: ${exercicio.sets}</span> | <span class="exerc-reps"> Reps: ${exercicio.reps}</span><br>
-                    <span class="exerc-carga">Carga: ${exercicio.weight} Kg</span>`;
+                    <span class="exerc-carga">Carga: ${exercicio.peso} Kg</span><br>
+                    <span class="exerc-obs">Ver observações</span>`;
                     exerciseInfoButton.innerHTML += `<a href="InfoExercicio.html?id=${exercicio.id_exercicio}">
                                 <i class="fa-solid fa-circle-question"></i>
                                 </a>`;
@@ -101,6 +102,13 @@ async function displayWorkouts() {
                     exercise.appendChild(exerciseItself);
                     exercise.appendChild(exerciseInfoButton);
                     workoutList.appendChild(exercise);
+
+                    const exercObs = exercise.querySelector('.exerc-obs');
+
+                    exercObs.addEventListener('click', function(event) {
+                    event.stopPropagation();
+                    alert(exercicio.observacoes);
+                    });
                 });
             } else {
                 const noWorkoutPlaceholder = document.createElement('li');

@@ -10,6 +10,7 @@ public class Ficha_Exercicios {
     private String dia_semana;
     private int series;
     private int repeticoes;
+    private double peso;
     private String observacoes;
 
     public Ficha_Exercicios() {
@@ -18,15 +19,17 @@ public class Ficha_Exercicios {
         this.dia_semana = "";
         this.series = -1;
         this.repeticoes = -1;
+        this.peso = -1;
         this.observacoes = "";
     }
 
-    public Ficha_Exercicios(int id_ficha, int id_exercicio, String dia_semana, int series, int repeticoes, String observacoes) {
+    public Ficha_Exercicios(int id_ficha, int id_exercicio, String dia_semana, int series, int repeticoes, double peso, String observacoes) {
         this.id_ficha = id_ficha;
         this.id_exercicio = id_exercicio;
         this.dia_semana = dia_semana;
         this.series = series;
         this.repeticoes = repeticoes;
+        this.peso = peso;
         this.observacoes = observacoes;
     }
 
@@ -36,6 +39,7 @@ public class Ficha_Exercicios {
         this.dia_semana = dia_semana;
         this.series = 0;
         this.repeticoes = 0;
+        this.peso = 0;
         this.observacoes = "Nenhuma observação";
     }
 
@@ -80,6 +84,14 @@ public class Ficha_Exercicios {
 
     public void setRepeticoes(int repeticoes) {
         this.repeticoes = repeticoes;
+    }
+
+    public double getPeso() {
+        return peso;
+    }
+
+    public void setPeso(int peso) {
+        this.peso = peso;
     }
 
     public String getObservacoes() {

@@ -40,14 +40,15 @@ public class Ficha_ExerciciosDAO extends DAO {
     }
     
     public int insert(Ficha_Exercicios ficha_exercicio) throws SQLException {
-        String sql = "INSERT INTO ficha_exercicios (id_ficha, id_exercicio, diaDaSemana, reps, sets, observacoes) VALUES (?, ?, ?, ?, ?, ?)";
+        String sql = "INSERT INTO ficha_exercicios (id_ficha, id_exercicio, diaDaSemana, reps, sets, peso, observacoes) VALUES (?, ?, ?, ?, ?, ?, ?)";
         try (PreparedStatement pst = conexao.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
             pst.setInt(1, ficha_exercicio.getIdFicha());
             pst.setInt(2, ficha_exercicio.getIdExercicio());
             pst.setString(3, ficha_exercicio.getDiaSemana());
             pst.setInt(4, ficha_exercicio.getRepeticoes());
             pst.setInt(5, ficha_exercicio.getSeries());
-            pst.setString(6, ficha_exercicio.getObservacoes());
+            pst.setDouble(6, ficha_exercicio.getPeso());
+            pst.setString(7, ficha_exercicio.getObservacoes());
 
             int affectedRows = pst.executeUpdate();
     
@@ -81,6 +82,7 @@ public class Ficha_ExerciciosDAO extends DAO {
                         rs.getString("dia_semana"),
                         rs.getInt("sets"),
                         rs.getInt("reps"),
+                        rs.getDouble("peso"),
                         rs.getString("observacoes")
                 );
             }
@@ -91,15 +93,16 @@ public class Ficha_ExerciciosDAO extends DAO {
     }
 
     public boolean update(Ficha_Exercicios ficha_exercicios) {
-        String sql = "UPDATE ficha_exercicios SET id_exercicio = ?, diadasemana = ?, sets = ?, reps = ?, observacoes = ? WHERE id_ficha = ?";
+        String sql = "UPDATE ficha_exercicios SET id_exercicio = ?, diadasemana = ?, sets = ?, reps = ?, peso = ?, observacoes = ? WHERE id_ficha = ?";
 
         try (PreparedStatement pst = conexao.prepareStatement(sql)) {
             pst.setInt(1, ficha_exercicios.getIdExercicio());
             pst.setString(2, ficha_exercicios.getDiaSemana());
             pst.setInt(3, ficha_exercicios.getSeries());
             pst.setInt(4, ficha_exercicios.getRepeticoes());
-            pst.setString(5, ficha_exercicios.getObservacoes());
-            pst.setInt(6, ficha_exercicios.getIdFicha());
+            pst.setDouble(5, ficha_exercicios.getPeso());
+            pst.setString(6, ficha_exercicios.getObservacoes());
+            pst.setInt(7, ficha_exercicios.getIdFicha());
 
             int rowsAffected = pst.executeUpdate();
             return rowsAffected > 0;
@@ -110,16 +113,17 @@ public class Ficha_ExerciciosDAO extends DAO {
     }
 
     /* UPDATE DO CARAMBA pra editar as informações no CadastroExercicio */
-    public boolean update(int idFicha, int idExercicio, String diaSemana, int reps, int sets, String observacoes) {
-        String sql = "UPDATE ficha_exercicios SET reps = ?, sets = ?, observacoes = ? WHERE id_ficha = ? AND id_exercicio = ? AND diadasemana = ?";
+    public boolean update(int idFicha, int idExercicio, String diaSemana, int reps, int sets, double peso, String observacoes) {
+        String sql = "UPDATE ficha_exercicios SET reps = ?, sets = ?, peso = ?, observacoes = ? WHERE id_ficha = ? AND id_exercicio = ? AND diadasemana = ?";
 
         try (PreparedStatement pst = conexao.prepareStatement(sql)) {
             pst.setInt(1, reps);
             pst.setInt(2, sets);
-            pst.setString(3, observacoes);
-            pst.setInt(4, idFicha);
-            pst.setInt(5, idExercicio);
-            pst.setString(6, diaSemana);
+            pst.setDouble(3, peso);
+            pst.setString(4, observacoes);
+            pst.setInt(5, idFicha);
+            pst.setInt(6, idExercicio);
+            pst.setString(7, diaSemana);
 
             int rowsAffected = pst.executeUpdate();
             return rowsAffected > 0;
@@ -159,6 +163,7 @@ public class Ficha_ExerciciosDAO extends DAO {
                         rs.getString("diadasemana"),
                         rs.getInt("sets"),
                         rs.getInt("reps"),
+                        rs.getDouble("peso"),
                         rs.getString("observacoes")
                 );
                 ficha_exercicios.add(f);
@@ -184,6 +189,7 @@ public class Ficha_ExerciciosDAO extends DAO {
                         rs.getString("diadasemana"),
                         rs.getInt("sets"),
                         rs.getInt("reps"),
+                        rs.getDouble("peso"),
                         rs.getString("observacoes")
                 );
                 ficha_exercicios.add(f);

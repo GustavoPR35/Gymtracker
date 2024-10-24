@@ -115,13 +115,14 @@ public class Ficha_ExerciciosService {
             JsonObject jsonObject = gson.fromJson(request.body(), JsonObject.class);
             int reps = jsonObject.get("reps").getAsInt();
             int sets = jsonObject.get("sets").getAsInt();
+            double peso = jsonObject.get("peso").getAsDouble();
             String observacoes = jsonObject.get("observacoes").getAsString();
 
             if (observacoes.isEmpty()) {
                 observacoes = "Nenhuma observação";
             }
 
-            boolean status = ficha_exerciciosDAO.update(id_ficha, id_exercicio, diaSemana, reps, sets, observacoes);
+            boolean status = ficha_exerciciosDAO.update(id_ficha, id_exercicio, diaSemana, reps, sets, peso, observacoes);
 
             if (status) {
                 response.status(200); // OK
@@ -155,6 +156,7 @@ public class Ficha_ExerciciosService {
                     fichaExercicio.getDiaSemana(),
                     fichaExercicio.getRepeticoes(),
                     fichaExercicio.getSeries(),
+                    fichaExercicio.getPeso(),
                     fichaExercicio.getObservacoes()
                 );
             }).collect(Collectors.toList());
@@ -226,15 +228,18 @@ public class Ficha_ExerciciosService {
         @SuppressWarnings("unused")
         private final int sets;
         @SuppressWarnings("unused")
+        private final double peso;
+        @SuppressWarnings("unused")
         private final String observacoes;
 
-        public ExercicioDetalhado(int id, String nome, String musculo, String diadasemana, int reps, int sets, String observacoes) {
+        public ExercicioDetalhado(int id, String nome, String musculo, String diadasemana, int reps, int sets, double peso, String observacoes) {
             this.id_exercicio = id;
             this.nome = nome;
             this.musculo = musculo;
             this.diadasemana = diadasemana;
             this.reps = reps;
             this.sets = sets;
+            this.peso = peso;
             this.observacoes = observacoes;
         }
     }

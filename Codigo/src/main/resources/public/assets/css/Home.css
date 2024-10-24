@@ -155,6 +155,17 @@ a {
 .exerc-reps {
     color: rgb(148, 148, 202);
 }
+.exerc-obs {
+    color: rgb(148, 148, 202);
+    font-weight: bold;
+
+    text-decoration: underline;
+}
+
+.exerc-obs:hover {
+    cursor: pointer;
+    color: burlywood;
+}
 
 #exercise i {
     cursor: pointer;
