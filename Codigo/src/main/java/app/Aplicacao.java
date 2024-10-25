@@ -18,9 +18,6 @@ import static spark.Spark.staticFiles;
 
 public class Aplicacao {
 	
-	private static final ExercicioService exercicioService = new ExercicioService();
-	private static final Ficha_ExerciciosService ficha_exerciciosService = new Ficha_ExerciciosService();
-	private static final FichasService fichasService = new FichasService();
 	private static final UsuarioService usuarioService = new UsuarioService();
 	private static final AlimentoService alimentoService = new AlimentoService();
 	private static final DietaService dietaService = new DietaService();
@@ -33,7 +30,7 @@ public class Aplicacao {
 		
 		port(4919);
 		
-		staticFiles.externalLocation("src/main/resources/public");
+		staticFiles.externalLocation("C:\\Users\\PC\\Desktop\\gymtracker\\Codigo\\src\\main\\resources\\public");
 		
 		get("/exercicios", (request, response) -> exercicioService.obterTodosExercicios(request, response) );
 

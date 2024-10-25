@@ -142,7 +142,11 @@ main {
 
 a {
     text-decoration: none;
-    color: #ff6600;
+}
+
+#question-mark-exercise {
+    text-decoration: none;
+    color: #ff6600
 }
 
 .exerc-nome {

@@ -51,6 +51,15 @@ body {
     margin-top: 0px;
 }
 
+#mensagem-aviso {
+    color: red;
+    font-weight: bold;
+    margin-bottom: 10px;
+
+    font-size: small;
+    text-align: center;
+}
+
 /*Fim*/
 
 #form-login label { /*Nomes dos campos*/

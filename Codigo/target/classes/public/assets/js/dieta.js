@@ -59,6 +59,7 @@ document.addEventListener('DOMContentLoaded', function () {
         if (dieta) {
             const totalCalories = (dieta.carboidratos * 4) + (dieta.proteinas * 4) + (dieta.gordura * 9);
             document.querySelector('.total-calories span').innerText = totalCalories + ' kcal';
+            document.querySelector('.total-calories span').style.fontWeight = 'bold';
         }
     }
 
@@ -124,7 +125,9 @@ document.addEventListener('DOMContentLoaded', function() {
         const currentDate = new Date();
         const currentDayOfWeek = daysOfWeek[currentDate.getDay()];
         
-        document.querySelector('.date-picker p').textContent = currentDayOfWeek;
+        const data = document.querySelector('.date-picker p');
+        data.textContent = currentDayOfWeek;
+        data.style.fontWeight = 'bold';
     }
 
     // Executar as funções para atualizar a página

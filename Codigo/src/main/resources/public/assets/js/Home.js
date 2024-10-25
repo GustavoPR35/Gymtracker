@@ -25,22 +25,22 @@ const diasDaSemana = {
     6: "Sábado" 
 }
 
-//function verificarDiasDeTreino(){
-//    let nomeFicha = localStorage.getItem('fichaSelecionada');
-//    const fichas = JSON.parse(localStorage.getItem('fichas')) || [];
-//    const fichaSelecionada = fichas.find(ficha => ficha.nome === nomeFicha) || null;
-//    if(!fichaSelecionada || !fichaSelecionada.exercicios){
-//        return [];
-//    }
-//
-//    const diasComTreino = [];
-//    for(const dia in fichaSelecionada.exercicios){
-//        if(fichaSelecionada.exercicios[dia].length > 0){
-//            diasComTreino.push(dia);
-//        }
-//    }
-//    return diasComTreino;
-//}
+function verificarDiasDeTreino(){
+   let nomeFicha = localStorage.getItem('fichaSelecionada');
+   const fichas = JSON.parse(localStorage.getItem('fichas')) || [];
+   const fichaSelecionada = fichas.find(ficha => ficha.nome === nomeFicha) || null;
+   if(!fichaSelecionada || !fichaSelecionada.exercicios){
+       return [];
+   }
+
+   const diasComTreino = [];
+   for(const dia in fichaSelecionada.exercicios){
+       if(fichaSelecionada.exercicios[dia].length > 0){
+           diasComTreino.push(dia);
+       }
+   }
+   return diasComTreino;
+}
 
 function displayFichaSelecionada() {
     const divChangeFicha = document.getElementById('changeFicha');
@@ -51,13 +51,15 @@ function displayFichaSelecionada() {
     botaoAlterarFicha.onclick = function () {
         window.location.href = 'CadastroFicha.html';
     }
+    const perfil = JSON.parse(localStorage.getItem('usuarioLogado'));
     const nomeDaFichaSelecionada = document.createElement('span');
-
-    if(fichaSelecionada){
-        nomeDaFichaSelecionada.innerHTML += `Ficha selecionada:<br><span class="ficha-selected">${fichaSelecionada.nome}</span>`;
-        nomeDaFichaSelecionada.style.fontWeight = "bold";
-    } else {
-        nomeDaFichaSelecionada.innerHTML += `Nenhuma ficha selecionada.`;
+    if(perfil){
+        if(fichaSelecionada){
+            nomeDaFichaSelecionada.innerHTML += `Ficha selecionada:<br><span class="ficha-selected">${fichaSelecionada.nome}</span>`;
+            nomeDaFichaSelecionada.style.fontWeight = "bold";
+        } else {
+            nomeDaFichaSelecionada.innerHTML += `Nenhuma ficha selecionada.`;
+        }
     }
     divChangeFicha.appendChild(botaoAlterarFicha);
     divChangeFicha.appendChild(nomeDaFichaSelecionada);
@@ -95,7 +97,7 @@ async function displayWorkouts() {
                     <span class="exerc-carga">Carga: ${exercicio.peso} Kg</span><br>
                     <span class="exerc-obs">Ver observações</span>`;
                     exerciseInfoButton.innerHTML += `<a href="InfoExercicio.html?id=${exercicio.id_exercicio}">
-                                <i class="fa-solid fa-circle-question"></i>
+                                <i class="fa-solid fa-circle-question" id="question-mark-exercise"></i>
                                 </a>`;
                     const exercise = document.createElement('div');
                     exercise.setAttribute("id", "exercise");
@@ -243,7 +245,6 @@ document.addEventListener('DOMContentLoaded', function() {
         //const idade = calcularIdade(new Date(perfil.dataNascimento));
         const imc = calcularIMC(perfil.peso, perfil.altura);
         const primeiroNome = perfil.nome.split(' ')[0];
-
         // Atualiza o conteúdo da página com os dados do perfil
         document.getElementById('user-name').textContent = primeiroNome;
         document.getElementById('user-height').textContent = perfil.altura + ' m';
