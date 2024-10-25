@@ -373,9 +373,28 @@ footer {
     display: none;
 }
 
+/* Pra tirar o header com botão de voltar em resoluções maiores que de celular */
+@media (min-width: 769px) {
+    #header-mobile {
+        display: none;
+    }
+}
+
 /* Tela de celular */
 @media (max-width: 768px) {
-    
+
+    #header-main {
+        display: none; /* Pra esconder o header de resoluções maiores */
+    }
+
+    #created-fichas {
+        margin-bottom: 45px;
+    }
+
+    #new-schedule {
+        margin-bottom: 55px; /* Pra barrinha de menu de celular n ficar tampando o botão */
+    }
+
     #bottom-nav {
         position: fixed;
         bottom: 0;
