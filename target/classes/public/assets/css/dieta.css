@@ -2,7 +2,6 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    scroll-behavior: smooth;
 }
 
 body {
@@ -76,6 +75,7 @@ main {
     color: white;
     border-radius: 8px;
     margin-bottom: 20px;
+
     font-weight: bold;
 }
 
@@ -89,97 +89,12 @@ main {
     border: 2.5px solid white;
 }
 
-.modal {
-    display: none;
-    position: fixed;
-    z-index: 1;
-    left: 0;
-    top: 0;
-    width: 100%;
-    height: 100%;
-    overflow: auto;
-    background-color: rgba(0, 0, 0, 0.4);
-  }
-  
-.modal-content {
-    background-color: #1a1a1a;
-    margin: 15% auto;
-    padding: 20px;
-    border: 1px solid #888;
-    width: 40%;
-    overflow-y: scroll;
-    max-height: 50%;
-    border-radius: 5px;
-}
-
-.modal-content::-webkit-scrollbar {
-    width: 10px;
-}
-.modal-content::-webkit-scrollbar-track {
-    background: #f1f1f1;
-}
-.modal-content::-webkit-scrollbar-thumb {
-    background: #888;
-}
-.modal-content::-webkit-scrollbar-thumb:hover {
-    background: #555;
-}
-
-.modal-content h2{
-    text-align: center;
-    margin-bottom: 20px;
-}
-
-.modal-content input{
-    width: 100%;
-    padding: 10px;
-    border: none;
-}
-
-.modal-content input:focus{
-    outline: none;
-}
-
-.modal-content ul{
-    list-style: none;
-    padding: 20px;
-}
-
-.modal-content li{
-    margin: 10px;
-    padding: 5px;
-    background-color: #ff6600;
-    border-color: black;
-    border-radius: 20px;
-    border: 1px;
-    font-weight: bold;
-    text-align: center;
-    cursor: pointer;
-    transition: all 0.3s ease-in-out;
-}
-
-.modal-content li:hover{
-    background-color: #be4d01;
-}
-
-.close {
-    color: #aaa;
-    float: right;
-    font-size: 28px;
-    font-weight: bold;
-}
-
-.close:hover, .close:focus {
-    color: #ff6600;
-    text-decoration: none;
-    cursor: pointer;
-}
-
 @media (min-width: 768px) {
     .nutrients {
         flex-direction: row;
     }
 }
+
 
 .nutri {
     text-align: center;
@@ -197,70 +112,10 @@ main {
 .divisao-nutri {
     border: 2.5px solid white;
     border-radius: 5px;
+    
     box-sizing: border-box;
     margin-top: 10px;
     margin-bottom: 10px;
-}
-
-#lista_dos_alimentos_dieta {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: center;
-    gap: 2.5rem;
-    margin-top: 10px;
-    border-radius: 10px;
-    box-shadow: rgba(0, 0, 0, 0.3);
-    padding: 10px;
-    background-color: #222;
-}
-
-#alimento-item {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10rem;
-}
-
-#nome-do-alimento {
-    font-weight: bold;
-    text-align: center;
-}
-
-#quantidade-do-alimento {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-}
-
-#quantidade-do-alimento input{
-    padding: 5px;
-}
-
-#quantidade-do-alimento input:focus{
-    outline: none;
-}
-
-#lista_dos_alimentos_dieta li {
-    list-style: none;
-    background-color: #313131;
-    padding: 20px;
-    border-radius: 8px;
-    color: #ff6600;
-    display: flex;
-    justify-content: space-between;
-    margin-right: 10px;
-    margin-bottom: 10px;
-    border-right: solid;
-    border-bottom: solid;
-    border-width: 2px;
-    border-color: #e47e39;
-    border-bottom-left-radius: 0px;
-    border-top-right-radius: 0px;
-}
-
-#icon-excluir-alimento {
-    cursor: pointer;
 }
 
 @media (max-width: 768px) {
@@ -271,7 +126,7 @@ main {
     }
 }
 
-#scan-label, #add-alimento {
+#scan-label {
     display: block;
     background-color: #ff6600;
     color: white;
@@ -286,27 +141,8 @@ main {
     transition: background-color 0.3s ease;
 }
 
-#remover-dieta {
-    display: block;
-    background-color: #cc0000;
-    color: white;
-    border: none;
-    padding: 12px;
-    margin-top: 20px;
-    width: 100%;
-    border-radius: 8px;
-    cursor: pointer;
-    font-weight: bold;
-    font-size: 1.1em; 
-    transition: background-color 0.3s ease;
-}
-
-#scan-label:hover, #add-alimento:hover {
+#scan-label:hover {
     background-color: #e65c00;
-}
-
-#remover-dieta:hover {
-    background-color: #910000;
 }
 
 footer {
@@ -375,7 +211,11 @@ footer {
 
 /* Tela de celular */
 @media (max-width: 768px) {
-    
+
+    header {
+        display: none;
+    }
+
     #bottom-nav {
         position: fixed;
         bottom: 0;

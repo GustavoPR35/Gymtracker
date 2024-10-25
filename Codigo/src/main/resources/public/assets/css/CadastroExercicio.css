@@ -97,6 +97,20 @@ main {
     margin-bottom: 45px;
 }
 
+#nome-ficha-div {
+    font-weight: bold;
+    font-size: xx-large;
+}
+
+.edit-icon {
+    color: #e47e39;
+}
+
+.edit-icon:hover {
+    color: wheat;
+    cursor: pointer;
+}
+
 #workout-form {
     background-color: #222;
     padding: 20px;
@@ -267,6 +281,24 @@ div#ficha-selecionada {
     border-top-right-radius: 0px;
 }
 
+#div-exercicio > * {
+    flex: 1;
+    margin: 0 5px; /* Adiciona um pequeno espaço entre os elementos */
+}
+
+#div-exercicio:hover {
+    cursor: pointer;
+    background-color: #444;
+    .exerc-nome {
+        color: #e47e39;
+    }
+}
+
+.fa-trash:hover {
+    cursor: pointer;
+    color: wheat;
+}
+
 .exerc-nome { /* essas classes tao sendo adicionadas la no javascript */
     font-weight: bold;
     color: rgb(196, 196, 196);
@@ -277,9 +309,16 @@ div#ficha-selecionada {
 }
 .exerc-obs {
     color: rgb(196, 196, 196);
+    max-width: 200px;
+    overflow-y: hidden;
 }
 .exerc-musculo {
     color: rgb(148, 148, 202);
+}
+
+.ficha-delete-btn {
+    display: flex;
+    flex-direction: row-reverse;
 }
 
 #added-exercises-list {

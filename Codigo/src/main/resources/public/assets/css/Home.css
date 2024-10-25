@@ -140,17 +140,40 @@ main {
     border-top-right-radius: 0px;
 }
 
+a {
+    text-decoration: none;
+    color: #ff6600;
+}
+
 .exerc-nome {
     color: rgb(196, 196, 196);
     font-weight: bold;
 }
+.exerc-sets {
+    color: burlywood;
+}
 .exerc-reps {
     color: rgb(148, 148, 202);
+}
+.exerc-obs {
+    color: rgb(148, 148, 202);
+    font-weight: bold;
+
+    text-decoration: underline;
+}
+
+.exerc-obs:hover {
+    cursor: pointer;
+    color: burlywood;
 }
 
 #exercise i {
     cursor: pointer;
-    font-size: x-large;
+    font-size: larger;
+}
+
+#exercise i:hover {
+    color: wheat;
 }
 
 #no-exercise-placeholder {
@@ -198,6 +221,11 @@ button, #edit-info, #diet-button, #change-schedule, #add-schedule, #voltar-inici
 }
 #changeFicha button:active {
     border: 1px solid white;
+}
+
+.ficha-selected {
+    color: #e47e39;
+    font-size: 30px;
 }
 
 input, select, textarea {

@@ -31,7 +31,5 @@ async function verificarLogin(event) {
 }
 
 function armazenarUsuarioLogado(usuario) {
-    //usuario.id = 4;
-    //usuario.email = 'caia@abc.com';
     localStorage.setItem('usuarioLogado', JSON.stringify(usuario));
 }
