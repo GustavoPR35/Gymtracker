@@ -1,10 +1,12 @@
 package app;
 
 import service.ExercicioService;
+
 import service.Ficha_ExerciciosService;
 import service.FichasService;
 import service.UsuarioService;
 import static spark.Spark.delete;
+
 import static spark.Spark.get;
 import static spark.Spark.port;
 import static spark.Spark.post;
@@ -15,7 +17,7 @@ public class Aplicacao {
 	
 	private static final UsuarioService usuarioService = new UsuarioService();
 	private static final ExercicioService exercicioService = new ExercicioService();
-    private static final FichasService fichasService = new FichasService();
+  private static final FichasService fichasService = new FichasService();
 	private static final Ficha_ExerciciosService ficha_exerciciosService = new Ficha_ExerciciosService();
 	
 	public static void main(String[] args) {
@@ -49,5 +51,6 @@ public class Aplicacao {
 		post("/fichas/exercicios", (request, response) -> ficha_exerciciosService.add(request, response));
 
 		put("/fichas/:id_ficha", (request, response) -> fichasService.update(request, response));
+
 	}
 }

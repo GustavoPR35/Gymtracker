@@ -5,7 +5,14 @@ const dias = {
     "quarta": 3,
     "quinta": 4,
     "sexta": 5,
-    "sabado": 6
+    "sabado": 6,
+    0: "domingo",
+    1: "segunda",
+    2: "terca",
+    3: "quarta",
+    4: "quinta",
+    5: "sexta",
+    6: "sabado"
 };
 
 const diasDaSemana = {
@@ -61,31 +68,31 @@ function displayFichaSelecionada() {
 function displayWorkouts() {
     let data = new Date();
     let diaAtual = data.getDay();
-    const fichas = JSON.parse(localStorage.getItem('fichas')) || [];
+    let fichas = JSON.parse(localStorage.getItem('fichas')) || [];
+    let nomeFicha = localStorage.getItem('fichaSelecionada');
+    fichas = fichas.find(ficha => ficha.nome === nomeFicha) || null;
     const workoutList = document.getElementById('exercises');
     workoutList.innerHTML = ''; 
-    if (fichas.length > 0) {
-        fichas.forEach((ficha, index) => {
-            if(dias[ficha.dia] == diaAtual){
-                ficha.exercicios.forEach(exercicio => {
-                    //vai ter que bolar um jeito do ? ser clicavel e levar pra pagina do exercicio em questao
-                    const exerciseItself = document.createElement('span');
-                    const exerciseInfoButton = document.createElement('span');
-                    exerciseItself.innerHTML += `${exercicio.name} | (${exercicio.reps})<br>Carga: ${exercicio.weight}kg`;
-                    exerciseInfoButton.innerHTML += `<i class="fa-solid fa-circle-question"></i>`;
-                    const exercise = document.createElement('div');
-                    exercise.setAttribute("id", "exercise");
-                    exercise.appendChild(exerciseItself);
-                    exercise.appendChild(exerciseInfoButton);
-                    workoutList.appendChild(exercise);
-                });
-            }
-        });
-    } else {
-        const noWorkoutPlaceholder = document.createElement('li');
-        noWorkoutPlaceholder.id = "no-workout-placeholder";
-        noWorkoutPlaceholder.textContent = "Nenhuma ficha cadastrada para hoje!";
-        workoutList.appendChild(noWorkoutPlaceholder);
+    if (fichas) {
+        const exercicios = fichas.exercicios;
+        if(exercicios[dias[diaAtual]].length > 0) {
+            exercicios[dias[diaAtual]].forEach(exercicio => {
+                //vai ter que bolar um jeito do ? ser clicavel e levar pra pagina do exercicio em questao
+                const exerciseItself = document.createElement('span');
+                const exerciseInfoButton = document.createElement('span');
+                exerciseItself.innerHTML += `${exercicio.nome} | Reps: (${exercicio.reps})<br>Carga: ${exercicio.weight}kg`;
+                exerciseInfoButton.innerHTML += `<i class="fa-solid fa-circle-question"></i>`;
+                const exercise = document.createElement('div');
+                exercise.setAttribute("id", "exercise");
+                exercise.appendChild(exerciseItself);
+                exercise.appendChild(exerciseInfoButton);
+                workoutList.appendChild(exercise);
+        })} else {
+            const noWorkoutPlaceholder = document.createElement('li');
+            noWorkoutPlaceholder.id = "no-workout-placeholder";
+            noWorkoutPlaceholder.textContent = "Nenhuma exercício cadastrado para hoje!";
+            workoutList.appendChild(noWorkoutPlaceholder);
+        }
     }
 }
 
