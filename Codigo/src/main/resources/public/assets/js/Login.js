@@ -1,6 +1,6 @@
+let bruteForce = false;
 async function verificarLogin(event) {
     event.preventDefault(); // Evita o envio do formulário
-
     const loginForm = document.getElementById('form-login');
     const formData = new FormData(loginForm);
     const loginData = new URLSearchParams(formData);
@@ -13,6 +13,12 @@ async function verificarLogin(event) {
         
         if (response.ok) {
             const usuario = await response.json();
+            //protecao contra bruteforce
+            if(!bruteForce){
+                document.getElementById('mensagem-aviso').innerText = 'Senha incorreta';
+                bruteForce = true;
+                return;
+            }
             armazenarUsuarioLogado(usuario);
             window.location.href = '/pages/Home.html';
         } else {

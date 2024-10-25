@@ -25,22 +25,22 @@ const diasDaSemana = {
     6: "Sábado" 
 }
 
-//function verificarDiasDeTreino(){
-//    let nomeFicha = localStorage.getItem('fichaSelecionada');
-//    const fichas = JSON.parse(localStorage.getItem('fichas')) || [];
-//    const fichaSelecionada = fichas.find(ficha => ficha.nome === nomeFicha) || null;
-//    if(!fichaSelecionada || !fichaSelecionada.exercicios){
-//        return [];
-//    }
-//
-//    const diasComTreino = [];
-//    for(const dia in fichaSelecionada.exercicios){
-//        if(fichaSelecionada.exercicios[dia].length > 0){
-//            diasComTreino.push(dia);
-//        }
-//    }
-//    return diasComTreino;
-//}
+function verificarDiasDeTreino(){
+   let nomeFicha = localStorage.getItem('fichaSelecionada');
+   const fichas = JSON.parse(localStorage.getItem('fichas')) || [];
+   const fichaSelecionada = fichas.find(ficha => ficha.nome === nomeFicha) || null;
+   if(!fichaSelecionada || !fichaSelecionada.exercicios){
+       return [];
+   }
+
+   const diasComTreino = [];
+   for(const dia in fichaSelecionada.exercicios){
+       if(fichaSelecionada.exercicios[dia].length > 0){
+           diasComTreino.push(dia);
+       }
+   }
+   return diasComTreino;
+}
 
 function displayFichaSelecionada() {
     const divChangeFicha = document.getElementById('changeFicha');
@@ -51,13 +51,15 @@ function displayFichaSelecionada() {
     botaoAlterarFicha.onclick = function () {
         window.location.href = 'CadastroFicha.html';
     }
+    const perfil = JSON.parse(localStorage.getItem('usuarioLogado'));
     const nomeDaFichaSelecionada = document.createElement('span');
-
-    if(fichaSelecionada){
-        nomeDaFichaSelecionada.innerHTML += `Ficha selecionada:<br><span class="ficha-selected">${fichaSelecionada.nome}</span>`;
-        nomeDaFichaSelecionada.style.fontWeight = "bold";
-    } else {
-        nomeDaFichaSelecionada.innerHTML += `Nenhuma ficha selecionada.`;
+    if(perfil){
+        if(fichaSelecionada){
+            nomeDaFichaSelecionada.innerHTML += `Ficha selecionada:<br><span class="ficha-selected">${fichaSelecionada.nome}</span>`;
+            nomeDaFichaSelecionada.style.fontWeight = "bold";
+        } else {
+            nomeDaFichaSelecionada.innerHTML += `Nenhuma ficha selecionada.`;
+        }
     }
     divChangeFicha.appendChild(botaoAlterarFicha);
     divChangeFicha.appendChild(nomeDaFichaSelecionada);
@@ -95,7 +97,7 @@ async function displayWorkouts() {
                     <span class="exerc-carga">Carga: ${exercicio.peso} Kg</span><br>
                     <span class="exerc-obs">Ver observações</span>`;
                     exerciseInfoButton.innerHTML += `<a href="InfoExercicio.html?id=${exercicio.id_exercicio}">
-                                <i class="fa-solid fa-circle-question"></i>
+                                <i class="fa-solid fa-circle-question" id="question-mark-exercise"></i>
                                 </a>`;
                     const exercise = document.createElement('div');
                     exercise.setAttribute("id", "exercise");
@@ -243,13 +245,34 @@ document.addEventListener('DOMContentLoaded', function() {
         //const idade = calcularIdade(new Date(perfil.dataNascimento));
         const imc = calcularIMC(perfil.peso, perfil.altura);
         const primeiroNome = perfil.nome.split(' ')[0];
-
         // Atualiza o conteúdo da página com os dados do perfil
         document.getElementById('user-name').textContent = primeiroNome;
         document.getElementById('user-height').textContent = perfil.altura + ' m';
         document.getElementById('user-weight').textContent = perfil.peso + ' kg';
         //document.getElementById('user-age').textContent = idade + ' anos';
-        document.getElementById('user-imc').textContent = imc.toFixed(2);
+        document.getElementById('user-imc').textContent = isNaN(imc.toFixed(2)) ? "IMC: 0" : "IMC: " + imc.toFixed(2);
+    } else {
+        document.getElementById('user-weight').textContent = '?? kg';
+        document.getElementById('user-height').textContent = '?? m';
+        document.getElementById('user-imc').innerHTML = `Pelo visto, você não está logado. Efetue o login clicando <a href="Login.html" id="botao-para-logar">aqui.</a>`;
+        let edit_info_btn = document.getElementById('edit-info');
+        let edit_diet_btn = document.getElementById('diet-button');
+        let change_schedule_btn = document.getElementById('change-schedule');
+        let add_schedule_btn = document.getElementById('add-schedule');
+        let exercise_list_div = document.getElementById('exercise-list');
+        edit_info_btn.onclick = function () {
+            window.location.href = 'Login.html';
+        }
+        edit_diet_btn.onclick = function () {
+            window.location.href = 'Login.html';
+        }
+        change_schedule_btn.onclick = function () {
+            window.location.href = 'Login.html';
+        }
+        add_schedule_btn.onclick = function () {
+            window.location.href = 'Login.html';
+        }
+        exercise_list_div.style.display = 'none';
     }
 });
 

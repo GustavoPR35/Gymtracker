@@ -186,7 +186,7 @@ label {
     margin-top: 10px;
 }
 
-input[type="text"], input[type="number"], select {
+input[type="text"], input[type="number"], select, .exerc-obs-edit {
     width: 100%;
     padding: 10px;
     margin-top: 5px;
@@ -420,8 +420,6 @@ button:hover, .btn:hover {
 }
 
 textarea {
-    background-color: #ffffff;
-    color: #ccc;
     resize: none;
 }
 
