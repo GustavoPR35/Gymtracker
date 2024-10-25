@@ -1,69 +1,131 @@
-function deletarFicha(index) {
-    let fichas = JSON.parse(localStorage.getItem('fichas')) || [];
-    if(index > -1) {
-        fichas.splice(index, 1);
-        localStorage.setItem('fichas', JSON.stringify(fichas));
-        displayFichas();
-        alert("Ficha excluida com sucesso!");
-    }
-}
+//function deletarFicha(index) {
+//    let fichas = JSON.parse(localStorage.getItem('fichas')) || [];
+//    if(index > -1) {
+//        fichas.splice(index, 1);
+//        localStorage.setItem('fichas', JSON.stringify(fichas));
+//        displayFichas();
+//        alert("Ficha excluida com sucesso!");
+//    }
+//}
 
-function displayFichas() {
-    const fichas = JSON.parse(localStorage.getItem('fichas')) || [];
-    const fichasList = document.getElementById('created-fichas');
-    fichasList.innerHTML = ''; 
-    if (fichas.length > 0) {
-        fichas.forEach((ficha, index) => {
-                const nomeFicha = document.createElement('span');
-                const fichaButtons = document.createElement('span');
-                nomeFicha.innerHTML += `${ficha.nome}`;
-                nomeFicha.classList.add("nome-da-ficha");
-                fichaButtons.classList.add("ficha-buttons");
-                const fichaDiv = document.createElement('div');
-                fichaDiv.setAttribute("id", "loaded-ficha");
-                fichaDiv.addEventListener('click', function() {
-                    localStorage.setItem('fichaSelecionada', `${ficha.nome}`);
-                    window.location.href = 'CadastroExercicio.html';
-                })
-                fichaDiv.appendChild(nomeFicha);
-                fichaDiv.appendChild(fichaButtons)
-                fichasList.appendChild(fichaDiv);
-        });
-    } else {
-        const noFichasPlaceholder = document.createElement('span');
-        noFichasPlaceholder.id = "sem-fichas";
-        noFichasPlaceholder.textContent = "Nenhuma ficha cadastrada no sistema.";
-        fichasList.appendChild(noFichasPlaceholder);
-    }
-}
-
-document.getElementById('workout-form').addEventListener('submit', function(event) {
-    event.preventDefault(); 
-
-    const workoutName = document.getElementById('workout-name').value;
-    if (workoutName) {
-        let fichas = JSON.parse(localStorage.getItem('fichas')) || []; 
-        const newWorkout = {
-            nome: workoutName,
-            exercicios: {
-                "segunda": [],
-                "terca": [],
-                "quarta": [],
-                "quinta": [],
-                "sexta": [],
-                "sabado": [],
-                "domingo": []
-            }
-        };
-        fichas.push(newWorkout); 
-        localStorage.setItem('fichas', JSON.stringify(fichas));
-        document.getElementById('workout-form').reset();
-        exercises = [];
-        alert("Ficha salva com sucesso!");
-    } else {
-        alert("Por favor, preencha todos os campos e adicione pelo menos 2 exercícios.");
-    }
+document.addEventListener('DOMContentLoaded', function() {
     displayFichas();
 });
 
-document.addEventListener('DOMContentLoaded', displayFichas);
+function displayFichas() {
+    // Verifica se os dados do usuário estão armazenados no localStorage
+    const usuarioLogado = JSON.parse(localStorage.getItem('usuarioLogado'));
+
+    if (usuarioLogado && usuarioLogado.id) {
+        const idUsuario = usuarioLogado.id;
+
+        fetch(`/fichas/${idUsuario}`)
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error('Erro ao obter fichas');
+                }
+                return response.json(); // Converte a resposta JSON em um objeto JavaScript
+            })
+            .then(fichas => {
+                const fichasList = document.getElementById('created-fichas');
+                fichasList.innerHTML = ''; 
+                if (fichas.length > 0) {
+                    fichas.forEach((ficha, index) => {
+                        const nomeFicha = document.createElement('span');
+                        const fichaButtons = document.createElement('span');
+                        nomeFicha.innerHTML += `${ficha.nome}`;
+                        nomeFicha.classList.add("nome-da-ficha");
+                        fichaButtons.classList.add("ficha-buttons");
+                        const fichaDiv = document.createElement('div');
+                        fichaDiv.setAttribute("id", "loaded-ficha");
+                        fichaDiv.addEventListener('click', function() {
+                            // Armazena a ficha selecionada no localStorage com nome e id
+                            localStorage.setItem('fichaSelecionada', JSON.stringify({ id: ficha.id_ficha, nome: ficha.nome }));
+                            window.location.href = 'CadastroExercicio.html';
+                        });
+
+                        const fichaDelete = document.createElement('span');
+                        fichaDelete.innerHTML += `<i class="fa-solid fa-trash"></i>`;
+                        fichaDelete.addEventListener('click', async function(event) {
+                            event.stopPropagation(); // Impede que o clique no ícone de lixeira acione o clique na div da ficha
+                            await deletarFicha(ficha.id_ficha);
+                            displayFichas(); // Atualiza a lista de fichas após a exclusão
+                        });
+
+                        fichaDiv.appendChild(nomeFicha);
+                        fichaDiv.appendChild(fichaButtons);
+                        fichaDiv.appendChild(fichaDelete);
+                        fichasList.appendChild(fichaDiv);
+                    });
+                } else {
+                    const noFichasPlaceholder = document.createElement('span');
+                    noFichasPlaceholder.id = "sem-fichas";
+                    noFichasPlaceholder.textContent = "Nenhuma ficha cadastrada no sistema.";
+                    fichasList.appendChild(noFichasPlaceholder);
+                }
+            })
+            .catch(error => {
+                console.error('Erro:', error);
+                const fichasList = document.getElementById('created-fichas');
+                fichasList.innerHTML = '<span id="sem-fichas">Erro ao carregar fichas.</span>';
+            });
+    } else {
+        console.error('ID do usuário não encontrado no localStorage');
+    }
+}
+
+async function deletarFicha(id_ficha) {
+    try {
+        const response = await fetch(`/fichas/${id_ficha}`, {
+            method: 'DELETE'
+        });
+        if (!response.ok) {
+            throw new Error('Erro ao deletar ficha');
+        }
+        alert('Ficha deletada com sucesso');
+    } catch (error) {
+        console.error('Erro ao deletar ficha:', error);
+        alert('Erro ao deletar ficha');
+    }
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+    // Verifica se os dados do usuário estão armazenados no localStorage
+    const usuarioLogado = JSON.parse(localStorage.getItem('usuarioLogado'));
+
+    if (usuarioLogado && usuarioLogado.id) {
+        // Preenche o campo oculto com o ID do usuário
+        document.getElementById('user-id').value = usuarioLogado.id;
+    }
+
+    // Adiciona um evento de submit ao formulário para enviar os dados ao servidor
+    document.getElementById('workout-form').addEventListener('submit', async function(event) {
+        event.preventDefault(); // Evita o envio padrão do formulário
+
+        const formData = new FormData(this);
+
+        try {
+            const response = await fetch('/fichas', {
+                method: 'POST',
+                body: new URLSearchParams(formData)
+            });
+
+            const data = await response.json();
+            const mensagemDiv = document.getElementById('mensagemDiv');
+
+            if (response.ok) {
+                mensagemDiv.textContent = data.mensagem;
+                mensagemDiv.style.color = 'rgb(0, 204, 0)';
+                // Redireciona ou atualiza a página conforme necessário
+            } else {
+                mensagemDiv.textContent = data.mensagem;
+                mensagemDiv.style.color = 'red';
+            }
+        } catch (error) {
+            console.error('Erro:', error);
+            const mensagemDiv = document.getElementById('mensagemDiv');
+            mensagemDiv.textContent = 'Erro ao salvar a ficha: ' + error.message;
+            mensagemDiv.style.color = 'red';
+        }
+    });
+});
