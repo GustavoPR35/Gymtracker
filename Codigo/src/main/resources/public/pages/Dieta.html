@@ -3,46 +3,48 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Página da Dieta</title>
+    <title>Dieta - Gymtracker</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css">
-    <link rel="stylesheet" href="../assets/css/dieta.css">
-    <script src="../assets/js/dieta.js"></script>
+    <link rel="stylesheet" href="../assets/css/Dieta.css">
+    <link rel="icon" type="image/x-icon" href="../assets/images/Logo.ico">
+    <script src="../assets/js/Dieta.js"></script>
     <script src="https://kit.fontawesome.com/fd3c424b96.js" crossorigin="anonymous"></script>
 </head>
 <body>
-    <header id="header-main">
+    <header>
         <nav class="navbar">
             <div class="container-nav">
-                <img src="../assets/images/LogoGymTracker.png" alt="logo" class="logo" style="width: 90px; height: 90px;" draggable="false">
-                <div id="nav-links">
-                    <div id="nav-links-links">
-                        <ul class="nav-links">
-                            <li><a href="Home.html"><i class="fa-solid fa-house"></i></a></li>
-                            <li><a href="CadastroFicha.html"><i class="fa-solid fa-dumbbell"></i></a></li>
-                            <li><a href="Dieta.html"><i class="fa-solid fa-burger"></i></a></li>
-                            <li><a href="Perfil.html"><i class="fa-solid fa-user"></i></a></li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </nav>
-    </header>
-    
-    <header id="header-mobile">
-        <nav class="navbar-mobile">
-            <div class="container-nav-mobile">
                 <button class="back-button" onclick="window.location.href='SelecaoDieta.html'">&#x2190;</button>
-                <h1>Nome da dieta</h1>
+                <h1>Nome da Dieta</h1>
             </div>
         </nav>
     </header>
+
     <main>
-        <section id="diet-info">
-            <div class="date-picker">
-                <p>Dia da semana</p>
+        <div id="modal-alimentos" class="modal">
+            <div class="modal-content">
+              <span class="close" onclick='fecharModal()'>&times;</span>
+              <h2>Adicionar Alimento</h2>
+              
+              <!-- Input de pesquisa -->
+              <input type="search" id="pesquisa-alimento" placeholder="Pesquisar alimento..." oninput="filtrarAlimentos()">
+              
+              <!-- Lista de alimentos (inicialmente oculta ou com todos os alimentos) -->
+              <ul id="lista-alimentos">
+                <!-- Lista será preenchida dinamicamente -->
+              </ul>
+              <button id="load-more" style="display:none;">Carregar mais</button>
+              <!-- Formulário para adicionar a quantidade -->
+              <div id="form-adicionar-alimento" style="display:none;">
+                <label for="quantidade">Quantidade (em gramas):</label>
+                <input type="number" id="quantidade-gramas" min="1">
+                <button onclick="adicionarAlimentoSelecionado()">Adicionar</button>
             </div>
+        </div>
+        </div>
+        <section id="diet-info">
             <div class="total-calories">
-                <p>Calorias Totais: <span>xxx kcal</span></p>
+                <p>Calorias Totais: <span id="total-calorias">xxx kcal</span></p>
             </div>
             <div class="nutrients">
                 <div class="nutri" id="carbs">
@@ -67,7 +69,14 @@
                 </div>
             </div>
             <button id="scan-label">Escanear Rótulo</button>
+            <button id="add-alimento" onclick="abrirModal()">Adicionar alimento</button>
+            <button id="remover-dieta" onclick="removerDieta()">Remover dieta</button>
         </section>
+        <div id="lista_dos_alimentos_dieta">
+            <ul id="lista-alimentos-dieta">
+
+            </ul>
+        </div>
         <!-- Barra de navegação fixa na parte inferior -->
         <nav id="bottom-nav">
             <a href="SelecaoDieta.html" class="nav-link"><i class="fas fa-apple-alt"></i></a>
@@ -75,7 +84,5 @@
             <a href="CadastroFicha.html" class="nav-link"><i class="fas fa-plus"></i></a>
         </nav>
     </main>
-
-    <script src="dieta.js"></script>
 </body>
 </html>

@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/x-icon" href="../assets/images/Logo.ico">
     <title>Perfil - Gymtracker</title>
     <link rel="stylesheet" href="../assets/css/Perfil.css">
     <style>
@@ -22,8 +23,8 @@
                         <ul class="nav-links">
                             <li><a href="Home.html"><i class="fa-solid fa-house"></i></a></li>
                             <li><a href="CadastroFicha.html"><i class="fa-solid fa-dumbbell"></i></a></li>
-                            <li><a href="Dieta.html"><i class="fa-solid fa-burger"></i></a></li>
-                            <li><a href="Perfil.html"><i class="fa-solid fa-user"></i></a></li>
+                            <li><a href="SelecaoDieta.html"><i class="fa-solid fa-burger" ></i></a></li>
+                            <li><a href="#"><i class="fa-solid fa-right-from-bracket" onclick="logout()"></i></a></li>
                         </ul>
                     </div>
                 </div>
@@ -37,15 +38,19 @@
             <form action="/usuario/update" id="form-cadastro" onsubmit="atualizarDadosUsuario(event)">
                 <div class="campo-cadastro">
                     <label for="nome-cadastro">Nome:</label><br>
-                    <input type="text" id="nome-cadastro" name="nome" required><br>
+                    <input type="text" id="nome-cadastro" name="nome" required placeholder="Nome atual"><br>
                 </div>
                 <div class="campo-cadastro">
-                    <label for="altura-cadastro">Altura:</label><br>
-                    <input type="text" id="altura-cadastro" name="altura" required><br>
+                    <label for="altura-cadastro">Altura (m):</label><br>
+                    <input type="text" id="altura-cadastro" name="altura" required oninput="formatarEntrada(this)" placeholder="Altura atual"><br>
                 </div>
                 <div class="campo-cadastro">
-                    <label for="peso-cadastro">Peso:</label><br>
-                    <input type="text" id="peso-cadastro" name="peso" required><br>
+                    <label for="peso-cadastro">Peso (kg):</label><br>
+                    <input type="text" id="peso-cadastro" name="peso" required oninput="formatarEntrada(this)" placeholder="Peso atual"><br>
+                </div>
+                <div class="campo-cadastro">
+                    <label for="data-nascimento-cadastro">Data de Nascimento:</label><br>
+                    <input type="date" id="data-nascimento-cadastro" name="dataNascimento" required placeholder="Data atual"/><br>
                 </div>
                 <div class="campo-cadastro btn-cadastro">
                     <input type="submit" value="Salvar alterações" id="btn-cadastrar">
@@ -60,4 +65,16 @@
         <a href="CadastroFicha.html" class="nav-link"><i class="fas fa-plus"></i></a>
     </nav>
 </body>
+<script>
+    function formatarEntrada(input) {
+        input.value = input.value.replace(/[^0-9.,]/g, '');
+        input.value = input.value.replace(/,/g, '.');
+        input.value = input.value.replace(/\.{2,}/g, '.');
+
+        const partes = input.value.split('.');
+        if (partes.length > 2) {
+            input.value = partes[0] + '.' + partes.slice(1).join('');
+        }
+    }
+</script>
 </html>

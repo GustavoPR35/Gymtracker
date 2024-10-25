@@ -1,6 +1,8 @@
 package service;
-
-import java.util.List;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
+import java.sql.Date;
 
 import com.google.gson.JsonObject;
 
@@ -21,7 +23,7 @@ public class UsuarioService {
 		this.usuarioDAO = usuarioDAO;
 	}
 	
-	/*S
+	/*
 	 * Cadastrar usuário
 	 */
 	public Object add(Request request, Response response) {
@@ -76,8 +78,8 @@ public class UsuarioService {
 			String email = request.queryParams("login");
 			String senhaFornecida = request.queryParams("senha");
 			
-			System.out.println("Tentando fazer login com email: " + email);
-			System.out.println("Senha: " + senhaFornecida);
+			//System.out.println("Tentando fazer login com email: " + email);
+			//System.out.println("Senha: " + senhaFornecida);
 			
 			// Verifica se os parâmetros foram fornecidos
 	        if (email == null || email.isEmpty() || senhaFornecida == null || senhaFornecida.isEmpty()) {
@@ -90,6 +92,7 @@ public class UsuarioService {
 			if (usuario != null) {
 				if (usuario.verificarSenha(senhaFornecida)) {
 					response.status(200); // OK
+					//System.out.println("Login efetuado com sucesso");
 					return criarRespostaJsonUsuario("Login bem-sucedido", usuario);
 				}
 				else {
@@ -113,6 +116,7 @@ public class UsuarioService {
 			String nome = request.queryParams("nome");
 			double altura = Double.parseDouble(request.queryParams("altura"));
 			double peso = Double.parseDouble(request.queryParams("peso"));
+			String dataNascimento = request.queryParams("dataNascimento");
 
 			// Validações
 			if (nome == null || nome.isEmpty() || nome.length() > 50 || !nome.matches("^[A-Za-z ]+$")) {
@@ -133,15 +137,21 @@ public class UsuarioService {
 				response.status(400);
 				return criarRespostaJson("Peso deve ser um número positivo");
 			}
-			if (peso >= 1000) {
+			if (peso >= 200) {
 				response.status(400);
 				return criarRespostaJson("Peso máximo excedido");
 			}
-
+			
+	        if (!isValidDate(dataNascimento)) {
+	            response.status(400);
+	            return criarRespostaJson("Data de nascimento inválida.");
+	        }
+	        
 			Usuario usuario = usuarioDAO.get(id);
 			usuario.setNome(nome);
 			usuario.setAltura(altura);
 			usuario.setPeso(peso);
+			usuario.setIdade(converterStringParaDate(dataNascimento));
 			boolean sucesso = usuarioDAO.update(usuario);
 
 			if (sucesso) {
@@ -158,76 +168,6 @@ public class UsuarioService {
 			response.status(500);
 			return criarRespostaJson("Erro ao atualizar o usuário: " + e.getMessage());
 		}
-	}
-
-	public Object remove(Request request, Response response) {
-		try {
-			int id = Integer.parseInt(request.params(":id"));
-
-			Usuario usuario = usuarioDAO.get(id);
-
-			if (usuario != null) {
-				boolean status = usuarioDAO.remove(id);
-				if (status) {
-					response.status(204); // No Content
-					return "Usuário removido com sucesso.";
-				}
-				else {
-					response.status(500);
-					return "Não foi possível remover o usuário.";
-				}
-			}
-			else {
-				response.status(500);
-				return "Não foi possível encontrar o usuário.";
-			}
-		} catch (NumberFormatException e) {
-			response.status(400);
-			return "ID deve ser um número";
-		} catch (Exception e) {
-			response.status(500);
-			return "Erro ao deletar usuário: " + e.getMessage();
-		}
-	}
-
-	public Object get(Request request, Response response) {
-		try {
-			int id = Integer.parseInt(request.params(":id"));
-
-			Usuario usuario = usuarioDAO.get(id);
-
-			if (usuario != null) {
-				response.status(200); // OK
-				return usuario;
-			}
-			else {
-				response.status(500);
-				return "Não foi possível encontrar o usuário.";
-			}
-		} catch (NumberFormatException e) {
-			response.status(400);
-			return "ID deve ser um número";
-		} catch (Exception e) {
-			response.status(500);
-			return "Erro ao buscar usuário: " + e.getMessage();
-		}
-	}
-
-	public Object listar(Request request, Response response) {
-		try {
-        	List<Usuario> usuarios = usuarioDAO.listar();
-			
-        	if (usuarios != null && !usuarios.isEmpty()) {
-        	    response.status(200); // OK
-        	    return usuarios;
-        	} else {
-        	    response.status(404); // Não encontrado
-        	    return "Nenhum usuário encontrado.";
-        	}
-    	} catch (Exception e) {
-    	    response.status(500);
-    	    return "Erro ao listar usuários: " + e.getMessage();
-    	}
 	}
 
 	/*
@@ -253,4 +193,26 @@ public class UsuarioService {
 		json.addProperty("dataNascimento", (usuario.getDataNascimento()).toString());
         return json.toString();
     }
+	private boolean isValidDate(String dateStr) {
+	    DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
+	    try {
+	        LocalDate date = LocalDate.parse(dateStr, formatter);
+	        // Verifica se a data não é anterior a 1900
+	        if (date.getYear() < 1900) {
+	            return false; // Data inválida
+	        }
+	        return true; // Data válida
+	    } catch (DateTimeParseException e) {
+	        return false; // Data inválida
+	    }
+	}
+	private Date converterStringParaDate(String dateStr) {
+	    DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
+	    try {
+	        LocalDate localDate = LocalDate.parse(dateStr, formatter);
+	        return java.sql.Date.valueOf(localDate); // Converte para java.sql.Date
+	    } catch (DateTimeParseException e) {
+	        return null; // Retorna nulo se a conversão falhar
+	    }
+	}
 }

@@ -94,6 +94,25 @@ main {
 }
 
 #loaded-ficha {
+    border: solid;
+    border-color: #e47e39;
+    border-width: 3px;
+    border-radius: 15px;
+    background: rgb(110,110,110);
+    background: linear-gradient(180deg, rgb(116, 116, 116) 0%, rgba(82,82,82,1) 100%);
+    padding: 10px;
+
+    margin: 10px;
+
+    text-align: center;
+    color: white;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+#loaded-ficha:hover {
+    font-weight: 1000;
+    color: #ff6600;
     background-color: #313131;
     padding: 20px;
     border-radius: 8px;

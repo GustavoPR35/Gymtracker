@@ -249,7 +249,29 @@ document.addEventListener('DOMContentLoaded', function() {
         document.getElementById('user-height').textContent = perfil.altura + ' m';
         document.getElementById('user-weight').textContent = perfil.peso + ' kg';
         //document.getElementById('user-age').textContent = idade + ' anos';
-        document.getElementById('user-imc').textContent = imc.toFixed(2);
+        document.getElementById('user-imc').textContent = isNaN(imc.toFixed(2)) ? "IMC: 0" : "IMC: " + imc.toFixed(2);
+    } else {
+        document.getElementById('user-weight').textContent = '?? kg';
+        document.getElementById('user-height').textContent = '?? m';
+        document.getElementById('user-imc').innerHTML = `Pelo visto, você não está logado. Efetue o login clicando <a href="Login.html" id="botao-para-logar">aqui.</a>`;
+        let edit_info_btn = document.getElementById('edit-info');
+        let edit_diet_btn = document.getElementById('diet-button');
+        let change_schedule_btn = document.getElementById('change-schedule');
+        let add_schedule_btn = document.getElementById('add-schedule');
+        let exercise_list_div = document.getElementById('exercise-list');
+        edit_info_btn.onclick = function () {
+            window.location.href = 'Login.html';
+        }
+        edit_diet_btn.onclick = function () {
+            window.location.href = 'Login.html';
+        }
+        change_schedule_btn.onclick = function () {
+            window.location.href = 'Login.html';
+        }
+        add_schedule_btn.onclick = function () {
+            window.location.href = 'Login.html';
+        }
+        exercise_list_div.style.display = 'none';
     }
 });
 

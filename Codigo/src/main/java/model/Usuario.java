@@ -34,6 +34,7 @@ public final class Usuario {
 		this.nome = nome;
 		this.email = email;
 		setSenha(senha);
+		this.dataNascimento = new Date(System.currentTimeMillis());
 	}
 	
 	public Usuario(int id, String nome, String email, String senha, Date dataNascimento, double altura, double peso) {
@@ -99,7 +100,7 @@ public final class Usuario {
 	}
 
 	public Date getDataNascimento() {
-		return dataNascimento;
+		return this.dataNascimento != null ? this.dataNascimento : new Date(0);
 	}
 
 	public void setIdade(Date dataNascimento) {
