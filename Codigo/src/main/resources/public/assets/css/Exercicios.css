@@ -226,6 +226,7 @@ section {
     display: flex;
     justify-content: center; /*Alinhas horizontalmente (direção inline)*/
     margin-top: 15px;
+    margin-bottom: 20px;
     height: 35px;
 
     font-size: 16px;
