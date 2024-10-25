@@ -1,7 +1,5 @@
 package service;
 
-import static spark.Spark.routes;
-
 import java.util.List;
 
 import com.google.gson.Gson;
