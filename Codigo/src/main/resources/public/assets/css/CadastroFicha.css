@@ -113,6 +113,40 @@ main {
 #loaded-ficha:hover {
     font-weight: 1000;
     color: #ff6600;
+    background-color: #313131;
+    padding: 20px;
+    border-radius: 8px;
+    color: rgb(196, 196, 196);
+    display: flex;
+    justify-content: space-between;
+    
+    margin: 10px;
+
+    font-weight: bold;
+
+    border-right: solid;
+    border-bottom: solid;
+    border-width: 2px;
+
+    border-color: #e47e39;
+
+    border-bottom-left-radius: 0px;
+    border-top-right-radius: 0px;
+}
+
+.fa-trash {
+    color: #ff6600;
+}
+
+.fa-trash:hover {
+    cursor: pointer;
+    color: wheat;
+}
+
+#loaded-ficha:hover {
+    font-size: large;
+    color: #e47e39;
+    cursor: pointer;
 }
 
 #loaded-ficha:active {

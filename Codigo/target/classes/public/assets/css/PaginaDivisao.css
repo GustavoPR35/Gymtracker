@@ -115,7 +115,7 @@ i.fa-solid {
 
     .exercicios .exercicio {
         border: solid;
-        border-color: #e47e39;
+        border-color: var(--laranja-gt);
         border-width: 3px;
         border-radius: 5px;
 
@@ -126,11 +126,6 @@ i.fa-solid {
         margin: 5px;
         text-align: center;
         color: rgb(182, 182, 182);
-    }
-
-    .exercicios .exercicio:hover {
-        color: #ff6600;
-        font-weight: bold;
     }
 
     .exercicios label {

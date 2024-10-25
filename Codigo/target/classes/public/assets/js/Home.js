@@ -47,7 +47,7 @@ function displayFichaSelecionada() {
     const divChangeFicha = document.getElementById('changeFicha');
     const botaoAlterarFicha = document.createElement('button');
     const nomeFicha = localStorage.getItem('fichaSelecionada');
-    botaoAlterarFicha.innerHTML += `Alterar ficha exibida`;
+    botaoAlterarFicha.innerHTML += `Alterar ficha`;
     botaoAlterarFicha.setAttribute("id", "change-schedule");
     botaoAlterarFicha.onclick = function () {
         window.location.href = 'CadastroFicha.html';
@@ -57,7 +57,6 @@ function displayFichaSelecionada() {
         const fichaSelecionada = fichas.find(ficha => ficha.nome === nomeFicha) || null;
         if(fichaSelecionada){
             nomeDaFichaSelecionada.innerHTML += `Ficha selecionada: ${fichaSelecionada.nome}`;
-            nomeDaFichaSelecionada.style.fontWeight = "bold";
         }
     } else {
         nomeDaFichaSelecionada.innerHTML += `Nenhuma ficha selecionada.`;
@@ -79,13 +78,9 @@ function displayWorkouts() {
         if(exercicios[dias[diaAtual]].length > 0) {
             exercicios[dias[diaAtual]].forEach(exercicio => {
                 //vai ter que bolar um jeito do ? ser clicavel e levar pra pagina do exercicio em questao
-                // ^ true dog
                 const exerciseItself = document.createElement('span');
                 const exerciseInfoButton = document.createElement('span');
-                exerciseItself.innerHTML += 
-                `<span class="exerc-nome">${exercicio.nome}</span>
-                 | <span class="exerc-reps">Reps: ${exercicio.reps}</span><br>
-                <span class="exerc-carga">Carga: ${exercicio.weight} Kg</span>`;
+                exerciseItself.innerHTML += `${exercicio.nome} | Reps: (${exercicio.reps})<br>Carga: ${exercicio.weight}kg`;
                 exerciseInfoButton.innerHTML += `<i class="fa-solid fa-circle-question"></i>`;
                 const exercise = document.createElement('div');
                 exercise.setAttribute("id", "exercise");
@@ -94,14 +89,38 @@ function displayWorkouts() {
                 workoutList.appendChild(exercise);
         })} else {
             const noWorkoutPlaceholder = document.createElement('li');
-            noWorkoutPlaceholder.style.listStyleType = "none";
             noWorkoutPlaceholder.id = "no-workout-placeholder";
-            noWorkoutPlaceholder.textContent = "Nenhum exercício hoje!";
-            noWorkoutPlaceholder.style.textAlign = "center";
+            noWorkoutPlaceholder.textContent = "Nenhuma exercício cadastrado para hoje!";
             workoutList.appendChild(noWorkoutPlaceholder);
         }
     }
 }
+
+//function displayIMC() {
+//    const peso = document.getElementById('user-weight').textContent.trim();
+//    const altura = document.getElementById('user-height').textContent.trim();
+//
+//    const IMCfield = document.getElementById('user-imc');
+//    IMCfield.innerHTML = ''; 
+//
+//    let weight = parseFloat(peso); // em kg
+//    let height = parseFloat(altura); // em metros
+//
+//    if (isNaN(weight) || isNaN(height)) {
+//        IMCfield.innerHTML = 'Valores inválidos';
+//        return;
+//    }
+//
+//    // Verificar se altura está em metros, por exemplo, 2.05 metros
+//    if (height > 3) { // Considera que uma altura válida não pode ser maior que 3 metros
+//        IMCfield.innerHTML = 'Altura inválida';
+//        return;
+//    }
+//
+//    // Calcular IMC
+//    let IMCCalc = weight / (height * height);
+//    IMCfield.innerHTML = IMCCalc.toFixed(2);
+//}
 
 function displayDayOfWeek(){
     const todayDate = document.getElementById("today-date");
@@ -189,54 +208,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
 document.addEventListener('DOMContentLoaded', function() {
     // Verifica se os dados do perfil estão armazenados no localStorage
-    const perfil = JSON.parse(localStorage.getItem('usuarioLogado'));
+    const perfil = JSON.parse(localStorage.getItem('perfil'));
 
     if (perfil) {
-        //const idade = calcularIdade(new Date(perfil.dataNascimento));
-        const imc = calcularIMC(perfil.peso, perfil.altura);
-        const primeiroNome = perfil.nome.split(' ')[0];
-
         // Atualiza o conteúdo da página com os dados do perfil
-        document.getElementById('user-name').textContent = primeiroNome;
-        document.getElementById('user-height').textContent = perfil.altura + ' m';
+        document.getElementById('user-name').textContent = perfil.nome;
         document.getElementById('user-weight').textContent = perfil.peso + ' kg';
-        //document.getElementById('user-age').textContent = idade + ' anos';
-        document.getElementById('user-imc').textContent = isNaN(imc.toFixed(2)) ? "IMC: 0" : "IMC: " + imc.toFixed(2);
-    } else {
-        document.getElementById('user-weight').textContent = '?? kg';
-        document.getElementById('user-height').textContent = '?? m';
-        document.getElementById('user-imc').innerHTML = `Pelo visto, você não está logado. Efetue o login clicando <a href="Login.html" id="botao-para-logar">aqui.</a>`;
-        let edit_info_btn = document.getElementById('edit-info');
-        let edit_diet_btn = document.getElementById('diet-button');
-        let change_schedule_btn = document.getElementById('change-schedule');
-        let add_schedule_btn = document.getElementById('add-schedule');
-        let exercise_list_div = document.getElementById('exercise-list');
-        edit_info_btn.onclick = function () {
-            window.location.href = 'Login.html';
-        }
-        edit_diet_btn.onclick = function () {
-            window.location.href = 'Login.html';
-        }
-        change_schedule_btn.onclick = function () {
-            window.location.href = 'Login.html';
-        }
-        add_schedule_btn.onclick = function () {
-            window.location.href = 'Login.html';
-        }
-        exercise_list_div.style.display = 'none';
+        document.getElementById('user-height').textContent = perfil.altura + ' m';
+        document.getElementById('user-age').textContent = perfil.idade + ' anos';
+        document.getElementById('user-imc').textContent = perfil.imc
     }
 });
-
-function calcularIdade(dataNascimento) {
-    const hoje = new Date();
-    let idade = hoje.getFullYear() - dataNascimento.getFullYear();
-    const mes = hoje.getMonth() - dataNascimento.getMonth();
-    if (mes < 0 || (mes === 0 && hoje.getDate() < dataNascimento.getDate())) {
-        idade--;
-    }
-    return idade;
-}
-
-function calcularIMC(peso, altura) {
-    return peso / (altura * altura);
-}

@@ -25,83 +25,131 @@ const diasDaSemana = {
     6: "Sábado" 
 }
 
-function verificarDiasDeTreino(){
-    let nomeFicha = localStorage.getItem('fichaSelecionada');
-    const fichas = JSON.parse(localStorage.getItem('fichas')) || [];
-    const fichaSelecionada = fichas.find(ficha => ficha.nome === nomeFicha) || null;
-    if(!fichaSelecionada || !fichaSelecionada.exercicios){
-        return [];
-    }
-
-    const diasComTreino = [];
-    for(const dia in fichaSelecionada.exercicios){
-        if(fichaSelecionada.exercicios[dia].length > 0){
-            diasComTreino.push(dia);
-        }
-    }
-    return diasComTreino;
-}
+//function verificarDiasDeTreino(){
+//    let nomeFicha = localStorage.getItem('fichaSelecionada');
+//    const fichas = JSON.parse(localStorage.getItem('fichas')) || [];
+//    const fichaSelecionada = fichas.find(ficha => ficha.nome === nomeFicha) || null;
+//    if(!fichaSelecionada || !fichaSelecionada.exercicios){
+//        return [];
+//    }
+//
+//    const diasComTreino = [];
+//    for(const dia in fichaSelecionada.exercicios){
+//        if(fichaSelecionada.exercicios[dia].length > 0){
+//            diasComTreino.push(dia);
+//        }
+//    }
+//    return diasComTreino;
+//}
 
 function displayFichaSelecionada() {
-    const fichas = JSON.parse(localStorage.getItem('fichas')) || [];
     const divChangeFicha = document.getElementById('changeFicha');
     const botaoAlterarFicha = document.createElement('button');
-    const nomeFicha = localStorage.getItem('fichaSelecionada');
+    const fichaSelecionada = JSON.parse(localStorage.getItem('fichaSelecionada'));
     botaoAlterarFicha.innerHTML += `Alterar ficha exibida`;
     botaoAlterarFicha.setAttribute("id", "change-schedule");
     botaoAlterarFicha.onclick = function () {
         window.location.href = 'CadastroFicha.html';
     }
     const nomeDaFichaSelecionada = document.createElement('span');
-    if(fichas){
-        const fichaSelecionada = fichas.find(ficha => ficha.nome === nomeFicha) || null;
-        if(fichaSelecionada){
-            nomeDaFichaSelecionada.innerHTML += `Ficha selecionada: ${fichaSelecionada.nome}`;
-            nomeDaFichaSelecionada.style.fontWeight = "bold";
-        }
+
+    if(fichaSelecionada){
+        nomeDaFichaSelecionada.innerHTML += `Ficha selecionada:<br><span class="ficha-selected">${fichaSelecionada.nome}</span>`;
+        nomeDaFichaSelecionada.style.fontWeight = "bold";
     } else {
         nomeDaFichaSelecionada.innerHTML += `Nenhuma ficha selecionada.`;
     }
-    divChangeFicha.appendChild(nomeDaFichaSelecionada);
     divChangeFicha.appendChild(botaoAlterarFicha);
+    divChangeFicha.appendChild(nomeDaFichaSelecionada);
 }
 
-function displayWorkouts() {
-    let data = new Date();
-    let diaAtual = data.getDay();
-    let fichas = JSON.parse(localStorage.getItem('fichas')) || [];
-    let nomeFicha = localStorage.getItem('fichaSelecionada');
-    fichas = fichas.find(ficha => ficha.nome === nomeFicha) || null;
-    const workoutList = document.getElementById('exercises');
-    workoutList.innerHTML = ''; 
-    if (fichas) {
-        const exercicios = fichas.exercicios;
-        if(exercicios[dias[diaAtual]].length > 0) {
-            exercicios[dias[diaAtual]].forEach(exercicio => {
-                //vai ter que bolar um jeito do ? ser clicavel e levar pra pagina do exercicio em questao
-                // ^ true dog
-                const exerciseItself = document.createElement('span');
-                const exerciseInfoButton = document.createElement('span');
-                exerciseItself.innerHTML += 
-                `<span class="exerc-nome">${exercicio.nome}</span>
-                 | <span class="exerc-reps">Reps: ${exercicio.reps}</span><br>
-                <span class="exerc-carga">Carga: ${exercicio.weight} Kg</span>`;
-                exerciseInfoButton.innerHTML += `<i class="fa-solid fa-circle-question"></i>`;
-                const exercise = document.createElement('div');
-                exercise.setAttribute("id", "exercise");
-                exercise.appendChild(exerciseItself);
-                exercise.appendChild(exerciseInfoButton);
-                workoutList.appendChild(exercise);
-        })} else {
-            const noWorkoutPlaceholder = document.createElement('li');
-            noWorkoutPlaceholder.style.listStyleType = "none";
-            noWorkoutPlaceholder.id = "no-workout-placeholder";
-            noWorkoutPlaceholder.textContent = "Nenhum exercício hoje!";
-            noWorkoutPlaceholder.style.textAlign = "center";
-            workoutList.appendChild(noWorkoutPlaceholder);
+
+
+async function displayWorkouts() {
+    let fichaSelecionada = JSON.parse(localStorage.getItem('fichaSelecionada'));
+    let nomeFicha = fichaSelecionada.nome;
+ 
+    try {
+        const response = await fetch(`/fichas/${fichaSelecionada.id}/exercicios`);
+        if (!response.ok) {
+            throw new Error('Erro ao obter exercícios');
         }
+        const exercicios = await response.json();
+
+        const workoutList = document.getElementById('exercises');
+        workoutList.innerHTML = '';
+
+        let data = new Date();
+        const diasSemana = ['domingo', 'segunda', 'terca', 'quarta', 'quinta', 'sexta', 'sabado'];
+        const diaAtual = diasSemana[data.getDay()];
+
+        if (exercicios) {
+            const exerciciosDoDia = exercicios.filter(exercicio => exercicio.diadasemana.toLowerCase() === diaAtual);
+            if (exerciciosDoDia.length > 0) {
+                exerciciosDoDia.forEach(exercicio => {
+                    const exerciseItself = document.createElement('span');
+                    const exerciseInfoButton = document.createElement('span');
+                    exerciseItself.innerHTML += 
+                    `<span class="exerc-nome">${exercicio.nome}</span>
+                     | <span class="exerc-sets">Sets: ${exercicio.sets}</span> | <span class="exerc-reps"> Reps: ${exercicio.reps}</span><br>
+                    <span class="exerc-carga">Carga: ${exercicio.peso} Kg</span><br>
+                    <span class="exerc-obs">Ver observações</span>`;
+                    exerciseInfoButton.innerHTML += `<a href="InfoExercicio.html?id=${exercicio.id_exercicio}">
+                                <i class="fa-solid fa-circle-question"></i>
+                                </a>`;
+                    const exercise = document.createElement('div');
+                    exercise.setAttribute("id", "exercise");
+                    exercise.appendChild(exerciseItself);
+                    exercise.appendChild(exerciseInfoButton);
+                    workoutList.appendChild(exercise);
+
+                    const exercObs = exercise.querySelector('.exerc-obs');
+
+                    exercObs.addEventListener('click', function(event) {
+                    event.stopPropagation();
+                    alert(exercicio.observacoes);
+                    });
+                });
+            } else {
+                const noWorkoutPlaceholder = document.createElement('li');
+                noWorkoutPlaceholder.style.listStyleType = "none";
+                noWorkoutPlaceholder.id = "no-workout-placeholder";
+                noWorkoutPlaceholder.textContent = "Nenhum exercício hoje!";
+                noWorkoutPlaceholder.style.textAlign = "center";
+                workoutList.appendChild(noWorkoutPlaceholder);
+            }
+        }
+    } catch (error) {
+        console.error('Erro ao obter exercícios:', error);
     }
+
 }
+
+//function displayIMC() {
+//    const peso = document.getElementById('user-weight').textContent.trim();
+//    const altura = document.getElementById('user-height').textContent.trim();
+//
+//    const IMCfield = document.getElementById('user-imc');
+//    IMCfield.innerHTML = ''; 
+//
+//    let weight = parseFloat(peso); // em kg
+//    let height = parseFloat(altura); // em metros
+//
+//    if (isNaN(weight) || isNaN(height)) {
+//        IMCfield.innerHTML = 'Valores inválidos';
+//        return;
+//    }
+//
+//    // Verificar se altura está em metros, por exemplo, 2.05 metros
+//    if (height > 3) { // Considera que uma altura válida não pode ser maior que 3 metros
+//        IMCfield.innerHTML = 'Altura inválida';
+//        return;
+//    }
+//
+//    // Calcular IMC
+//    let IMCCalc = weight / (height * height);
+//    IMCfield.innerHTML = IMCCalc.toFixed(2);
+//}
 
 function displayDayOfWeek(){
     const todayDate = document.getElementById("today-date");
