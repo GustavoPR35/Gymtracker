@@ -79,26 +79,10 @@ public class Aplicacao {
 		get("/alimentos", (request, response) -> alimentoService.getAlimentos(request, response) );
 
 		post("/usuario/cadastro", (request, response) -> usuarioService.add(request, response) );
-
-		get("/exercicios", (request, response) -> exercicioService.obterTodosExercicios(request, response) );
-
-		get("/exercicios/:id", (request, response) -> exercicioService.obterExercicioPorId(request, response));
-
-		post("/fichas", (request, response) -> fichasService.add(request, response));
-
-		get("/fichas/:id_usuario", (request, response) -> fichasService.obterFichasPorIdUsuario(request, response));
-
-		get("/fichas/:id/exercicios", (request, response) -> ficha_exerciciosService.obterExerciciosPorFichaId(request, response));
-
-		delete("/fichas/:id_ficha/exercicios/:id_exercicio/:dia_semana", (request, response) -> ficha_exerciciosService.remove(request, response));
 	
-		delete("/fichas/:id_ficha", (request, response) -> fichasService.remove(request, response));
+		post("/usuario/login", (request, response) -> usuarioService.verificarLogin(request, response) );
 
-		put("/fichas/:id_ficha/exercicios/:id_exercicio/:dia_semana", (request, response) -> ficha_exerciciosService.update(request, response));
-
-		post("/fichas/exercicios", (request, response) -> ficha_exerciciosService.add(request, response));
-
-		put("/fichas/:id_ficha", (request, response) -> fichasService.update(request, response));
+		post("/usuario/update", (request, response) -> usuarioService.update(request, response) );
 
 	}
 }
