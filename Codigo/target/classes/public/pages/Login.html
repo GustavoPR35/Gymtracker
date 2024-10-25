@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login - GymTracker</title>
     <link rel="stylesheet" href="../assets/css/login.css">
-    <link rel="icon" type="image/x-icon" href="../assets/images/Logo.ico">
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap');
     </style>
@@ -15,8 +14,7 @@
         <div class="caixa-logo"></div>
         <div id="subcontainer-login">
             <h2>Login</h2>
-            <div id="mensagem-aviso"></div> <!-- Mensagem de erro aparece aqui -->
-            <form action="/usuario/login" id="form-login" onsubmit="verificarLogin(event)">
+            <form action="/usuario/login" method="POST" id="form-login">
                 <div class="campo-login">
                     <label for="email-login">Email:</label><br>
                     <input type="text" id="email-login" name="login" required><br>
@@ -34,6 +32,5 @@
             </form>
         </div>
     </div>
-    <script src="../assets/js/Login.js"></script>
 </body>
 </html>

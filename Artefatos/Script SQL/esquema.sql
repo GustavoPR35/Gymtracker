@@ -2,7 +2,9 @@
 CREATE TABLE Usuario (
     Id_Usuario INT PRIMARY KEY,
     nome VARCHAR(100) NOT NULL,
-    senha VARCHAR(50), NOT NULL
+    senha VARCHAR(50), NOT NULL,
+    peso DECIMAL(5,2), NOT NULL,
+    altura DECIMAL(5,2), NOT NULL
 );
 
 CREATE TABLE Ficha (

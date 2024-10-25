@@ -3,7 +3,6 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" type="image/x-icon" href="../assets/images/Logo.ico">
     <title>Perfil - Gymtracker</title>
     <link rel="stylesheet" href="../assets/css/Perfil.css">
     <style>
@@ -17,40 +16,41 @@
     <header>
         <nav class="navbar">
             <div class="container-nav">
-                <img src="../assets/images/LogoGymTracker.png" alt="logo" class="logo" style="width: 90px; height: 90px;" draggable="false">
-                <div id="nav-links">
-                    <div id="nav-links-links">
-                        <ul class="nav-links">
-                            <li><a href="Home.html"><i class="fa-solid fa-house"></i></a></li>
-                            <li><a href="CadastroFicha.html"><i class="fa-solid fa-dumbbell"></i></a></li>
-                            <li><a href="SelecaoDieta.html"><i class="fa-solid fa-burger" ></i></a></li>
-                            <li><a href="#"><i class="fa-solid fa-right-from-bracket" onclick="logout()"></i></a></li>
-                        </ul>
-                    </div>
+                <img src="../assets/images/LogoGymTracker.png" alt="logo" class="logo" style="width: 128px; height: 128px;" draggable="false">
+                <div class="mobile-menu">
+                    <div class="line1"></div>
+                    <div class="line2"></div>
+                    <div class="line3"></div>
                 </div>
+                <ul class="nav-links">
+                    <li><a href="Home.html"><i class="fa-solid fa-house"></i></a></li>
+                    <li><a href="CadastroFicha.html"><i class="fa-solid fa-dumbbell"></i></a></li>
+                    <li><a href="Dieta.html"><i class="fa-solid fa-burger"></i></a></li>
+                    <li><a href="Perfil.html"><i class="fa-solid fa-user"></i></a></li>
+                </ul>
             </div>
         </nav>
     </header>
     <div id="container-cadastro">
+        <div class="caixa-logo"></div>
         <div id="subcontainer-cadastro">
             <h2>Perfil</h2>
-            <div id="mensagem-aviso"></div>
-            <form action="/usuario/update" id="form-cadastro" onsubmit="atualizarDadosUsuario(event)">
+            <form action="" id="form-cadastro">
                 <div class="campo-cadastro">
                     <label for="nome-cadastro">Nome:</label><br>
-                    <input type="text" id="nome-cadastro" name="nome" required placeholder="Nome atual"><br>
+                    <input type="text" id="nome-cadastro" name="nome" required><br>
                 </div>
                 <div class="campo-cadastro">
-                    <label for="altura-cadastro">Altura (m):</label><br>
-                    <input type="text" id="altura-cadastro" name="altura" required oninput="formatarEntrada(this)" placeholder="Altura atual"><br>
+                    <label for="peso-cadastro">Peso:</label><br>
+                    <input type="text" id="peso-cadastro" name="peso" required><br>
                 </div>
                 <div class="campo-cadastro">
-                    <label for="peso-cadastro">Peso (kg):</label><br>
-                    <input type="text" id="peso-cadastro" name="peso" required oninput="formatarEntrada(this)" placeholder="Peso atual"><br>
+                    <label for="altura-cadastro">Altura:</label><br>
+                    <input type="text" id="altura-cadastro" name="altura" required><br>
                 </div>
                 <div class="campo-cadastro">
-                    <label for="data-nascimento-cadastro">Data de Nascimento:</label><br>
-                    <input type="date" id="data-nascimento-cadastro" name="dataNascimento" required placeholder="Data atual"/><br>
+                    <label for="idade-cadastro">Idade:</label><br>
+                    <input type="text" id="idade-cadastro" name="idade" required><br>
                 </div>
                 <div class="campo-cadastro btn-cadastro">
                     <input type="submit" value="Salvar alterações" id="btn-cadastrar">
@@ -58,23 +58,5 @@
             </form>
         </div>
     </div>
-    <!-- Barra de navegação fixa na parte inferior -->
-    <nav id="bottom-nav">
-        <a href="SelecaoDieta.html" class="nav-link"><i class="fas fa-apple-alt"></i></a>
-        <a href="Home.html" class="nav-link"><i class="fas fa-home"></i></a>
-        <a href="CadastroFicha.html" class="nav-link"><i class="fas fa-plus"></i></a>
-    </nav>
 </body>
-<script>
-    function formatarEntrada(input) {
-        input.value = input.value.replace(/[^0-9.,]/g, '');
-        input.value = input.value.replace(/,/g, '.');
-        input.value = input.value.replace(/\.{2,}/g, '.');
-
-        const partes = input.value.split('.');
-        if (partes.length > 2) {
-            input.value = partes[0] + '.' + partes.slice(1).join('');
-        }
-    }
-</script>
 </html>
