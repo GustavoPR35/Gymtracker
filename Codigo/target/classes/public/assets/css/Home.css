@@ -144,6 +144,11 @@ a {
     text-decoration: none;
 }
 
+#question-mark-exercise {
+    text-decoration: none;
+    color: #ff6600
+}
+
 .exerc-nome {
     color: rgb(196, 196, 196);
     font-weight: bold;

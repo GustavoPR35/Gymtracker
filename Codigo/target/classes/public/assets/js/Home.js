@@ -97,7 +97,7 @@ async function displayWorkouts() {
                     <span class="exerc-carga">Carga: ${exercicio.peso} Kg</span><br>
                     <span class="exerc-obs">Ver observações</span>`;
                     exerciseInfoButton.innerHTML += `<a href="InfoExercicio.html?id=${exercicio.id_exercicio}">
-                                <i class="fa-solid fa-circle-question"></i>
+                                <i class="fa-solid fa-circle-question" id="question-mark-exercise"></i>
                                 </a>`;
                     const exercise = document.createElement('div');
                     exercise.setAttribute("id", "exercise");
@@ -245,7 +245,6 @@ document.addEventListener('DOMContentLoaded', function() {
         //const idade = calcularIdade(new Date(perfil.dataNascimento));
         const imc = calcularIMC(perfil.peso, perfil.altura);
         const primeiroNome = perfil.nome.split(' ')[0];
-        displayFichaSelecionada();
         // Atualiza o conteúdo da página com os dados do perfil
         document.getElementById('user-name').textContent = primeiroNome;
         document.getElementById('user-height').textContent = perfil.altura + ' m';
