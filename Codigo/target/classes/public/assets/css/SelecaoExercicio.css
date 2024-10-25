@@ -72,19 +72,6 @@ div.container-nav {
     opacity: 1;
 }
 
-.mobile-menu{
-    cursor: pointer;
-    display: none;
-}
-
-.mobile-menu div{
-    width: 32px;
-    height: 2px;
-    background-color: #fff;
-    margin: 8px;
-    transition: 0.3s;
-}
-
 @media screen and (max-width: 800px) {
     body{
         overflow-x: hidden;
@@ -124,18 +111,6 @@ div.container-nav {
         transform: translateX(0);
     }
 }
-
-.mobile-menu.active .line1 {
-    transform: rotate(-45deg) translate(-8px, 8px);
-  }
-  
-  .mobile-menu.active .line2 {
-    opacity: 0;
-  }
-  
-  .mobile-menu.active .line3 {
-    transform: rotate(45deg) translate(-5px, -7px);
-  }
 
 body {
     font-family: "Roboto", sans-serif;
