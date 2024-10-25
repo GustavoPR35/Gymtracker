@@ -2,9 +2,11 @@
 CREATE TABLE Usuario (
     Id_Usuario INT PRIMARY KEY,
     nome VARCHAR(100) NOT NULL,
+    email VARCHAR(255), NOT NULL, UNIQUE,
     senha VARCHAR(50), NOT NULL,
-    peso DECIMAL(5,2), NOT NULL,
-    altura DECIMAL(5,2), NOT NULL
+    data_nascimento DATE,
+    peso DECIMAL(5,2)
+    altura DECIMAL(5,2)
 );
 
 CREATE TABLE Ficha (
@@ -18,7 +20,7 @@ CREATE TABLE Ficha (
 CREATE TABLE Exercicio (
     Id_Exercicio INT PRIMARY KEY,
     nome VARCHAR(100) NOT NULL,
-    execucao VARCHAR(100),
+    execucao TEXT, NOT NULL,
     musculo VARCHAR(100),
     Id_Ficha INT,
     FOREIGN KEY (Id_Ficha) REFERENCES Ficha(Id_Ficha)
