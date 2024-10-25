@@ -1,6 +1,4 @@
-let limite = 20; // Limite inicial de alimentos a serem exibidos
-let alimentosExibidos = 0; // Contador de alimentos exibidos
-let alimentosFiltrados = []; // Array para armazenar os alimentos filtrados
+let alimentosOriginais = [];
 
 // Função para pegar o ID da dieta da URL
 function getDietaId() {
@@ -55,11 +53,10 @@ async function carregarAlimentosDoBanco() {
     try {
         const response = await fetch('/alimentos'); // O endpoint que retorna a lista de alimentos
         const alimentos = await response.json();
-
+        alimentosOriginais = alimentos;
         // Preencher a lista de alimentos
         const listaAlimentos = document.getElementById('lista-alimentos');
         listaAlimentos.innerHTML = ''; // Limpa a lista
-
         alimentos.forEach(alimento => {
             const li = document.createElement('li');
             li.textContent = alimento.nome; 
@@ -75,37 +72,28 @@ async function carregarAlimentosDoBanco() {
 }
 
 function filtrarAlimentos() {
-    const pesquisa = document.getElementById('pesquisa-alimento').value.toLowerCase();
+    const inputSearch = document.getElementById('pesquisa-alimento');
     const listaAlimentos = document.getElementById('lista-alimentos');
-    listaAlimentos.innerHTML = ''; // Limpa a lista antes de preencher novamente
-    alimentosExibidos = 0; // Reinicia o contador
-
-    // Filtra os alimentos com base na pesquisa
-    alimentosFiltrados = alimentos.filter(alimento => 
-        alimento.nome.toLowerCase().includes(pesquisa)
-    );
-
-    // Exibe os alimentos filtrados dentro do limite
-    alimentosFiltrados.forEach((alimento, index) => {
-        if (index < limite) { // Verifica se ainda pode exibir mais alimentos
+    inputSearch.addEventListener('input', () => { 
+        const filtro = inputSearch.value.toLowerCase();
+        listaAlimentos.innerHTML = '';
+        const alimentosFiltrados = alimentosOriginais.filter(alimento => 
+            alimento.nome.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").includes(filtro)
+        );
+        alimentosFiltrados.forEach(alimento => {
             const li = document.createElement('li');
             li.textContent = alimento.nome;
+            li.setAttribute('data-id', alimento.id);
+            li.onclick = function() {
+                selecionarAlimento(alimento.id, alimento.nome);
+            };
             listaAlimentos.appendChild(li);
-            alimentosExibidos++;
-        }
+        });
     });
-
-    // Mostra o botão "Carregar mais" se houver mais alimentos para exibir
-    if (alimentosFiltrados.length > limite) {
-        document.getElementById('load-more').style.display = 'block';
-    } else {
-        document.getElementById('load-more').style.display = 'none';
-    }
 }
 
 function removerAlimentoDaDieta(idAlimento) {
     const idDieta = getDietaId(); // Pega o ID da dieta do localStorage
-
     fetch('/dieta/alimento/remover', {
         method: 'POST',
         headers: {
@@ -238,6 +226,7 @@ function abrirModal() {
   // Fecha o modal
 function fecharModal() {
     document.getElementById("modal-alimentos").style.display = "none";
+    document.getElementById("pesquisa-alimento").value = "";
 }
  
 function removerDieta(){
@@ -306,10 +295,6 @@ document.addEventListener('DOMContentLoaded', () => {
             atualizarMacros(getDietaId());
             carregarDieta();
             listarAlimentosDaDieta();
-            document.getElementById('load-more').addEventListener('click', () => {
-                limite += 20;
-                filtrarAlimentos(); 
-            });
         }
     }).catch(error => {
         console.error('Erro na requisicao: ', error);

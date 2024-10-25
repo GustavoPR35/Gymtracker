@@ -104,7 +104,7 @@ public class AlimentoDAO extends DAO {
 	}
 	public List<Alimento> listar() {
 	    List<Alimento> alimentos = new ArrayList<>();
-	    String sql = "SELECT * FROM alimentos";
+	    String sql = "SELECT * FROM alimentos ORDER BY nome ASC";
 
 	    try (PreparedStatement pst = conexao.prepareStatement(sql)) {
 	        ResultSet rs = pst.executeQuery();

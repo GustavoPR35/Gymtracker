@@ -78,8 +78,8 @@ public class UsuarioService {
 			String email = request.queryParams("login");
 			String senhaFornecida = request.queryParams("senha");
 			
-			System.out.println("Tentando fazer login com email: " + email);
-			System.out.println("Senha: " + senhaFornecida);
+			//System.out.println("Tentando fazer login com email: " + email);
+			//System.out.println("Senha: " + senhaFornecida);
 			
 			// Verifica se os parâmetros foram fornecidos
 	        if (email == null || email.isEmpty() || senhaFornecida == null || senhaFornecida.isEmpty()) {
@@ -92,7 +92,7 @@ public class UsuarioService {
 			if (usuario != null) {
 				if (usuario.verificarSenha(senhaFornecida)) {
 					response.status(200); // OK
-					System.out.println("Login efetuado com sucesso");
+					//System.out.println("Login efetuado com sucesso");
 					return criarRespostaJsonUsuario("Login bem-sucedido", usuario);
 				}
 				else {

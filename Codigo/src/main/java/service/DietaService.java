@@ -26,7 +26,6 @@ public class DietaService {
         try {
             String nome = request.queryParams("nome");
             int idUsuario = Integer.parseInt(request.queryParams("id_usuario"));
-            System.out.println("ID do usuario: " + idUsuario);
 
             Dieta novaDieta = new Dieta(nome, idUsuario, 0, 0.0, 0.0, 0.0);
             int idGerado = dietaDAO.insert(novaDieta);
@@ -122,7 +121,6 @@ public class DietaService {
             }
         } catch (Exception e) {
             response.status(500);
-            System.out.println(e);
             return "Erro no servidor ao tentar remover a dieta";
         }
     }

@@ -53,7 +53,7 @@ public class DietaDAO extends DAO {
 	        pst.setDouble(4, dieta.getCarboTotal());
 	        pst.setDouble(5, dieta.getProteinaTotal());
 	        pst.setDouble(6, dieta.getGorduraTotal());
-	        pst.setInt(6, dieta.getId());
+	        pst.setInt(7, dieta.getId());
 	        int rowsAffected = pst.executeUpdate();
 	        if (rowsAffected > 0) {
 	            status = true;

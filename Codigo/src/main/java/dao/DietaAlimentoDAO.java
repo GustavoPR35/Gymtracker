@@ -106,7 +106,6 @@ public class DietaAlimentoDAO extends DAO {
 		try (PreparedStatement pst = conexao.prepareStatement(sql)) {
             pst.setInt(1, idDieta);
             ResultSet rs = pst.executeQuery();
-            System.out.println(rs);
             while (rs.next()) {
                 AlimentoDieta alimento = new AlimentoDieta();
                 alimento.setId(rs.getInt("id_dieta_alimento"));
