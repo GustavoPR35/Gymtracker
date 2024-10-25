@@ -353,3 +353,7 @@ input#btn-confirmar:hover {
 input#btn-confirmar:active {
     border: 1px solid white;
 }
+
+#search-bar {
+    padding: 10px;
+}

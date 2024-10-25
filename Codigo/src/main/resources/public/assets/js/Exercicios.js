@@ -1,8 +1,33 @@
+const divisoes = {
+    0: 'peitoral',
+    1: 'costas',
+    2: 'pernas',
+    3: 'bracos',
+    4: 'ombros',
+    5: 'abdomen'
+};
+
+function capitalizeFirstLetter(string) {
+    return string.charAt(0).toUpperCase() + string.slice(1);
+}
+
 document.addEventListener('DOMContentLoaded', function() {
     const urlParams = new URLSearchParams(window.location.search);
     const divisao = urlParams.get('divisao');
     const fichaSelecionada = JSON.parse(localStorage.getItem('fichaSelecionada'));
     const selectedDay = localStorage.getItem('selectedDay');
+
+    const agrupamento = document.getElementById('nome-agrupamento');
+    let divisaoCapitalizada = capitalizeFirstLetter(divisoes[divisao]);
+
+    if (divisaoCapitalizada == "Bracos") {
+        divisaoCapitalizada = "Braços";
+    }
+    if (divisaoCapitalizada == "Abdomen") {
+        divisaoCapitalizada = "Abdômen";
+    }
+
+    agrupamento.innerText = `Exercícios de ${divisaoCapitalizada}`;
 
     fetch('/exercicios')
         .then(response => {
@@ -17,6 +42,16 @@ document.addEventListener('DOMContentLoaded', function() {
             const exerciciosFiltrados = filtrarExerciciosPorDivisao(exercicios, divisao);
             // Chama a função para criar o formulário de exercícios
             criarFormularioExercicios(exerciciosFiltrados);
+
+            // Adiciona o evento de escuta para a barra de pesquisa
+            const searchBar = document.getElementById('search-bar');
+            searchBar.addEventListener('input', function() {
+                const searchTerm = searchBar.value.trim().toLowerCase();
+                const exerciciosFiltradosPorPesquisa = exerciciosFiltrados.filter(exercicio => 
+                    exercicio.nome.toLowerCase().includes(searchTerm)
+                );
+                criarFormularioExercicios(exerciciosFiltradosPorPesquisa);
+            });
         })
         .catch(error => {
             console.error('Erro:', error);
@@ -54,20 +89,12 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 
 function filtrarExerciciosPorDivisao(exercicios, divisao) {
-    const divisoes = {
-        0: 'peitoral',
-        1: 'costas',
-        2: 'pernas',
-        3: 'bracos',
-        4: 'ombros',
-        5: 'abdomen'
-    };
-
     const categoria = divisoes[divisao];
     return exercicios.filter(exercicio => exercicio.musculo.toLowerCase() === categoria);
 }
 
 function criarFormularioExercicios(exercicios) {
+
     const formExercicios = document.getElementById('form-exercicios');
     const divExercicios = formExercicios.querySelector('.exercicios');
     divExercicios.innerHTML = ''; // Limpa qualquer conteúdo existente
