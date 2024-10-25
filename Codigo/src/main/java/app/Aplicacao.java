@@ -30,7 +30,7 @@ public class Aplicacao {
 		
 		port(4919);
 		
-		staticFiles.externalLocation("src/main/resources/public");
+		staticFiles.externalLocation("C:\\Users\\PC\\Desktop\\gymtracker\\Codigo\\src\\main\\resources\\public");
 		
 		get("/exercicios", (request, response) -> exercicioService.obterTodosExercicios(request, response) );
 
