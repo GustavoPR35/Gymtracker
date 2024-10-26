@@ -1,136 +1,283 @@
-document.addEventListener('DOMContentLoaded', function () {
-    function loadSavedData() {
-        const dietaId = getParameterByName('id-dieta');
-        const dieta = getDietaById(dietaId);
-
-        if (dieta) {
-            document.getElementById('carbs-value').innerText = dieta.carboidratos + ' g';
-            document.getElementById('proteins-value').innerText = dieta.proteinas + ' g';
-            document.getElementById('fats-value').innerText = dieta.gordura + ' g';
-        }
-        updateTotalCalories();
-    }
-
-    function enableEdit(macroId) {
-        document.getElementById(macroId + '-value').style.display = 'none';
-        document.getElementById(macroId + '-input').style.display = 'block';
-        document.getElementById(macroId + '-save').style.display = 'block';
-        document.getElementById(macroId + '-input').value = ''; 
-    }
-
-    function saveEdit(macroId) {
-        const newValue = document.getElementById(macroId + '-input').value;
-        if (newValue !== '') {
-            document.getElementById(macroId + '-value').innerText = newValue + ' g';
-
-            // Atualizar valor no objeto de dieta e no localStorage
-            updateDietaMacros(macroId, newValue); 
-        }
-        document.getElementById(macroId + '-value').style.display = 'block';
-        document.getElementById(macroId + '-input').style.display = 'none';
-        document.getElementById(macroId + '-save').style.display = 'none';
-
-        updateTotalCalories();
-    }
-
-    function updateDietaMacros(macroId, value) {
-        const dietaId = getParameterByName('id-dieta');
-        let dietas = JSON.parse(localStorage.getItem('dietas')) || [];
-        const dietaIndex = dietas.findIndex(dieta => dieta.id == dietaId);
-
-        if (dietaIndex !== -1) {
-            if (macroId === 'carbs') {
-                dietas[dietaIndex].carboidratos = parseFloat(value);
-            } else if (macroId === 'proteins') {
-                dietas[dietaIndex].proteinas = parseFloat(value);
-            } else if (macroId === 'fats') {
-                dietas[dietaIndex].gordura = parseFloat(value);
-            }
-
-            // Atualizar o localStorage
-            localStorage.setItem('dietas', JSON.stringify(dietas));
-        }
-    }
-
-    function updateTotalCalories() {
-        const dietaId = getParameterByName('id-dieta');
-        const dieta = getDietaById(dietaId);
-
-        if (dieta) {
-            const totalCalories = (dieta.carboidratos * 4) + (dieta.proteinas * 4) + (dieta.gordura * 9);
-            document.querySelector('.total-calories span').innerText = totalCalories + ' kcal';
-            document.querySelector('.total-calories span').style.fontWeight = 'bold';
-        }
-    }
-
-    document.querySelectorAll('.edit-icon').forEach(function (icon) {
-        icon.addEventListener('click', function () {
-            const macroId = this.parentElement.parentElement.id;
-            enableEdit(macroId);
-        });
+let alimentosOriginais = [];
+// Função para pegar o ID da dieta da URL
+function getDietaId() {
+    const urlParams = new URLSearchParams(window.location.search);
+    return urlParams.get('id');
+}
+function adicionarAlimento(idAlimento, quantidade) {
+    const idDieta = getDietaId(); // Supondo que você armazena o ID da dieta no localStorage
+    console.log(`id dieta: ${parseInt(idDieta)}, id alimento: ${parseInt(idAlimento)} qtd: ${parseFloat(quantidade)}`);
+    fetch('/dieta/alimento/adicionar', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ id_dieta: parseInt(idDieta), id_alimento: parseInt(idAlimento), quantidade: parseFloat(quantidade) })
+    })
+    .then(response => response.json())
+    .then(data => {
+        console.log(data.mensagem);
+        atualizarMacros(idDieta);
+        listarAlimentosDaDieta();
+    })
+    .catch(error => {
+        console.error('Erro:', error);
     });
-
-    document.querySelectorAll('.save-button').forEach(function (button) {
-        button.addEventListener('click', function () {
-            const macroId = this.parentElement.id;
-            saveEdit(macroId);
-        });
-    });
-
-    loadSavedData();
-
-    // Função para obter o parâmetro da URL
-    function getParameterByName(name) {
-        const urlParams = new URLSearchParams(window.location.search);
-        return urlParams.get(name);
-    }
-
-    // Função para recuperar a dieta do localStorage
-    function getDietaById(id) {
-        const dietas = JSON.parse(localStorage.getItem('dietas')) || [];
-        return dietas.find(dieta => dieta.id == id); 
-    }
-});
-
-document.addEventListener('DOMContentLoaded', function() {
-    // Função para obter o parâmetro da URL
-    function getParameterByName(name) {
-        const urlParams = new URLSearchParams(window.location.search);
-        return urlParams.get(name);
-    }
-
-    // Obter o ID da dieta da URL
-    const dietaId = getParameterByName('id-dieta');
-    
-    // Recuperar a dieta do localStorage
-    function getDietaById(id) {
-        const dietas = JSON.parse(localStorage.getItem('dietas')) || [];
-        return dietas.find(dieta => dieta.id == id);  // Encontrar dieta com o ID correspondente
-    }
-
-    // Função para atualizar o nome da dieta no título
-    function updateDietaInfo() {
-        const dieta = getDietaById(dietaId);
-        
-        if (dieta) {
-            document.querySelector('h1').textContent = dieta.nome;  // Atualiza o título da dieta
+}
+async function carregarDieta() {
+    const dietaId = getDietaId();
+    try {
+        const response = await fetch(`/dieta/${dietaId}`); // Substitua pela sua rota correta
+        if (response.ok) {
+            const dieta = await response.json();
+            let carboTotal = Math.round(dieta.carboTotal * Math.pow(10, 2)) / Math.pow(10, 2);
+            let proteinaTotal = Math.round(dieta.proteinaTotal * Math.pow(10, 2)) / Math.pow(10, 2);
+            let gorduraTotal = Math.round(dieta.gorduraTotal * Math.pow(10, 2)) / Math.pow(10, 2);
+            document.querySelector('h1').innerText = dieta.nome;
+            document.title = dieta.nome + " - Gymtracker";
+            document.getElementById('carbs-value').innerText = carboTotal + " g";
+            document.getElementById('proteins-value').innerText = proteinaTotal + " g";
+            document.getElementById('fats-value').innerText = gorduraTotal + " g";
         } else {
-            document.querySelector('h1').textContent = "Dieta não encontrada";
+            console.error('Erro ao carregar dieta:', response.statusText);
         }
+    } catch (error) {
+        console.error('Erro ao fazer requisição:', error);
     }
-
-    // Função para exibir o dia da semana atual
-    function updateDayOfWeek() {
-        const daysOfWeek = ['Domingo', 'Segunda-feira', 'Terça-feira', 'Quarta-feira', 'Quinta-feira', 'Sexta-feira', 'Sábado'];
-        const currentDate = new Date();
-        const currentDayOfWeek = daysOfWeek[currentDate.getDay()];
-        
-        const data = document.querySelector('.date-picker p');
-        data.textContent = currentDayOfWeek;
-        data.style.fontWeight = 'bold';
+}
+async function carregarAlimentosDoBanco() {
+    try {
+        const response = await fetch('/alimentos'); // O endpoint que retorna a lista de alimentos
+        const alimentos = await response.json();
+        alimentosOriginais = alimentos;
+        // Preencher a lista de alimentos
+        const listaAlimentos = document.getElementById('lista-alimentos');
+        listaAlimentos.innerHTML = ''; // Limpa a lista
+        alimentos.forEach(alimento => {
+            const li = document.createElement('li');
+            li.textContent = alimento.nome; 
+            li.setAttribute('data-id', alimento.id); // Adiciona o ID do alimento para uso posterior
+            li.onclick = function() {
+                selecionarAlimento(alimento.id, alimento.nome); // Chama a função para selecionar o alimento
+            };
+            listaAlimentos.appendChild(li);
+        });
+    } catch (error) {
+        console.error('Erro ao carregar alimentos:', error);
     }
-
-    // Executar as funções para atualizar a página
-    updateDietaInfo();
-    updateDayOfWeek();
-});
+}
+function filtrarAlimentos() {
+    const inputSearch = document.getElementById('pesquisa-alimento');
+    const listaAlimentos = document.getElementById('lista-alimentos');
+    inputSearch.addEventListener('input', () => { 
+        const filtro = inputSearch.value.toLowerCase();
+        listaAlimentos.innerHTML = '';
+        const alimentosFiltrados = alimentosOriginais.filter(alimento => 
+            alimento.nome.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").includes(filtro)
+        );
+        alimentosFiltrados.forEach(alimento => {
+            const li = document.createElement('li');
+            li.textContent = alimento.nome;
+            li.setAttribute('data-id', alimento.id);
+            li.onclick = function() {
+                selecionarAlimento(alimento.id, alimento.nome);
+            };
+            listaAlimentos.appendChild(li);
+        });
+    });
+}
+function removerAlimentoDaDieta(idAlimento) {
+    const idDieta = getDietaId(); // Pega o ID da dieta do localStorage
+    fetch('/dieta/alimento/remover', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ id: idAlimento })
+    })
+    .then(response => response.json())
+    .then(data => {
+        console.log(data.mensagem);
+        atualizarMacros(idDieta);
+        listarAlimentosDaDieta();
+    })
+    .catch(error => {
+        console.error('Erro:', error);
+    });
+}
+async function listarAlimentosDaDieta() {
+    const idDieta = getDietaId(); // Pega o ID da dieta do localStorage
+    try {
+        const response = await fetch(`/dieta/alimento?id_dieta=${idDieta}`, {
+            method: 'GET',
+            headers: {
+                'Accept': 'application/json',
+            }
+        });
+        if (response.ok) {
+            const alimentos = await response.json();
+            exibirAlimentosDaDieta(alimentos);
+        } else {
+            const result = await response.text(); // Para depuração
+            console.error('Erro na resposta:', result);
+            alert('Erro ao buscar alimentos da dieta.');
+        }
+    } catch (error) {
+        alert('Erro ao buscar alimentos: ' + error.message);
+    }
+}
+function exibirAlimentosDaDieta(alimentos) {
+    const listaAlimentos = document.getElementById("lista-alimentos-dieta");
+    listaAlimentos.innerHTML = ""; // Limpa a lista atual antes de exibir os novos alimentos
+    alimentos.forEach(alimento => {
+        // Cria um item de lista para cada alimento
+        const itemAlimento = document.createElement("li");
+        // Exibe o nome do alimento e a quantidade
+        itemAlimento.innerHTML = `
+            <div id="alimento-item"><div id="nome-do-alimento">${alimento.nome}</div><div id="quantidade-do-alimento">
+            Quantidade: <input type="number" value="${alimento.quantidade}" min="1" data-id="${alimento.id}" onchange="atualizarQuantidade(this)">gramas</div>
+            <div id="icon-excluir-alimento"><i class="fa-solid fa-trash" onclick="removerAlimentoDaDieta(${alimento.id})"></i></div></div>
+        `;
+        // Adiciona o item à lista de alimentos
+        listaAlimentos.appendChild(itemAlimento);
+    });
+}
+function atualizarQuantidade(element) {
+    const idAlimento = element.getAttribute("data-id");
+    const novaQuantidade = element.value;
+    fetch(`/dieta/alimento/atualizar`, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+            id: idAlimento,
+            quantidade: novaQuantidade
+        })
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.mensagem) {
+            alert(data.mensagem);
+            atualizarMacros(getDietaId());
+        }
+    })
+    .catch(error => {
+        console.error('Erro ao atualizar quantidade:', error);
+    });
+}
+async function atualizarMacros(idDieta) {
+    try {
+        const response = await fetch(`/dieta/atualizarMacros`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                id_dieta: idDieta
+            })
+        });
+        if (response.ok) {
+            const dieta = await response.json();
+            let caloriasTotal = Math.round(dieta.caloriasTotal * Math.pow(10, 2)) / Math.pow(10, 2);
+            let carboTotal = Math.round(dieta.carboTotal * Math.pow(10, 2)) / Math.pow(10, 2);
+            let proteinaTotal = Math.round(dieta.proteinaTotal * Math.pow(10, 2)) / Math.pow(10, 2);
+            let gorduraTotal = Math.round(dieta.gorduraTotal * Math.pow(10, 2)) / Math.pow(10, 2);
+            document.getElementById('total-calorias').innerText = caloriasTotal + " kcal";
+            document.getElementById('carbs-value').innerText = carboTotal + " g";
+            document.getElementById('proteins-value').innerText = proteinaTotal + " g";
+            document.getElementById('fats-value').innerText = gorduraTotal + " g";
+        } else {
+            console.error('Erro ao atualizar os macros');
+        }
+    } catch (error) {
+        console.error('Erro na requisição:', error);
+    }
+}
+function selecionarAlimento(id, nome) {
+    const quantidade = prompt(`Quantas gramas de ${nome} você deseja adicionar?`);
+    if (quantidade && !isNaN(quantidade)) {
+        adicionarAlimento(id, quantidade);
+    }
+}
+// Abre o modal
+function abrirModal() {
+    document.getElementById("modal-alimentos").style.display = "block";
+    carregarAlimentosDoBanco();
+}
+  
+  // Fecha o modal
+function fecharModal() {
+    document.getElementById("modal-alimentos").style.display = "none";
+    document.getElementById("pesquisa-alimento").value = "";
+}
+ 
+function removerDieta(){
+    let dietaId = getDietaId();
+    let qtdAlimentos = 0;
+    fetch(`/dieta/alimento/quantidade/${dietaId}`, {
+        method: 'GET',
+        headers: {
+            'Content-Type': 'application/json'
+        }
+    }).then(response => {
+        if(!response.ok) {
+            throw new Error("Erro ao contar alimentos");
+        }
+        return response.json();
+    }).then(data => {
+        qtdAlimentos = data;
+        if(qtdAlimentos > 0){
+            fetch(`/dieta/alimento/removerAll/${dietaId}`, {
+                method: 'DELETE',
+                headers: {
+                    'Content-Type': 'application/json'
+                }
+            }).catch(error => console.error('Erro: ', error));
+        }
+        fetch(`/dieta/${dietaId}`, {
+            method: 'DELETE',
+            headers: {
+                'Content-Type': 'application/json'
+            }
+        }).then(response => {
+            if(response.ok) {
+                alert("Dieta removida com sucesso");
+                window.location.href = "SelecaoDieta.html";
+            } else {
+                console.log("Erro ao remover a dieta");
+            }
+        }).catch(error => console.error('Erro: ', error));
+    }).catch(error => {
+        console.error("Erro: ", error);
+    })
+}
+  // Fecha o modal ao clicar fora dele
+window.onclick = function(event) {
+    if (event.target == document.getElementById("modal-alimentos")) {
+        fecharModal();
+    }
+}
+document.addEventListener('DOMContentLoaded', () => {
+    let usuarioLogado = JSON.parse(localStorage.getItem('usuarioLogado'));
+    let idDieta = getDietaId();
+    if (!usuarioLogado) {
+        window.location.href = "Login.html";
+        return;
+    }
+    fetch(`/dieta/verify?id_usuario=${usuarioLogado.id}&id_dieta=${idDieta}`, {
+        method: 'GET'
+    }).then(response => {
+        if(response.status === 401){
+            alert("Você não tem permissão para acessar esta dieta.");
+            window.location.href = "Home.html";
+            return;
+        } else {
+            atualizarMacros(getDietaId());
+            carregarDieta();
+            listarAlimentosDaDieta();
+        }
+    }).catch(error => {
+        console.error('Erro na requisicao: ', error);
+    })
+})
