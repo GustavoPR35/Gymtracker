@@ -44,6 +44,7 @@ public class AlimentoDAO extends DAO {
         }
         return generatedId;
 	}
+        @SuppressWarnings("CallToPrintStackTrace")
 	public boolean update(Alimento alimento) {
 	    boolean status = false;
 	    String sql = "UPDATE alimentos SET nome = ?, calorias = ?, carboidratos = ?, proteinas = ?, gordura = ? WHERE id = ?";
@@ -63,6 +64,7 @@ public class AlimentoDAO extends DAO {
 	    }
 	    return status;
 	}
+        @SuppressWarnings("CallToPrintStackTrace")
 	public boolean remove(int id) {
 		boolean status = false;
 		String sql = "DELETE FROM alimentos WHERE id = ?";
