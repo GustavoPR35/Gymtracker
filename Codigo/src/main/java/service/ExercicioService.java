@@ -33,8 +33,9 @@ public class ExercicioService {
     public Object add(Request request, Response response) {
         try {
             String nome = request.queryParams("nome");
-            String musculo = request.queryParams("musculo");
+            String regiao = request.queryParams("regiao");
             String execucao = request.queryParams("execucao");
+            String equipamento = request.queryParams("equipamento");
 
             // Validações
             if (nome == null || nome.isEmpty() || nome.length() > 50 || !nome.matches("^[A-Za-z ]+$")) {
@@ -42,15 +43,19 @@ public class ExercicioService {
                 // Esses criarRespostaJson são basicamente um "return"
                 criarRespostaJson("Nome deve ter até 50 caracteres e conter apenas letras e espaços.");
             }
-            if (musculo == null || musculo.isEmpty()) { // Músculo escolhido virá de input type radio (só um poderá ser escolhido)
+            if (regiao == null || regiao.isEmpty()) { // Região escolhida virá de input type radio (só um poderá ser escolhido)
                 response.status(400); // 400 Bad Request
             }
             if (execucao == null || execucao.isEmpty() || execucao.length() > 255) {
                 response.status(400); // 400 Bad Request
                 criarRespostaJson("Execução do exercício deve ter até 255 caracteres.");
             }
+            if (equipamento == null || equipamento.isEmpty() || equipamento.length() > 255) {
+                response.status(400); // 400 Bad Request
+                criarRespostaJson("Equipamento do exercício deve ter até 255 caracteres.");
+            }
             
-            Exercicio exercicio = new Exercicio(nome, musculo, execucao);
+            Exercicio exercicio = new Exercicio(nome, regiao, execucao, equipamento);
             int idGerado = exercicioDAO.insert(exercicio); // Insere o exercício e obtém o ID gerado
 
             // O insert retorna -1 se houver algum erro ao inserir o exercício
@@ -132,27 +137,33 @@ public class ExercicioService {
         try {
             int id = Integer.parseInt(request.queryParams("id"));
             String nome = request.queryParams("nome");
-            String musculo = request.queryParams("musculo");
+            String regiao = request.queryParams("regiao");
             String execucao = request.queryParams("execucao");
+            String equipamento = request.queryParams("equipamento");
 
             if (nome == null || nome.isEmpty() || nome.length() > 50) {
                 response.status(400);
                 return criarRespostaJson("Nome não deve ser vazio e conter até 50 caracteres");
             }
-            if (musculo == null || nome.isEmpty()) {
+            if (regiao == null || nome.isEmpty()) {
                 response.status(400);
-                return criarRespostaJson("Um músculo precisa ser especificado");
+                return criarRespostaJson("Uma região precisa ser especificada");
             }
 
             if (execucao == null || execucao.isEmpty()) {
                 response.status(400);
                 return criarRespostaJson("Uma execução precisa ser incluída");
             }
+            if (equipamento == null || equipamento.isEmpty()) {
+                response.status(400);
+                return criarRespostaJson("Um equipamento precisa ser incluído");
+            }
 
             Exercicio exercicio = exercicioDAO.get(id);
             exercicio.setNome(nome);
-            exercicio.setMusculo(musculo);
+            exercicio.setRegiao(regiao);
             exercicio.setExecucao(execucao);
+            exercicio.setEquipamento(equipamento);
             boolean sucesso = exercicioDAO.update(exercicio);
 
             if (sucesso) {

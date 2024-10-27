@@ -6,8 +6,9 @@ public class Exercicio {
      */
     private int id;
     private String nome;
-    private String musculo;
+    private String regiao;
     private String execucao;
+    private String equipamento;
 
     /*
      * Construtores
@@ -15,21 +16,24 @@ public class Exercicio {
     public Exercicio() {
         this.id = -1;
         this.nome = "";
-        this.musculo = "";
+        this.regiao = "";
         this.execucao = "";
+        this.equipamento = "";
     }
 
-    public Exercicio(int id, String nome, String musculo, String execucao) {
+    public Exercicio(int id, String nome, String regiao, String execucao, String equipamento) {
         this.id = id;
         this.nome = nome;
-        this.musculo = musculo;
+        this.regiao = regiao;
         this.execucao = execucao;
+        this.equipamento = equipamento;
     }
 
-    public Exercicio(String nome, String musculo, String execucao) {
+    public Exercicio(String nome, String regiao, String execucao, String equipamento) {
         this.nome = nome;
-        this.musculo = musculo;
+        this.regiao = regiao;
         this.execucao = execucao;
+        this.equipamento = equipamento;
     }
 
     /*
@@ -51,12 +55,12 @@ public class Exercicio {
 		this.nome = nome;
 	}
 
-    public String getMusculo() {
-		return musculo;
+    public String getRegiao() {
+		return regiao;
 	}
 
-	public void setMusculo(String musculo) {
-		this.musculo = musculo;
+	public void setRegiao(String regiao) {
+		this.regiao = regiao;
 	}
 
     public String getExecucao() {
@@ -67,21 +71,30 @@ public class Exercicio {
 		this.execucao = execucao;
 	}
 
+    public String getEquipamento() {
+        return equipamento;
+    }
+
+    public void setEquipamento(String equipamento) {
+        this.equipamento = equipamento;
+    }
+
     /*
      * Métodos
      */
     public void imprimir() {
         System.out.printf("id: %d, "
                         + "nome: %s, "
-                        + "musculo: %s%n", 
-                        this.getId(), this.getNome(), this.getMusculo());
+                        + "regiao: %s, "
+                        + "equipamento: %s%n", 
+                        this.getId(), this.getNome(), this.getRegiao(), this.getEquipamento());
     }
 
     public void imprimirComExec() {
         System.out.printf("id: %d, "
                         + "nome: %s, "
-                        + "musculo: %s, "
+                        + "regiao: %s, "
                         + "execucao: %s%n", 
-                        this.getId(), this.getNome(), this.getMusculo(), this.getExecucao());
+                        this.getId(), this.getNome(), this.getRegiao(), this.getExecucao());
     }
 }

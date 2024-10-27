@@ -16,11 +16,11 @@ public class DAO implements AutoCloseable {
 	public boolean conectar() {
 		String driverName = "org.postgresql.Driver";                    
 		String serverName = "localhost";
-		String mydatabase = "gymtracker";
+		String mydatabase = "GymTracker";
 		int porta = 5432;
 		String url = "jdbc:postgresql://" + serverName + ":" + porta +"/" + mydatabase + "?useUnicode=true&characterEncoding=UTF-8";
-		String username = "postgres";
-		String password = "ti2cc";
+		String username = "gustavo";
+		String password = "gustavo";
 		boolean status = false;
 
 		try {

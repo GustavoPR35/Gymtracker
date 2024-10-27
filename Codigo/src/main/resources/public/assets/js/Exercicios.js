@@ -90,7 +90,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
 function filtrarExerciciosPorDivisao(exercicios, divisao) {
     const categoria = divisoes[divisao];
-    return exercicios.filter(exercicio => exercicio.musculo.toLowerCase() === categoria);
+    return exercicios.filter(exercicio => exercicio.regiao.toLowerCase() === categoria);
 }
 
 function criarFormularioExercicios(exercicios) {
@@ -110,7 +110,7 @@ function criarFormularioExercicios(exercicios) {
 
         const span = document.createElement('span');
         span.className = 'exercicio-nome';
-        span.textContent = exercicio.nome;
+        span.textContent = exercicio.nome + ' - ' + exercicio.equipamento;
 
         const spanInfo = document.createElement('span');
         spanInfo.className = 'exercicio-info';

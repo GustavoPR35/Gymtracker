@@ -17,13 +17,15 @@ public class testeExerc {
             Exercicio exercicio1 = new Exercicio(
                 "Supino reto",
                 "Peitoral",
-                "Deite-se em um banco reto, segure a barra com as mãos afastadas na largura dos ombros e desça até a barra tocar o peito."
+                "Deite-se em um banco reto, segure a barra com as mãos afastadas na largura dos ombros e desça até a barra tocar o peito.",
+                "Barra"
             );
 
             Exercicio exercicio2 = new Exercicio(
                 "Rosca direta",
                 "Bíceps",
-                "De pé, segure a barra com as mãos afastadas na largura dos ombros e suba até a barra tocar os ombros."
+                "De pé, segure a barra com as mãos afastadas na largura dos ombros e suba até a barra tocar os ombros.",
+                "Barra"
             );
 
             exercicioDAO.insert(exercicio1);
