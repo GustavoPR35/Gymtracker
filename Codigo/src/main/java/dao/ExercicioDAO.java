@@ -23,12 +23,12 @@ public class ExercicioDAO extends DAO {
 
     public int insert(Exercicio exercicio) {
         int generatedId = -1;
-        String sql = "INSERT INTO exercicio (nome, musculo, execucao, equipamento) VALUES (?, ?, ?, ?)";
+        String sql = "INSERT INTO exercicio (nome, regiao, execucao, equipamento) VALUES (?, ?, ?, ?)";
 
         try (PreparedStatement pst = conexao.prepareStatement(sql, PreparedStatement.RETURN_GENERATED_KEYS)) {
             // Definindo os valores dos parâmetros
             pst.setString(1, exercicio.getNome());
-            pst.setString(2, exercicio.getMusculo());
+            pst.setString(2, exercicio.getRegiao());
             pst.setString(3, exercicio.getExecucao());
             pst.setString(4, exercicio.getEquipamento());
 
@@ -63,7 +63,7 @@ public class ExercicioDAO extends DAO {
                 exercicio = new Exercicio(
                         rs.getInt("id_exercicio"),
                         rs.getString("nome"),
-                        rs.getString("musculo"),
+                        rs.getString("regiao"),
                         rs.getString("execucao"),
                         rs.getString("equipamento")
                         );
@@ -78,12 +78,12 @@ public class ExercicioDAO extends DAO {
     // caramba eu tinha esquecido de colocar o WHERE aq, quase q ia dar update em tudo
     public boolean update(Exercicio exercicio) {
         boolean status = false;
-        String sql = "UPDATE exercicio SET nome = ?, musculo = ?, execucao = ?, equipamento = ? WHERE id_exercicio = ?";
+        String sql = "UPDATE exercicio SET nome = ?, regiao = ?, execucao = ?, equipamento = ? WHERE id_exercicio = ?";
 
         try (PreparedStatement pst = conexao.prepareStatement(sql)) {
             // Definindo os valores dos parâmetros
             pst.setString(1, exercicio.getNome());
-            pst.setString(2, exercicio.getMusculo());
+            pst.setString(2, exercicio.getRegiao());
             pst.setString(3, exercicio.getExecucao());
             pst.setString(4, exercicio.getEquipamento());
             pst.setInt(5, exercicio.getId());
@@ -126,7 +126,7 @@ public class ExercicioDAO extends DAO {
                 Exercicio e = new Exercicio(
                     rs.getInt("id_exercicio"),
                     rs.getString("nome"),
-                    rs.getString("musculo"),
+                    rs.getString("regiao"),
                     rs.getString("execucao"),
                     rs.getString("equipamento")
                 );
@@ -159,7 +159,7 @@ public class ExercicioDAO extends DAO {
                     Exercicio exercicio = new Exercicio(
                         rs.getInt("id_exercicio"),
                         rs.getString("nome"),
-                        rs.getString("musculo"),
+                        rs.getString("regiao"),
                         rs.getString("execucao"),
                         rs.getString("equipamento")
                     );
