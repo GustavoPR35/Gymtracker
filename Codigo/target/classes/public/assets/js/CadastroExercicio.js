@@ -4,6 +4,10 @@ document.addEventListener('DOMContentLoaded', function() {
     showExercises();
 });
 
+function capitalizeFirstLetter(string) {
+    return string.charAt(0).toUpperCase() + string.slice(1);
+}
+
 async function showExercises() {
     const fichaSelecionada = JSON.parse(localStorage.getItem('fichaSelecionada'));
 
@@ -36,11 +40,11 @@ async function showExercises() {
 
                         const exercicioNome = document.createElement('span');
                         exercicioNome.setAttribute("class", "exerc-nome");
-                        exercicioNome.innerHTML += exercicio.nome;
+                        exercicioNome.innerHTML += exercicio.nome + " - " + `<span class="exerc-equipamento">${exercicio.equipamento}</span>`;
 
-                        const exercicioMusculo = document.createElement('span');
-                        exercicioMusculo.setAttribute("class", "exerc-musculo");
-                        exercicioMusculo.innerHTML += "Músculo: " + exercicio.musculo;
+                        const exercicioRegiao = document.createElement('span');
+                        exercicioRegiao.setAttribute("class", "exerc-regiao");
+                        exercicioRegiao.innerHTML += "Região: " + capitalizeFirstLetter(exercicio.regiao);
 
                         const exercicioReps = document.createElement('span');
                         exercicioReps.setAttribute("class", "exerc-reps");
@@ -51,7 +55,7 @@ async function showExercises() {
                         exercicioSets.innerHTML += exercicio.sets + " Sets";
 
                         const exercicioPeso = document.createElement('span');
-                        exercicioPeso.setAttribute("clas", "exerc-peso");
+                        exercicioPeso.setAttribute("class", "exerc-peso");
                         exercicioPeso.innerHTML += exercicio.peso + " Kg";
 
                         const exercicioObs = document.createElement('span');
@@ -67,7 +71,7 @@ async function showExercises() {
                         });
 
                         exercicioItem.appendChild(exercicioNome);
-                        exercicioItem.appendChild(exercicioMusculo);
+                        exercicioItem.appendChild(exercicioRegiao);
                         exercicioItem.appendChild(exercicioReps);
                         exercicioItem.appendChild(exercicioSets);
                         exercicioItem.appendChild(exercicioPeso);
@@ -193,9 +197,9 @@ function editarExercicio(exercicioItem, exercicio, id_ficha, dia) {
     exercicioNome.setAttribute("class", "exerc-nome");
     exercicioNome.innerHTML += exercicio.nome;
 
-    const exercicioMusculo = document.createElement('span');
-    exercicioMusculo.setAttribute("class", "exerc-musculo");
-    exercicioMusculo.innerHTML += "Músculo: " + exercicio.musculo;
+    const exercicioRegiao = document.createElement('span');
+    exercicioRegiao.setAttribute("class", "exerc-regiao");
+    exercicioRegiao.innerHTML += "Região: " + exercicio.regiao;
 
     const exercicioReps = document.createElement('input');
     exercicioReps.setAttribute("class", "exerc-reps");
@@ -245,7 +249,7 @@ function editarExercicio(exercicioItem, exercicio, id_ficha, dia) {
     });
 
     exercicioItem.appendChild(exercicioNome);
-    exercicioItem.appendChild(exercicioMusculo);
+    exercicioItem.appendChild(exercicioRegiao);
     exercicioItem.appendChild(exercicioReps);
     exercicioItem.appendChild(exercicioSets);
     exercicioItem.appendChild(exercicioPeso);

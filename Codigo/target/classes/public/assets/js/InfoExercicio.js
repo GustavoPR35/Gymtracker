@@ -26,7 +26,7 @@ document.addEventListener('DOMContentLoaded', function() {
 function preencherDetalhesExercicio(exercicio) {
     // Preencher o nome do exercício
     const nomeExercicio = document.querySelector('.container-info h2');
-    nomeExercicio.textContent = exercicio.nome;
+    nomeExercicio.textContent = exercicio.nome + ' - ' + exercicio.equipamento;
 
     // Preencher a descrição com a execução do exercício
     const descricaoExercicio = document.querySelector('.descricao p');

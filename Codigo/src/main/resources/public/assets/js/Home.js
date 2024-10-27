@@ -65,7 +65,9 @@ function displayFichaSelecionada() {
     divChangeFicha.appendChild(nomeDaFichaSelecionada);
 }
 
-
+function capitalizeFirstLetter(string) {
+    return string.charAt(0).toUpperCase() + string.slice(1);
+}
 
 async function displayWorkouts() {
     let fichaSelecionada = JSON.parse(localStorage.getItem('fichaSelecionada'));
@@ -91,9 +93,13 @@ async function displayWorkouts() {
                 exerciciosDoDia.forEach(exercicio => {
                     const exerciseItself = document.createElement('span');
                     const exerciseInfoButton = document.createElement('span');
+
+                    exerciseInfoButton.setAttribute("id", "exerc-info-button-span");
+
                     exerciseItself.innerHTML += 
-                    `<span class="exerc-nome">${exercicio.nome}</span>
-                     | <span class="exerc-sets">Sets: ${exercicio.sets}</span> | <span class="exerc-reps"> Reps: ${exercicio.reps}</span><br>
+                    `<span class="exerc-nome">${exercicio.nome} - <span class="exerc-equipamento">${exercicio.equipamento}</span></span><br>
+                    <span class="exerc-regiao"> Região: ${capitalizeFirstLetter(exercicio.regiao)}</span><br>
+                    <span class="exerc-sets">Sets: ${exercicio.sets}</span> | <span class="exerc-reps"> Reps: ${exercicio.reps}</span><br>
                     <span class="exerc-carga">Carga: ${exercicio.peso} Kg</span><br>
                     <span class="exerc-obs">Ver observações</span>`;
                     exerciseInfoButton.innerHTML += `<a href="InfoExercicio.html?id=${exercicio.id_exercicio}">

@@ -153,6 +153,7 @@ public class Ficha_ExerciciosService {
                     exercicio.getId(),
                     exercicio.getNome(),
                     exercicio.getRegiao(),
+                    exercicio.getEquipamento(),
                     fichaExercicio.getDiaSemana(),
                     fichaExercicio.getRepeticoes(),
                     fichaExercicio.getSeries(),
@@ -222,6 +223,8 @@ public class Ficha_ExerciciosService {
         @SuppressWarnings("unused")
         private final String regiao;
         @SuppressWarnings("unused")
+        private final String equipamento;
+        @SuppressWarnings("unused")
         private final String diadasemana;
         @SuppressWarnings("unused")
         private final int reps;
@@ -232,10 +235,11 @@ public class Ficha_ExerciciosService {
         @SuppressWarnings("unused")
         private final String observacoes;
 
-        public ExercicioDetalhado(int id, String nome, String regiao, String diadasemana, int reps, int sets, double peso, String observacoes) {
+        public ExercicioDetalhado(int id, String nome, String regiao, String equipamento, String diadasemana, int reps, int sets, double peso, String observacoes) {
             this.id_exercicio = id;
             this.nome = nome;
             this.regiao = regiao;
+            this.equipamento = equipamento;
             this.diadasemana = diadasemana;
             this.reps = reps;
             this.sets = sets;

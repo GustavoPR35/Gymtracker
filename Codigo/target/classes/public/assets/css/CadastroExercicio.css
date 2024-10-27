@@ -269,6 +269,7 @@ div#ficha-selecionada {
     color: #ff6600;
     display: flex;
     justify-content: space-between;
+    align-items: center;
     margin-bottom: 10px;
 
     border-right: solid;
@@ -304,16 +305,28 @@ div#ficha-selecionada {
     color: rgb(196, 196, 196);
     font-size: large;
 }
+.exerc-equipamento {
+    color: darksalmon;
+}
 .exerc-reps {
+    font-weight: bold;
     color: rgb(148, 148, 202);
+}
+.exerc-sets {
+    font-weight: bold;
+    color: burlywood;
+}
+.exerc-peso {
+    font-weight: bold;
 }
 .exerc-obs {
     color: rgb(196, 196, 196);
     max-width: 200px;
     overflow-y: hidden;
 }
-.exerc-musculo {
-    color: rgb(148, 148, 202);
+.exerc-regiao {
+    font-weight: bold;
+    color: cadetblue;
 }
 
 .ficha-delete-btn {
@@ -602,6 +615,7 @@ div.container-nav {
     #div-exercicio {
         flex-direction: column;
         gap: 5px;
+        align-items: unset;
     }
 
     .ficha-delete-btn {
