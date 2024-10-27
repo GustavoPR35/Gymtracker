@@ -35,6 +35,7 @@ public class ExercicioService {
             String nome = request.queryParams("nome");
             String musculo = request.queryParams("musculo");
             String execucao = request.queryParams("execucao");
+            String equipamento = request.queryParams("equipamento");
 
             // Validações
             if (nome == null || nome.isEmpty() || nome.length() > 50 || !nome.matches("^[A-Za-z ]+$")) {
@@ -49,8 +50,12 @@ public class ExercicioService {
                 response.status(400); // 400 Bad Request
                 criarRespostaJson("Execução do exercício deve ter até 255 caracteres.");
             }
+            if (equipamento == null || equipamento.isEmpty() || equipamento.length() > 255) {
+                response.status(400); // 400 Bad Request
+                criarRespostaJson("Equipamento do exercício deve ter até 255 caracteres.");
+            }
             
-            Exercicio exercicio = new Exercicio(nome, musculo, execucao);
+            Exercicio exercicio = new Exercicio(nome, musculo, execucao, equipamento);
             int idGerado = exercicioDAO.insert(exercicio); // Insere o exercício e obtém o ID gerado
 
             // O insert retorna -1 se houver algum erro ao inserir o exercício
@@ -134,6 +139,7 @@ public class ExercicioService {
             String nome = request.queryParams("nome");
             String musculo = request.queryParams("musculo");
             String execucao = request.queryParams("execucao");
+            String equipamento = request.queryParams("equipamento");
 
             if (nome == null || nome.isEmpty() || nome.length() > 50) {
                 response.status(400);
@@ -148,11 +154,16 @@ public class ExercicioService {
                 response.status(400);
                 return criarRespostaJson("Uma execução precisa ser incluída");
             }
+            if (equipamento == null || equipamento.isEmpty()) {
+                response.status(400);
+                return criarRespostaJson("Um equipamento precisa ser incluído");
+            }
 
             Exercicio exercicio = exercicioDAO.get(id);
             exercicio.setNome(nome);
             exercicio.setMusculo(musculo);
             exercicio.setExecucao(execucao);
+            exercicio.setEquipamento(equipamento);
             boolean sucesso = exercicioDAO.update(exercicio);
 
             if (sucesso) {
