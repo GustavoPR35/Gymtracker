@@ -11,7 +11,8 @@ CREATE TABLE usuario (
 CREATE TABLE exercicio (
     id_exercicio SERIAL PRIMARY KEY,
     nome VARCHAR(255) NOT NULL,
-    musculo VARCHAR(255) NOT NULL,
+    regiao VARCHAR(255) NOT NULL,
+    equipamento VARCHAR(255) NOT NULL,
     execucao TEXT NOT NULL
 );
 
