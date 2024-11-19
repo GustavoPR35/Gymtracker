@@ -1,0 +1,36 @@
+package model;
+
+public class Profissional extends Usuario {
+    private boolean isNutricionista;
+    private String crn;
+    public Profissional(int id, boolean isNutricionista, String crn){
+        super(id);
+        this.isNutricionista = isNutricionista;
+        this.crn = crn;
+    }
+    public Profissional(int id, String nome, String email){
+        super(id, nome, email);
+        this.isNutricionista = false;
+        this.crn = null;
+    }
+    public Profissional(int id, String nome, String email, boolean isNutricionista, String crn){
+        super(id,nome,email);
+        this.isNutricionista = isNutricionista;
+        this.crn = crn;
+    }
+    public void setIsNutricionista(){
+        this.isNutricionista = true;
+    }
+    public void setCrn(String crn){
+        this.crn = getIsNutricionista() ? crn : null;
+    }
+    public boolean getIsNutricionista(){
+        return this.isNutricionista;
+    }
+    public String getCrn(){
+        return this.crn;
+    }
+    public boolean podeCriarDieta(){
+        return this.isNutricionista != false;
+    }
+}

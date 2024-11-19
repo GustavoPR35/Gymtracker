@@ -4,7 +4,7 @@ import java.sql.Date;
 import org.mindrot.jbcrypt.BCrypt;
 
 // Final pra evitar que a classe seja estendida e o método setSenha() seja sobrescrito, já que ele é usado nos construtores
-public final class Usuario {
+public class Usuario {
 	
 	/*
 	 * Atributos
@@ -29,7 +29,18 @@ public final class Usuario {
 		this.altura = -1;
 		this.peso = -1;
 	}
+
+	public Usuario(int id){
+		this.id = id;
+	}
 	
+	public Usuario(int id, String nome, String email) {
+		this.id = id;
+		this.nome = nome;
+		this.email = email;
+	}
+	
+
 	public Usuario(String nome, String email, String senha) {
 		this.nome = nome;
 		this.email = email;
@@ -62,6 +73,15 @@ public final class Usuario {
 	    this.dataNascimento = dataNascimento;
 	    this.altura = altura;
 	    this.peso = peso;
+	}
+	public Usuario(Usuario usuario){
+		this.id = usuario.getId();
+		this.nome = usuario.getNome();
+		this.email = usuario.getEmail();
+		this.senha = usuario.getSenha();
+		this.dataNascimento = usuario.getDataNascimento();
+		this.altura = usuario.getAltura();
+		this.peso = usuario.getPeso();
 	}
 
 	/*
