@@ -19,8 +19,10 @@ CREATE TABLE exercicio (
 CREATE TABLE fichas (
     id_ficha SERIAL PRIMARY KEY,
     id_usuario INT NOT NULL,
+    id_criador INT NOT NULL,
     nome VARCHAR(255) NOT NULL,
-    FOREIGN KEY (id_usuario) REFERENCES usuario(id_usuario)
+    FOREIGN KEY (id_usuario) REFERENCES usuario(id_usuario),
+    FOREIGN KEY (id_criador) REFERENCES usuario(id_usuario)
 );
 
 CREATE TABLE ficha_exercicios (
