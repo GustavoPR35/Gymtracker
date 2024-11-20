@@ -44,7 +44,9 @@ CREATE TABLE dieta (
     carbo_total FLOAT,
     proteina_total FLOAT,
     gordura_total FLOAT,
-    FOREIGN KEY (id_usuario) REFERENCES usuario(id_usuario)
+    id_criador INT,
+    FOREIGN KEY (id_usuario) REFERENCES usuario(id_usuario),
+    FOREIGN KEY (id_criador) REFERENCES usuario(id_usuario)
 );
 
 CREATE TABLE alimentos (
