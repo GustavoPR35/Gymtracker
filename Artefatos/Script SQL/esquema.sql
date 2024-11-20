@@ -5,7 +5,8 @@ CREATE TABLE usuario (
     senha VARCHAR(255) NOT NULL,
     data_nascimento DATE,
     altura DECIMAL(3,2),
-    peso DECIMAL(5,2)
+    peso DECIMAL(5,2),
+    foto_perfil TEXT
 );
 
 CREATE TABLE exercicio (
