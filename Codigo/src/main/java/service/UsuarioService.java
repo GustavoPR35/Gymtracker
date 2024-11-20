@@ -118,6 +118,7 @@ public class UsuarioService {
 			double altura = Double.parseDouble(request.queryParams("altura"));
 			double peso = Double.parseDouble(request.queryParams("peso"));
 			String dataNascimento = request.queryParams("dataNascimento");
+			String foto_perfil = request.queryParams("foto_perfil");
 
 			// Validações
 			if (nome == null || nome.isEmpty() || nome.length() > 50 || !nome.matches("^[A-Za-z ]+$")) {
@@ -153,6 +154,7 @@ public class UsuarioService {
 			usuario.setAltura(altura);
 			usuario.setPeso(peso);
 			usuario.setIdade(converterStringParaDate(dataNascimento));
+			usuario.setFotoPerfil(foto_perfil);
 			boolean sucesso = usuarioDAO.update(usuario);
 
 			if (sucesso) {
@@ -262,6 +264,7 @@ public class UsuarioService {
 		json.addProperty("altura", usuario.getAltura());
 		json.addProperty("peso", usuario.getPeso());
 		json.addProperty("dataNascimento", (usuario.getDataNascimento()).toString());
+		json.addProperty("foto_perfil", usuario.getFotoPerfil());
         return json.toString();
     }
 	private boolean isValidDate(String dateStr) {

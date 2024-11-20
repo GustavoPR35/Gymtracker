@@ -2,6 +2,7 @@ package model;
 
 public class Dieta {
     private int id;
+    private int id_criador;
     private String nome;
     private int idUsuario;
     private int caloriasTotal;
@@ -10,6 +11,7 @@ public class Dieta {
     private double gorduraTotal;
     public Dieta() {
     	this.id = -1;
+        this.id_criador = -1;
     	this.nome = "";
     	this.idUsuario = -1;
     	this.caloriasTotal = -1;
@@ -17,8 +19,9 @@ public class Dieta {
     	this.proteinaTotal = -1;
     	this.gorduraTotal = -1;
     }
-    public Dieta(int id, String nome, int idUsuario, int caloriasTotal, double carboTotal, double proteinaTotal, double gorduraTotal) {
+    public Dieta(int id, int id_criador, String nome, int idUsuario, int caloriasTotal, double carboTotal, double proteinaTotal, double gorduraTotal) {
         this.id = id;
+        this.id_criador = id_criador;
         this.nome = nome;
         this.idUsuario = idUsuario;
         this.caloriasTotal = caloriasTotal;
@@ -39,6 +42,12 @@ public class Dieta {
     }
     public void setId(int id) { 
     	this.id = id; 
+    }
+    public int getIdCriador(){
+        return id_criador;
+    }
+    public void setIdCriador(int id_criador){
+        this.id_criador = id_criador;
     }
     public String getNome() { 
     	return nome; 
