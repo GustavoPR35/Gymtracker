@@ -16,6 +16,7 @@ public class Usuario {
 	private Date dataNascimento;
 	private double altura;
 	private double peso;
+	private String foto_perfil;
 	
 	/*
 	 * Construtores
@@ -28,16 +29,19 @@ public class Usuario {
 		this.dataNascimento = new Date(System.currentTimeMillis()); // Inicializa com a data atual
 		this.altura = -1;
 		this.peso = -1;
+		this.foto_perfil = "https://i.ibb.co/kK77dWF/user.png";
 	}
 
 	public Usuario(int id){
 		this.id = id;
+		this.foto_perfil = "https://i.ibb.co/kK77dWF/user.png";
 	}
 	
 	public Usuario(int id, String nome, String email) {
 		this.id = id;
 		this.nome = nome;
 		this.email = email;
+		this.foto_perfil = "https://i.ibb.co/kK77dWF/user.png";
 	}
 	
 
@@ -46,6 +50,7 @@ public class Usuario {
 		this.email = email;
 		setSenha(senha);
 		this.dataNascimento = new Date(System.currentTimeMillis());
+		this.foto_perfil = "https://i.ibb.co/kK77dWF/user.png";
 	}
 	
 	public Usuario(int id, String nome, String email, String senha, Date dataNascimento, double altura, double peso) {
@@ -62,14 +67,12 @@ public class Usuario {
 	    this.id = id;
 	    this.nome = nome;
 	    this.email = email;
-	    
 	    // Se a senha já estiver hashada, basta atribuí-la diretamente
 	    if (senhaJaHash) {
 	        this.senha = senhaHash;
 	    } else {
 	        setSenha(senha);
 	    }
-	    
 	    this.dataNascimento = dataNascimento;
 	    this.altura = altura;
 	    this.peso = peso;
@@ -82,6 +85,23 @@ public class Usuario {
 		this.dataNascimento = usuario.getDataNascimento();
 		this.altura = usuario.getAltura();
 		this.peso = usuario.getPeso();
+		this.foto_perfil = usuario.getFotoPerfil();
+	}
+	public Usuario(int id, String nome, String email, String senhaHash, Date dataNascimento, double altura, double peso, String foto_perfil ,boolean senhaJaHash){
+		this.id = id;
+	    this.nome = nome;
+	    this.email = email;
+	    
+	    // Se a senha já estiver hashada, basta atribuí-la diretamente
+	    if (senhaJaHash) {
+	        this.senha = senhaHash;
+	    } else {
+	        setSenha(senha);
+	    }
+	    this.dataNascimento = dataNascimento;
+	    this.altura = altura;
+	    this.peso = peso;
+		this.foto_perfil = foto_perfil;
 	}
 
 	/*
@@ -141,6 +161,14 @@ public class Usuario {
 
 	public void setPeso(double peso) {
 		this.peso = peso;
+	}
+
+	public String getFotoPerfil(){
+		return foto_perfil;
+	}
+
+	public void setFotoPerfil(String foto_perfil){
+		this.foto_perfil = foto_perfil;
 	}
 	
 	/*
