@@ -18,7 +18,7 @@ public class DietaDAO extends DAO {
     }
 	public int insert(Dieta dieta) {
 		int generatedId = -1;
-        String sql = "INSERT INTO dieta (nome, id_usuario, calorias_total, carbo_total, proteina_total, gordura_total) VALUES (?, ?, ?, ?, ?, ?)";
+        String sql = "INSERT INTO dieta (nome, id_usuario, calorias_total, carbo_total, proteina_total, gordura_total, id_criador) VALUES (?, ?, ?, ?, ?, ?, ?)";
 
         try (PreparedStatement pst = conexao.prepareStatement(sql,  PreparedStatement.RETURN_GENERATED_KEYS)) {
         	pst.setString(1, dieta.getNome());
@@ -27,6 +27,7 @@ public class DietaDAO extends DAO {
             pst.setDouble(4, dieta.getCarboTotal());
             pst.setDouble(5, dieta.getProteinaTotal());
             pst.setDouble(6, dieta.getGorduraTotal());
+			pst.setInt(7, dieta.getIdCriador());
 
             // Executando a inserção
             int rowsAffected = pst.executeUpdate();
@@ -89,6 +90,7 @@ public class DietaDAO extends DAO {
 			if (rs.next()) {
 				dieta = new Dieta(
 						rs.getInt("id"),
+						rs.getInt("id_criador"),
 						rs.getString("nome"),
 						rs.getInt("id_usuario"),
 						rs.getInt("calorias_total"),
@@ -111,6 +113,7 @@ public class DietaDAO extends DAO {
 	        while (rs.next()) {
 	            Dieta dieta = new Dieta(
 	                rs.getInt("id"),
+					rs.getInt("id_criador"),
 	                rs.getString("nome"),
 	                rs.getInt("id_usuario"),
 	                rs.getInt("calorias_total"),
@@ -134,6 +137,7 @@ public class DietaDAO extends DAO {
 	        while (rs.next()) {
 	            Dieta dieta = new Dieta(
 	                rs.getInt("id"),
+					rs.getInt("id_criador"),
 	                rs.getString("nome"),
 	                rs.getInt("id_usuario"),
 	                rs.getInt("calorias_total"),
