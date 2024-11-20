@@ -51,6 +51,7 @@ public class UsuarioService {
 	        }
 
 	        Usuario usuario = new Usuario(nome, email, senha);
+			usuario.setFotoPerfil("https://i.ibb.co/kK77dWF/user.png");
 	        int idGerado = usuarioDAO.insert(usuario); // Insere o usuário e obtém o ID gerado
 
 			// O insert retorna -1 se houver algum erro ao inserir o usuário
