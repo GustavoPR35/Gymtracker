@@ -68,6 +68,9 @@ window.onload = function() {
     document.getElementById('peso-cadastro').value = usuarioLogado.peso;
     document.getElementById('data-nascimento-cadastro').value = usuarioLogado.dataNascimento;
     document.getElementById('foto_de_perfil').src = usuarioLogado.foto_perfil;
+    document.getElementById('btn-profissional').addEventListener('click', function(){
+        window.location.href = "/pages/Profissional.html";
+    })
     document.getElementById('enviar_foto').addEventListener('change', function(event){
         var file = event.target.files[0];
         enviarImgParaAPI(file).then(imageLink => {

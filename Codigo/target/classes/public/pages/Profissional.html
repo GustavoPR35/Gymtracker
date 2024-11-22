@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/x-icon" href="../assets/images/Logo.ico">
+    <title>Profissional - Gymtracker</title>
+    <script src="../assets/js/Profissional.js"></script>
+    <link rel="stylesheet" href="../assets/css/Profissional.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap');
+    </style>
+    <script src="https://kit.fontawesome.com/25359709ac.js" crossorigin="anonymous"></script>
+</head>
+<body>
+    <header id="header-main">
+        <nav class="navbar">
+            <div class="container-nav">
+                <img src="../assets/images/LogoGymTracker.png" alt="logo" class="logo" style="width: 90px; height: 90px;" draggable="false">
+                <div id="nav-links">
+                    <div id="nav-links-links">
+                        <ul class="nav-links">
+                            <li><a href="Home.html"><i class="fa-solid fa-house"></i></a></li>
+                            <li><a href="CadastroFicha.html"><i class="fa-solid fa-dumbbell"></i></a></li>
+                            <li><a href="SelecaoDieta.html"><i class="fa-solid fa-burger"></i></a></li>
+                            <li><a href="Perfil.html"><i class="fa-solid fa-user"></i></a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <div id="modal-termos" class="modal">
+        <div class="modal-content">
+            <h1>Termos de Serviço</h1>
+    
+            <section>
+                <h2>1. Introdução</h2>
+                <p>Bem-vindo à nossa plataforma! Ao se cadastrar como profissional, você concorda em cumprir os Termos de Serviço descritos abaixo. Este acordo regula a forma como você utiliza o site para oferecer serviços de treino, criar fichas personalizadas e divulgar seus serviços para outros usuários. Leia atentamente antes de aceitar.</p>
+            </section>
+        
+            <section>
+                <h2>2. Responsabilidades do Profissional</h2>
+                <ul>
+                    <li>As informações fornecidas no cadastro devem ser verdadeiras e atualizadas.</li>
+                    <li>Você deve ter qualificação suficiente para oferecer serviços de treino e, caso necessário, estar registrado em um órgão competente.</li>
+                    <li>Todo material e serviço oferecido deve respeitar as leis, padrões éticos e diretrizes de boas práticas.</li>
+                    <li>É proibido:
+                        <ul>
+                            <li>Propagar informações falsas ou enganosas.</li>
+                            <li>Divulgar conteúdo inadequado ou ofensivo.</li>
+                            <li>Realizar atividades ilegais ou que violem os direitos de outros usuários.</li>
+                        </ul>
+                    </li>
+                </ul>
+            </section>
+        
+            <section>
+                <h2>3. Conduta e Ética</h2>
+                <ul>
+                    <li><strong>Respeito ao usuário:</strong> Todos os seus serviços e interações devem ser realizados de forma ética, respeitosa e profissional.</li>
+                    <li><strong>Confidencialidade:</strong> Informações pessoais ou relacionadas a treinos de usuários não devem ser compartilhadas sem consentimento.</li>
+                    <li><strong>Proibição de Spam:</strong> É proibido enviar mensagens promocionais não solicitadas dentro ou fora da plataforma.</li>
+                </ul>
+            </section>
+        
+            <section>
+                <h2>4. Uso da Plataforma</h2>
+                <ul>
+                    <li>A plataforma oferece ferramentas para criar e compartilhar fichas de treino com outros usuários.</li>
+                    <li>É sua responsabilidade garantir que essas fichas atendam às necessidades dos usuários de forma personalizada.</li>
+                    <li>A divulgação de serviços é limitada ao escopo da plataforma e deve respeitar os termos de uso definidos.</li>
+                    <li>Qualquer violação das regras poderá resultar em suspensão ou banimento do perfil profissional.</li>
+                </ul>
+            </section>
+        
+            <section>
+                <h2>5. Taxas e Pagamentos</h2>
+                <ul>
+                    <li>Caso a plataforma venha a cobrar taxas por serviços premium ou comissões, você será previamente informado.</li>
+                    <li>É sua responsabilidade fornecer informações de pagamento precisas e atualizadas, quando aplicável.</li>
+                </ul>
+            </section>
+        
+            <section>
+                <h2>6. Limitações de Responsabilidade</h2>
+                <ul>
+                    <li>A plataforma não se responsabiliza por erros ou omissões nos serviços prestados pelos profissionais.</li>
+                    <li>Conflitos entre profissionais e usuários. No entanto, oferecemos suporte para mediar situações, caso necessário.</li>
+                </ul>
+            </section>
+        
+            <section>
+                <h2>7. Cancelamento e Rescisão</h2>
+                <p>Você pode encerrar sua conta profissional a qualquer momento, mas quaisquer pendências com usuários ou com a plataforma deverão ser resolvidas antes do desligamento. A plataforma também se reserva o direito de encerrar contas que violem estes termos.</p>
+            </section>
+        
+            <section>
+                <h2>8. Alterações nos Termos</h2>
+                <p>Estes Termos de Serviço podem ser atualizados periodicamente. Você será notificado sobre quaisquer mudanças e poderá decidir continuar ou encerrar sua conta.</p>
+            </section>
+        
+            <section>
+                <h2>9. Aceitação</h2>
+                <p>Ao clicar em "Aceitar", você declara que leu, compreendeu e concorda com os Termos de Serviço acima. Caso não concorde, clique em "Recusar" para retornar ao seu perfil.</p>
+            </section>
+            <div class="modal-buttons">
+                <button id="btn-aceitar">Aceitar</button>
+                <button id="btn-recusar">Recusar</button>
+            </div>
+        </div>
+    </div>
+    <div id="container-principal">
+        <div id="subcontainer-cadastro">
+            <form action="" id="form-profissional" onsubmit="enviarDadosProfissional(event)">
+                <h2>Formulário para Profissionais</h2>
+    
+                <!-- Pergunta sobre Educação Física -->
+                <label for="profissional-educacao-fisica">Você é um profissional da Educação Física ou tem experiência fazendo fichas de treino?</label><br>
+                <input type="radio" id="educacao-fisica-sim" name="profissional-educacao-fisica" value=1>
+                <label for="educacao-fisica-sim">Sim</label>
+                <input type="radio" id="educacao-fisica-nao" name="profissional-educacao-fisica" value=0>
+                <label for="educacao-fisica-nao">Não</label><br><br>
+            
+                <!-- Pergunta sobre Nutrição -->
+                <label for="profissional-nutricao">Você é um profissional da área de nutrição?</label><br>
+                <input type="radio" id="nutricao-sim" name="profissional-nutricao" value=1 onclick="mostrarCampoCRN()">
+                <label for="nutricao-sim">Sim</label>
+                <input type="radio" id="nutricao-nao" name="profissional-nutricao" value=0 onclick="ocultarCampoCRN()">
+                <label for="nutricao-nao">Não</label><br><br>
+            
+                <!-- Campo para o CRN (aparece apenas se a resposta for "Sim" à pergunta sobre nutrição) -->
+                <div id="campo-crn" style="display: none;">
+                    <label for="crn">Informe seu CRN (Registro de Nutricionista):</label><br>
+                    <input type="text" id="crn" name="crn"><br><br>
+                </div>
+            
+                <button type="submit">Enviar</button>
+            </form>
+        </div>
+    </div>
+    <header id="header-mobile">
+        <nav class="navbar-mobile">
+            <div class="container-nav-mobile">
+                <button class="back-button" onclick="window.location.href='Home.html'">&#x2190;</button>
+            </div>
+        </nav>
+    </header>
+    <!-- Barra de navegação fixa na parte inferior -->
+    <nav id="bottom-nav">
+        <a href="SelecaoDieta.html" class="nav-link"><i class="fas fa-apple-alt"></i></a>
+        <a href="Home.html" class="nav-link"><i class="fas fa-home"></i></a>
+        <a href="CadastroFicha.html" class="nav-link"><i class="fas fa-plus"></i></a>
+    </nav>
+</body>
+</html>

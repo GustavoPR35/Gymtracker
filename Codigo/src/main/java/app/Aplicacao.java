@@ -7,6 +7,7 @@ import service.DietaService;
 import service.ExercicioService;
 import service.Ficha_ExerciciosService;
 import service.FichasService;
+import service.ProfissionalService;
 import service.UsuarioService;
 import static spark.Spark.delete;
 import static spark.Spark.get;
@@ -24,6 +25,7 @@ public class Aplicacao {
 	private static final ExercicioService exercicioService = new ExercicioService();
 	private static final FichasService fichasService = new FichasService();
 	private static final Ficha_ExerciciosService ficha_exerciciosService = new Ficha_ExerciciosService();
+	private static final ProfissionalService profissionalService = new ProfissionalService();
 	
 	public static void main(String[] args) {
 		
@@ -83,5 +85,6 @@ public class Aplicacao {
 
 		post("/usuario/update", (request, response) -> usuarioService.update(request, response) );
 
+		post("/profissional/cadastro", (request, response) -> profissionalService.add(request, response));
 	}
 }

@@ -257,6 +257,14 @@ label[for="profile_picture"] {
     height: 35px;
 }
 
+.campo-cadastro.btn-profissional { /*Div do botão de cadastrar*/
+    /*Flexbox precisa ser aplicado na div que você quer que se torne uma flexbox, por isso não adiantaria eu colocar display: flex no seletor abaixo desse.*/
+    display: flex;
+    justify-content: center; /*Alinhas horizontalmente (direção inline)*/
+    margin-top: 15px;
+    height: 35px;
+}
+
 /*Inicio estilização botão de cadastrar*/
 
 #form-cadastro #btn-cadastrar {
@@ -265,10 +273,27 @@ label[for="profile_picture"] {
     background-color: var(--laranja-gt);
     border-style: solid;
     border-color: var(--laranja-gt);
+    border-radius: 5px;
+    width: 100%;
+}
+
+#btn-profissional {
+    color: white;
+    font-weight: bold;
+    background-color: var(--laranja-gt);
+    border-style: solid;
+    border-color: var(--laranja-gt);
+    border-radius: 5px;
+    padding: 2px;
     width: 100%;
 }
 
 #form-cadastro #btn-cadastrar:active { /*Quando o botão for clicado*/
+    border-color: white;
+    font-size: small;
+}
+
+#btn-profissional:active { /*Quando o botão for clicado*/
     border-color: white;
     font-size: small;
 }
@@ -308,6 +333,12 @@ label[for="profile_picture"] {
 /*Animacao botao cadastrar*/
 
 #form-cadastro #btn-cadastrar:hover {
+    background-color: #ff812d;
+    border-color: #ff812d;
+    cursor: pointer;
+}
+
+#btn-profissional:hover {
     background-color: #ff812d;
     border-color: #ff812d;
     cursor: pointer;
