@@ -5,13 +5,14 @@ CREATE TABLE usuario (
     senha VARCHAR(255) NOT NULL,
     data_nascimento DATE,
     altura DECIMAL(3,2),
-    peso DECIMAL(5,2)
+    peso DECIMAL(5,2),
+    foto_perfil TEXT
 );
 
 CREATE TABLE exercicio (
     id_exercicio SERIAL PRIMARY KEY,
     nome VARCHAR(255) NOT NULL,
-    musculo VARCHAR(255) NOT NULL,
+    regiao VARCHAR(255) NOT NULL,
     equipamento VARCHAR(255) NOT NULL,
     execucao TEXT NOT NULL
 );
@@ -19,8 +20,10 @@ CREATE TABLE exercicio (
 CREATE TABLE fichas (
     id_ficha SERIAL PRIMARY KEY,
     id_usuario INT NOT NULL,
+    id_criador INT NOT NULL,
     nome VARCHAR(255) NOT NULL,
-    FOREIGN KEY (id_usuario) REFERENCES usuario(id_usuario)
+    FOREIGN KEY (id_usuario) REFERENCES usuario(id_usuario),
+    FOREIGN KEY (id_criador) REFERENCES usuario(id_usuario)
 );
 
 CREATE TABLE ficha_exercicios (
@@ -44,7 +47,9 @@ CREATE TABLE dieta (
     carbo_total FLOAT,
     proteina_total FLOAT,
     gordura_total FLOAT,
-    FOREIGN KEY (id_usuario) REFERENCES usuario(id_usuario)
+    id_criador INT,
+    FOREIGN KEY (id_usuario) REFERENCES usuario(id_usuario),
+    FOREIGN KEY (id_criador) REFERENCES usuario(id_usuario)
 );
 
 CREATE TABLE alimentos (

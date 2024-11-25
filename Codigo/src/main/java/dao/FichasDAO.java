@@ -22,12 +22,13 @@ public class FichasDAO extends DAO{
 
     public int insert(Fichas ficha) {
         int generatedId = -1;
-        String sql = "INSERT INTO fichas (id_usuario, nome) VALUES (?, ?)";
+        String sql = "INSERT INTO fichas (id_usuario, id_criador, nome) VALUES (?, ?, ?)";
 
         try (PreparedStatement pst = conexao.prepareStatement(sql,  PreparedStatement.RETURN_GENERATED_KEYS)) {
             // Definindo os valores dos parâmetros
             pst.setInt(1, ficha.getIdUsuario());
-            pst.setString(2, ficha.getNome());
+            pst.setInt(2, ficha.getIdUsuario());
+            pst.setString(3, ficha.getNome());
 
             // Executando a inserção
             int rowsAffected = pst.executeUpdate();
@@ -56,7 +57,8 @@ public class FichasDAO extends DAO{
             
             if (rs.next()) {
                 ficha = new Fichas(
-                    rs.getInt("id_usuario"), 
+                    rs.getInt("id_usuario"),
+                    rs.getInt("id_criador"), 
                     rs.getInt("id_ficha"), 
                     rs.getString("nome")
                     );
@@ -79,6 +81,7 @@ public class FichasDAO extends DAO{
             while (rs.next()) {
                 Fichas ficha = new Fichas(
                     rs.getInt("id_usuario"), 
+                    rs.getInt("id_criador"),
                     rs.getInt("id_ficha"), 
                     rs.getString("nome")
                     );
@@ -147,7 +150,8 @@ public class FichasDAO extends DAO{
 
             while (rs.next()) {
                 Fichas ficha = new Fichas(
-                    rs.getInt("id_usuario"), 
+                    rs.getInt("id_usuario"),
+                    rs.getInt("id_criador"), 
                     rs.getInt("id_ficha"), 
                     rs.getString("nome")
                     );

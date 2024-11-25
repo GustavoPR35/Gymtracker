@@ -33,7 +33,14 @@
     </header>
     <div id="container-cadastro">
         <div id="subcontainer-cadastro">
-            <h2>Perfil</h2>
+            <div id="fotoperfil">
+                <label id="capatrocar" class="-label" for="enviar_foto">
+                    <span><i id="changep"class="fa-solid fa-camera"></i></span>
+                    <span id="changep">Mudar foto</span>
+                </label>
+                <input type="file" id="enviar_foto">
+                <img src="" alt="Minha Foto de Perfil" class="foto_perfil" id="foto_de_perfil">
+            </div>
             <div id="mensagem-aviso"></div>
             <form action="/usuario/update" id="form-cadastro" onsubmit="atualizarDadosUsuario(event)">
                 <div class="campo-cadastro">

@@ -94,6 +94,7 @@ public class UsuarioDAO extends DAO{
 	                    dataNascimento,
 	                    rs.getDouble("altura"),
                         rs.getDouble("peso"),
+						rs.getString("foto_perfil"),
 	                    true // Senha já vem hashada do pgsql
 	                );
 	            }
@@ -108,7 +109,7 @@ public class UsuarioDAO extends DAO{
 	
 	public boolean update(Usuario usuario) {
 	    boolean status = false;
-	    String sql = "UPDATE usuario SET nome = ?, email = ?, senha = ?, data_nascimento = ?, altura = ?, peso = ? WHERE id_usuario = ?";
+	    String sql = "UPDATE usuario SET nome = ?, email = ?, senha = ?, data_nascimento = ?, altura = ?, peso = ?, foto_perfil = ? WHERE id_usuario = ?";
 
 	    try (PreparedStatement pst = conexao.prepareStatement(sql)) {
 	        // Definindo os valores dos parâmetros
@@ -118,7 +119,8 @@ public class UsuarioDAO extends DAO{
 	        pst.setDate(4, usuario.getDataNascimento());
 	        pst.setDouble(5, usuario.getAltura());
 	        pst.setDouble(6, usuario.getPeso());
-	        pst.setInt(7, usuario.getId()); // ID do usuário a ser atualizado
+			pst.setString(7, usuario.getFotoPerfil());
+	        pst.setInt(8, usuario.getId()); // ID do usuário a ser atualizado
 
 	        // Executando a atualização
 	        int rowsAffected = pst.executeUpdate();
