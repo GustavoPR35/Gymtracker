@@ -32,7 +32,9 @@ public class UsuarioService {
 	        String nome = request.queryParams("nome");
 	        String email = request.queryParams("login");
 	        String senha = request.queryParams("senha");
-
+	        double altura = Double.parseDouble(request.queryParams("altura"));
+	        double peso = Double.parseDouble(request.queryParams("peso"));
+	        String dataNascimento = request.queryParams("dataNascimento");
 	        // Validações
 	        if (nome == null || nome.isEmpty() || nome.length() > 50 || !nome.matches("^[A-Za-z ]+$")) {
     		    response.status(400);
@@ -50,7 +52,7 @@ public class UsuarioService {
 	            return "Senha não pode ser vazia.";
 	        }
 
-	        Usuario usuario = new Usuario(nome, email, senha);
+	        Usuario usuario = new Usuario(nome, email, senha, altura, peso, converterStringParaDate(dataNascimento));
 			usuario.setFotoPerfil("https://i.ibb.co/kK77dWF/user.png");
 	        int idGerado = usuarioDAO.insert(usuario); // Insere o usuário e obtém o ID gerado
 
@@ -90,7 +92,6 @@ public class UsuarioService {
 	        }
 			
 			Usuario usuario = usuarioDAO.getByEmail(email);
-			
 			if (usuario != null) {
 				if (usuario.verificarSenha(senhaFornecida)) {
 					response.status(200); // OK

@@ -52,6 +52,15 @@ public class Usuario {
 		this.dataNascimento = new Date(System.currentTimeMillis());
 		this.foto_perfil = "https://i.ibb.co/kK77dWF/user.png";
 	}
+
+	public Usuario(String nome, String email, String senha, double altura, double peso, Date dataNascimento) {
+		this.nome = nome;
+		this.email = email;
+		setSenha(senha);
+		this.altura = altura;
+		this.peso = peso;
+		this.dataNascimento = dataNascimento;
+	}
 	
 	public Usuario(int id, String nome, String email, String senha, Date dataNascimento, double altura, double peso) {
 		this.id = id;
