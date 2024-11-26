@@ -42,4 +42,26 @@ public class ProfissionalService {
 	        return "Erro ao cadastrar o profissional: " + e.getMessage();
 	    }
     }
+    public Object get(Request request, Response response){
+    	try {
+			int id = Integer.parseInt(request.params(":id"));
+
+			Profissional profissional = profissionalDAO.get(id);
+
+			if (profissional != null) {
+				response.status(200); // OK
+				return profissional;
+			}
+			else {
+				response.status(500);
+				return "Não foi possível encontrar o profissional.";
+			}
+		} catch (NumberFormatException e) {
+			response.status(400);
+			return "ID deve ser um número";
+		} catch (Exception e) {
+			response.status(500);
+			return "Erro ao buscar profissional: " + e.getMessage();
+		}
+    }
 }

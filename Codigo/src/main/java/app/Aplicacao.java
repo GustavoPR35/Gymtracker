@@ -86,5 +86,7 @@ public class Aplicacao {
 		post("/usuario/update", (request, response) -> usuarioService.update(request, response) );
 
 		post("/profissional/cadastro", (request, response) -> profissionalService.add(request, response));
+
+		get("/profissional/:id", (request, response) -> profissionalService.get(request, response));
 	}
 }

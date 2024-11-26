@@ -44,7 +44,7 @@ public class ProfissionalDAO extends DAO{
 	}
     public Profissional get(int id) {
         Profissional profissional = null;
-        String sqlUsuario = "SELECT * FROM usuarios WHERE id = ?";
+        String sqlUsuario = "SELECT * FROM Usuario WHERE id_usuario = ?";
         String sqlProfissional = "SELECT * FROM Profissionais WHERE id = ?";
     
         try {
@@ -61,7 +61,7 @@ public class ProfissionalDAO extends DAO{
     
                 if (rsProfissional.next()) {
                     profissional = new Profissional(
-                        rsUsuario.getInt("id"),
+                        rsUsuario.getInt("id_usuario"),
                         rsUsuario.getString("nome"),
                         rsUsuario.getString("email"),
                         rsProfissional.getBoolean("isPersonal"),

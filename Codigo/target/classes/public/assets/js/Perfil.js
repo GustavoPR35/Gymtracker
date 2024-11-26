@@ -47,6 +47,37 @@ async function enviarImgParaAPI(imagem) {
     return data.data.url;
 }
 
+async function isProfissional(userId){
+    try {
+        const response = await fetch(`/profissional/${userId}`)
+        if(response.ok){
+            return true;
+        }
+        return false;
+    } catch (error) {
+        return false;
+    }
+}
+
+async function configurarBotaoProfissional(userId) {
+    const botao = document.getElementById('btn-profissional');
+    const ehProfissional = await isProfissional(userId);
+
+    if (ehProfissional) {
+        botao.innerHTML = 'Desativar Conta Profissional <i class="fa-solid fa-arrow-right"></i>';
+        botao.style.backgroundColor = "#ff0000";
+        botao.style.borderColor = "#ff0000";
+        botao.addEventListener('click', function () {
+            window.location.href = "/pages/DesativarProfissional.html"; 
+        });
+    } else {
+        botao.addEventListener('click', function () {
+            window.location.href = "/pages/Profissional.html"; 
+        });
+    }
+}
+
+
 function armazenarUsuarioLogado(usuario) {
     localStorage.setItem('usuarioLogado', JSON.stringify(usuario));
 }
@@ -68,9 +99,7 @@ window.onload = function() {
     document.getElementById('peso-cadastro').value = usuarioLogado.peso;
     document.getElementById('data-nascimento-cadastro').value = usuarioLogado.dataNascimento;
     document.getElementById('foto_de_perfil').src = usuarioLogado.foto_perfil;
-    document.getElementById('btn-profissional').addEventListener('click', function(){
-        window.location.href = "/pages/Profissional.html";
-    })
+    configurarBotaoProfissional(usuarioLogado.id);
     document.getElementById('enviar_foto').addEventListener('change', function(event){
         var file = event.target.files[0];
         enviarImgParaAPI(file).then(imageLink => {
@@ -79,3 +108,4 @@ window.onload = function() {
         })
     })
 }
+
