@@ -4,10 +4,10 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
-import model.Servicos;
+import model.Anuncios;
 
-public class ServicosDAO extends DAO{
-    public ServicosDAO(){
+public class AnunciosDAO extends DAO{
+    public AnunciosDAO(){
         super();
         conectar();
     }
@@ -15,9 +15,9 @@ public class ServicosDAO extends DAO{
     public void close() {
         super.close();
     }
-    public int insert(Servicos servico){
+    public int insert(Anuncios servico){
         int generatedId = -1;
-        String sql = "INSERT INTO Servicos (profissionalId, tiposervico, descricao, preco, isativo) VALUES (?, ?, ?, ?, ?)";
+        String sql = "INSERT INTO Anuncios (profissionalId, tiposervico, descricao, preco, isativo) VALUES (?, ?, ?, ?, ?)";
 
         try (PreparedStatement pst = conexao.prepareStatement(sql,  PreparedStatement.RETURN_GENERATED_KEYS)) {
             // Definindo os valores dos parâmetros
@@ -42,9 +42,9 @@ public class ServicosDAO extends DAO{
         }
         return generatedId;
     }
-    public Servicos get(int id){
-        Servicos servico = null;
-		String sql = "SELECT * FROM Servicos WHERE id = ?";
+    public Anuncios get(int id){
+        Anuncios servico = null;
+		String sql = "SELECT * FROM Anuncios WHERE id = ?";
 		
 		try (PreparedStatement pst = conexao.prepareStatement(sql)) {
 			pst.setInt(1, id);
@@ -52,7 +52,7 @@ public class ServicosDAO extends DAO{
 			ResultSet rs = pst.executeQuery();
 			
 			if (rs.next()) {
-				servico = new Servicos(
+				servico = new Anuncios(
                         rs.getInt("id"),
 						rs.getInt("profissionalId"),
 						rs.getString("tiposervico"),
@@ -67,9 +67,9 @@ public class ServicosDAO extends DAO{
 		
 		return servico;
     }
-    public boolean update(Servicos servico){
+    public boolean update(Anuncios servico){
         boolean status = false;
-	    String sql = "UPDATE Servicos SET profissionalId = ?, tiposervico = ?, descricao = ?, preco = ?, isAtivo = ? WHERE id = ?";
+	    String sql = "UPDATE Anuncios SET profissionalId = ?, tiposervico = ?, descricao = ?, preco = ?, isAtivo = ? WHERE id = ?";
 
 	    try (PreparedStatement pst = conexao.prepareStatement(sql)) {
 	        // Definindo os valores dos parâmetros
@@ -89,7 +89,7 @@ public class ServicosDAO extends DAO{
     }
     public boolean remove(int id){
         boolean status = false;
-	    String sql = "DELETE FROM Servicos WHERE id = ?";
+	    String sql = "DELETE FROM Anuncios WHERE id = ?";
 	    try (PreparedStatement pst = conexao.prepareStatement(sql)) {
 	        // Definindo o valor do parâmetro
 	        pst.setInt(1, id);
@@ -97,18 +97,18 @@ public class ServicosDAO extends DAO{
 	        int rowsAffected = pst.executeUpdate();
 	        status = (rowsAffected > 0); // Se pelo menos uma linha foi afetada, a exclusão foi bem-sucedida
 	    } catch (SQLException e) {
-	        System.err.println("Erro ao remover servicos: " + e.getMessage());
+	        System.err.println("Erro ao remover Anuncios: " + e.getMessage());
 	    }
 	    return status;
     }
-    public List<Servicos> listar(){
-        List<Servicos> servicos = new ArrayList<>();
-		String sql = "SELECT * FROM Servicos";
+    public List<Anuncios> listar(){
+        List<Anuncios> Anuncios = new ArrayList<>();
+		String sql = "SELECT * FROM Anuncios";
 		
 		try (PreparedStatement pst = conexao.prepareStatement(sql)){
 			ResultSet rs = pst.executeQuery();
 			while(rs.next()) {
-				Servicos s = new Servicos(
+				Anuncios s = new Anuncios(
 						rs.getInt("id"), 
 						rs.getInt("profissionalId"), 
 						rs.getString("tiposervico"), 
@@ -116,11 +116,11 @@ public class ServicosDAO extends DAO{
 						rs.getDouble("preco"),
 						rs.getBoolean("isAtivo")
 						);
-				servicos.add(s);
+				Anuncios.add(s);
 			}
 		} catch (SQLException e) {
-			System.err.println("Erro ao tentar buscar servicos: " + e.getMessage());
+			System.err.println("Erro ao tentar buscar Anuncios: " + e.getMessage());
 		}
-		return servicos;
+		return Anuncios;
     }
 }
