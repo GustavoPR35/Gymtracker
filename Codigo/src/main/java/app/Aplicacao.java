@@ -10,6 +10,8 @@ import service.FichasService;
 import service.ProfissionalService;
 import service.UsuarioService;
 import service.AnuncioService;
+import service.ContratoService;
+
 import static spark.Spark.delete;
 import static spark.Spark.get;
 import static spark.Spark.port;
@@ -28,6 +30,7 @@ public class Aplicacao {
 	private static final Ficha_ExerciciosService ficha_exerciciosService = new Ficha_ExerciciosService();
 	private static final ProfissionalService profissionalService = new ProfissionalService();
 	private static final AnuncioService anuncioService = new AnuncioService();
+	private static final ContratoService contratoService = new ContratoService();
 	
 	public static void main(String[] args) {
 		
@@ -94,5 +97,7 @@ public class Aplicacao {
 		post("/anuncio/criar", (request, response) -> anuncioService.add(request, response));
 
 		get("/anuncio/listar", (request, response) -> anuncioService.listar(request, response));
+
+		post("/contrato/adicionar", (request, response) -> contratoService.add(request, response));
 	}
 }

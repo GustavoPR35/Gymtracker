@@ -1,6 +1,7 @@
 package model;
 
 import java.sql.Date;
+import java.text.SimpleDateFormat;
 
 public class Contrato {
     private int id;
@@ -21,6 +22,10 @@ public class Contrato {
     public Contrato(int idProfissional, int idUsuario, int idAnuncio, Date dataInicio, Date dataFim, boolean status){
         this.idProfissional = idProfissional; this.idUsuario = idUsuario; this.idAnuncio = idAnuncio;
         this.dataInicio = dataInicio; this.dataFim = dataFim; this.status = status;
+    }
+    public Contrato(int idProfissional, int idUsuario, int idAnuncio, String dataInicio, String dataFim, boolean status){
+        this.idProfissional = idProfissional; this.idUsuario = idUsuario; this.idAnuncio = idAnuncio;
+        this.dataInicio = converterStringParaData(dataInicio); this.dataFim = converterStringParaData(dataFim); this.status = status;
     }
     public void setId(int id){
         this.id = id;
@@ -63,5 +68,15 @@ public class Contrato {
     }
     public boolean getStatus(){
         return this.status;
+    }
+    public Date converterStringParaData(String data){
+        try {
+            SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
+            Date dataDate = new Date(sdf.parse(data).getTime());
+            return dataDate;
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return null;
     }
 }

@@ -65,7 +65,62 @@ function montarCard(anuncio, profissional) {
 
     menuDosCards.appendChild(card);
     const contratarBtn = card.querySelector(".contratar-btn");
-    contratarBtn.addEventListener("click", () => contratarServico(anuncio.id));
+    contratarBtn.addEventListener("click", () => contratarServico(anuncio));
+}
+
+function contratarServico(anuncio){
+    const pixInfo = {
+        valor: anuncio.preco,
+        descricao: anuncio.descricao,
+    };
+    const payload = `valor=${pixInfo.valor}&descricao=${pixInfo.descricao}`;
+    const qrCodeCanvas = document.getElementById("qrCodeCanvas");
+    const modalPagamento = document.getElementById("modalPagamento");
+    QRCode.toCanvas(qrCodeCanvas, payload, (error) => {
+        if (error) console.error(error);
+        console.log("QR Code gerado com sucesso!");
+    });
+    window.addEventListener("click", (event) => {
+        if (event.target === modalPagamento) {
+            modalPagamento.style.display = "none";
+        }
+    });
+    modalPagamento.style.display = "block";
+    const usuarioLogado = JSON.parse(localStorage.getItem('usuarioLogado'));
+    let dataInicio = new Date();
+    dataInicio = new Date().toISOString().split('T')[0];
+    let dataFim = new Date(dataInicio);
+    dataFim.setDate(dataFim.getDate() + 30);
+    dataFim = dataFim.toISOString().split('T')[0];
+    const contrato = {
+        idProfissional: anuncio.profissionalId,
+        idUsuario: usuarioLogado.id,
+        idAnuncio: anuncio.id,
+        dataInicio: dataInicio,
+        dataFim: dataFim,
+        status: true,
+    }
+    document.getElementById("confirmarPagamento").addEventListener("click", async () => {
+        try {
+            const response = await fetch(`/contrato/adicionar`, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify(contrato),
+            });
+    
+            if (response.ok) {
+                alert("Serviço contratado com sucesso!");
+                document.getElementById("modalPagamento").style.display = "none";
+            } else {
+                alert("Falha ao processar o pagamento. Tente novamente.");
+            }
+        } catch (error) {
+            console.error(error);
+            alert("Erro ao confirmar pagamento: " + error.message);
+        }
+    });
 }
 
 async function isProfissional(userId){

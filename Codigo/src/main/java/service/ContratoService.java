@@ -1,7 +1,7 @@
 package service;
 
-import java.sql.Date;
 import com.google.gson.Gson;
+import com.google.gson.JsonObject;
 import dao.ContratoDAO;
 import model.Contrato;
 import spark.Request;
@@ -18,13 +18,13 @@ public class ContratoService {
     public Object add(Request request, Response response){
         try {
             Gson gson = new Gson();
-            Contrato novoContrato = gson.fromJson(request.body(), Contrato.class);
-            int idProfissional = novoContrato.getIdProfissional();
-            int idUsuario = novoContrato.getIdUsuario();
-            int idAnuncio = novoContrato.getIdAnuncio();
-            Date dataInicio = novoContrato.getDataInicio();
-            Date dataFim = novoContrato.getDataFim();
-            boolean status = novoContrato.getStatus();
+            JsonObject novoContrato = gson.fromJson(request.body(), JsonObject.class);
+            int idProfissional = novoContrato.get("idProfissional").getAsInt();
+            int idUsuario = novoContrato.get("idUsuario").getAsInt();
+            int idAnuncio = novoContrato.get("idAnuncio").getAsInt();
+            String dataInicio = novoContrato.get("dataInicio").getAsString();
+            String dataFim = novoContrato.get("dataFim").getAsString();
+            boolean status = novoContrato.get("status").getAsBoolean();
             Contrato contrato = new Contrato(idProfissional, idUsuario, idAnuncio, dataInicio, dataFim, status);
             int idGerado = contratoDAO.insert(contrato);
 			// O insert retorna -1 se houver algum erro ao inserir o usuário
