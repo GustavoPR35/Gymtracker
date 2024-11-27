@@ -113,7 +113,11 @@ public class Usuario {
 		this.foto_perfil = foto_perfil;
 	}
 
-	/*
+	public Usuario(int id, String nome, String email, Date data_nascimento, double altura, double peso, String foto_perfil) {
+        this.id = id; this.nome = nome; this.email = email; this.dataNascimento = data_nascimento; this.altura = altura; this.peso = peso; this.foto_perfil = foto_perfil;
+    }
+
+    /*
 	 * Getters e Setters
 	 */
 	public int getId() {

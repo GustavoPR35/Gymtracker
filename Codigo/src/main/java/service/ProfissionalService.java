@@ -49,8 +49,8 @@ public class ProfissionalService {
 			Profissional profissional = profissionalDAO.get(id);
 
 			if (profissional != null) {
-				response.status(200); // OK
-				return profissional;
+				response.type("application/json");
+				return new Gson().toJson(profissional);
 			}
 			else {
 				response.status(500);

@@ -1,8 +1,8 @@
 package service;
 
-import com.google.gson.Gson;
-import com.google.gson.JsonObject;
+import java.util.List;
 
+import com.google.gson.Gson;
 import dao.AnunciosDAO;
 import model.Anuncios;
 import spark.Request;
@@ -42,4 +42,20 @@ public class AnuncioService {
 	        return "Erro ao cadastrar o anuncio: " + e.getMessage();
 	    }
     }
+	public Object listar(Request request, Response response) {
+		try {
+        	List<Anuncios> anuncios =  anuncioDAO.listar();
+			
+        	if (anuncios != null && !anuncios.isEmpty()) {
+				response.type("application/json");
+				return new Gson().toJson(anuncios);
+        	} else {
+        	    response.status(404); // Não encontrado
+        	    return "Nenhum anuncio encontrado.";
+        	}
+    	} catch (Exception e) {
+    	    response.status(500);
+    	    return "Erro ao listar anuncios: " + e.getMessage();
+    	}
+	}
 }

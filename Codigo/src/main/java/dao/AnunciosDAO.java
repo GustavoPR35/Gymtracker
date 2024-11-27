@@ -119,7 +119,7 @@ public class AnunciosDAO extends DAO{
 				Anuncios.add(s);
 			}
 		} catch (SQLException e) {
-			System.err.println("Erro ao tentar buscar Anuncios: " + e.getMessage());
+			System.err.println("Erro ao tentar buscar anuncios: " + e.getMessage());
 		}
 		return Anuncios;
     }

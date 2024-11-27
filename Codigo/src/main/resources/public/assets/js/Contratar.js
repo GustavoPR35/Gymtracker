@@ -1,3 +1,70 @@
+async function carregarAnuncios(){
+    try {
+        const response = await fetch(`/anuncio/listar`, {
+            method: 'GET',
+            headers: {
+                'Accept': 'application/json',
+            }
+        });
+        if (response.ok) {
+            const anuncios = await response.json();
+            console.log(anuncios);
+            for (const anuncio of anuncios) {
+                const profissional = await carregarProfissional(anuncio.profissionalId);
+                if (profissional) {
+                    console.log(profissional);
+                    montarCard(anuncio, profissional);
+                } else {
+                    console.error(`Profissional com ID ${anuncio.profissionalId} não encontrado.`);
+                }
+            }
+        } else {
+            const result = await response.text();
+            console.error('Erro na resposta:', result);
+            alert('Erro ao buscar anuncios.');
+        }
+    } catch (error) {
+        alert('Erro ao buscar anuncios: ' + error.message);
+    }
+}
+
+async function carregarProfissional(profissionalId) {
+    try {
+        const response = await fetch(`/profissional/${profissionalId}`, {
+            method: 'GET',
+            headers: {
+                'Accept': 'application/json',
+            }
+        });
+        if (response.ok) {
+            return await response.json();
+        } else {
+            console.error(`Erro ao buscar profissional ${profissionalId}`);
+            return null;
+        }
+    } catch (error) {
+        console.error(`Erro ao buscar profissional ${profissionalId}: `, error.message);
+        return null;
+    }
+}
+
+function montarCard(anuncio, profissional) {
+    const menuDosCards = document.getElementById("menu_dos_cards");
+
+    const card = document.createElement("div");
+    card.classList.add("card");
+
+    card.innerHTML = `
+        <img src="${profissional.foto_perfil}" alt="Foto de ${profissional.nome}" class="card-foto">
+        <h3>${profissional.nome}</h3>
+        <p><strong>Serviço:</strong> ${anuncio.tipoServico}</p>
+        <p><strong>Preço:</strong> R$${anuncio.preco}</p>
+        <p><strong>Descrição:</strong> ${anuncio.descricao}</p>
+    `;
+
+    menuDosCards.appendChild(card);
+}
+
 async function isProfissional(userId){
     try {
         const response = await fetch(`/profissional/${userId}`)
@@ -39,11 +106,11 @@ document.addEventListener("DOMContentLoaded", function () {
         let preco = parseFloat(document.getElementById("preco").value);
         preco = preco.toFixed(2);
         const formData = {
+            profissionalId: usuarioLogado.id,
             tipoServico: document.getElementById("tipo_servico").value,
             descricao: document.getElementById("descricao").value,
             preco: preco,
         };
-
         fetch("/anuncio/criar", {
             method: "POST",
             headers: {
@@ -64,4 +131,5 @@ document.addEventListener("DOMContentLoaded", function () {
                 alert("Erro ao criar o anúncio. Verifique sua conexão.");
             });
     });
+    carregarAnuncios();
 });

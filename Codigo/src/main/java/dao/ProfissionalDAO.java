@@ -64,6 +64,10 @@ public class ProfissionalDAO extends DAO{
                         rsUsuario.getInt("id_usuario"),
                         rsUsuario.getString("nome"),
                         rsUsuario.getString("email"),
+                        rsUsuario.getDate("data_nascimento"),
+                        rsUsuario.getDouble("altura"),
+                        rsUsuario.getDouble("peso"),
+                        rsUsuario.getString("foto_perfil"),
                         rsProfissional.getBoolean("isPersonal"),
                         rsProfissional.getBoolean("isNutricionista"),
                         rsProfissional.getString("crn")

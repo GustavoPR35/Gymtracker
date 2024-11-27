@@ -92,5 +92,7 @@ public class Aplicacao {
 		get("/profissional/:id", (request, response) -> profissionalService.get(request, response));
 
 		post("/anuncio/criar", (request, response) -> anuncioService.add(request, response));
+
+		get("/anuncio/listar", (request, response) -> anuncioService.listar(request, response));
 	}
 }
