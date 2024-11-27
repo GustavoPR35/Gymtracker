@@ -24,6 +24,7 @@ async function criarDieta() {
     const dietaData = new URLSearchParams();
     dietaData.append('nome', nomeDieta);
     dietaData.append('id_usuario', usuarioLogado.id);
+    dietaData.append('id_criador', usuarioLogado.id);
     try {
         const response = await fetch('/dieta/criar', {
             method: 'POST',

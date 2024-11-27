@@ -24,8 +24,8 @@ public class DietaService {
         try {
             String nome = request.queryParams("nome");
             int idUsuario = Integer.parseInt(request.queryParams("id_usuario"));
-
-            Dieta novaDieta = new Dieta(nome, idUsuario, 0, 0.0, 0.0, 0.0);
+            int idCriador = Integer.parseInt(request.queryParams("id_criador"));
+            Dieta novaDieta = new Dieta(nome, idUsuario, 0, 0.0, 0.0, 0.0, idCriador);
             int idGerado = dietaDAO.insert(novaDieta);
 
             if (idGerado != -1) {
