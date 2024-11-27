@@ -60,9 +60,12 @@ function montarCard(anuncio, profissional) {
         <p><strong>Serviço:</strong> ${anuncio.tipoServico}</p>
         <p><strong>Preço:</strong> R$${anuncio.preco}</p>
         <p><strong>Descrição:</strong> ${anuncio.descricao}</p>
+        <button class="contratar-btn" data-id="${anuncio.id}">Contratar</button>
     `;
 
     menuDosCards.appendChild(card);
+    const contratarBtn = card.querySelector(".contratar-btn");
+    contratarBtn.addEventListener("click", () => contratarServico(anuncio.id));
 }
 
 async function isProfissional(userId){
