@@ -40,7 +40,7 @@ CREATE TABLE ficha_exercicios (
 );
 
 CREATE TABLE dieta (
-    id SERIAL PRIMARY KEY,
+    id_dieta SERIAL PRIMARY KEY,
     nome VARCHAR(255),
     id_usuario INT,
     calorias_total INT,
@@ -53,7 +53,7 @@ CREATE TABLE dieta (
 );
 
 CREATE TABLE alimentos (
-    id SERIAL PRIMARY KEY,
+    id_alimentos SERIAL PRIMARY KEY,
     nome VARCHAR(255) NOT NULL,
     calorias INT NOT NULL,
     carboidratos NUMERIC(10, 2) NOT NULL,
@@ -62,10 +62,32 @@ CREATE TABLE alimentos (
 );
 
 CREATE TABLE dietas_alimentos (
-    id SERIAL PRIMARY KEY,
-    id_dieta INT REFERENCES dieta(id),
-    id_alimento INT REFERENCES alimentos(id),
+    id_dietas_alimentos SERIAL PRIMARY KEY,
+    id_dieta INT REFERENCES dieta(id_dieta),
+    id_alimento INT REFERENCES alimentos(id_alimentos),
     quantidade DOUBLE PRECISION NOT NULL
+);
+
+CREATE TABLE profissional (
+    id_profissional SERIAL PRIMARY KEY,
+    id_usuario INT,
+    id_criador INT,
+    nome VARCHAR(255),
+    email VARCHAR(255),
+    isNutricionista BOOLEAN,
+    crn VARCHAR(255),
+    FOREIGN KEY (id_usuario) REFERENCES usuario(id_usuario),
+    FOREIGN KEY (id_criador) REFERENCES usuario(id_usuario)
+);
+
+CREATE TABLE servico (
+    id_servico SERIAL PRIMARY KEY,
+    id_profissional INT,
+    tipo VARCHAR(255),
+    descricao VARCHAR(255),
+    isAtivo BOOLEAN,
+    preco DOUBLE,
+    FOREIGN KEY (id_profissional) REFERENCES servico(id_profissional)
 );
 
 /* ANTIGO
