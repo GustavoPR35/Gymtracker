@@ -6,6 +6,7 @@
     <link rel="icon" type="image/x-icon" href="../assets/images/Logo.ico">
     <title>Contratar - Gymtracker</title>
     <script src="../assets/js/Contratar.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/qrcode/build/qrcode.min.js"></script>
     <link rel="stylesheet" href="../assets/css/Contratar.css">
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap');
@@ -30,12 +31,49 @@
             </div>
         </nav>
     </header>
+    <div id="modalPagamento" style="display:none;">
+        <div id="modalPagamentoContent">
+            <h2>Realize o pagamento via PIX</h2>
+            <canvas id="qrCodeCanvas"></canvas>
+            <button id="confirmarPagamento">Confirmar Pagamento</button>
+        </div>
+    </div>
+    <div id="modal_criar_anuncio" class="modal" style="display: none;">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Criar Anúncio</h2>
+            <form id="form_criar_anuncio">
+                <label for="tipo_servico">Tipo de Serviço:</label>
+                <select id="tipo_servico" name="tipo_servico" required>
+                    <option value="treino">Treino</option>
+                    <option value="dieta">Dieta</option>
+                    <option value="ambos">Ambos</option>
+                </select>
+                <label for="descricao">Descrição:</label>
+                <textarea id="descricao" name="descricao" rows="4" required></textarea>
+                <label for="preco">Preço (R$):</label>
+                <input type="number" id="preco" name="preco" min="0" step="0.01" required>
+                <button type="submit">Enviar</button>
+            </form>
+        </div>
+    </div>
     <div id="container-principal">
         <div id="menu_de_filtros">
-            
+            <label for="filtro_servico">Serviços: </label>
+            <select name="filtro_servico" id="filtro_servico">
+                <option value="ambos">Ambos</option>
+                <option value="treino">Treino</option>
+                <option value="dieta">Dieta</option>
+            </select>
+            <label for="filtro_preco">Preço: </label>
+            <select name="filtro_preco" id="filtro_preco">
+                <option value="" selected></option>
+                <option value="baixo">Ordem crescente</option>
+                <option value="medio">Ordem decrescente</option>
+            </select>
+            <button id="btn_criar_anuncio" style="display: none;">Criar Anúncio</button>
         </div>
         <div id="menu_dos_cards">
-            
         </div>
     </div>
     <header id="header-mobile">

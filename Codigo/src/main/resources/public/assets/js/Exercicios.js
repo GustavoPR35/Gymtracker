@@ -14,7 +14,7 @@ function capitalizeFirstLetter(string) {
 document.addEventListener('DOMContentLoaded', function() {
     const urlParams = new URLSearchParams(window.location.search);
     const divisao = urlParams.get('divisao');
-    const fichaSelecionada = JSON.parse(localStorage.getItem('fichaSelecionada'));
+    let idFicha = urlParams.get('id_ficha');
     const selectedDay = localStorage.getItem('selectedDay');
 
     const agrupamento = document.getElementById('nome-agrupamento');
@@ -37,7 +37,6 @@ document.addEventListener('DOMContentLoaded', function() {
             return response.json();
         })
         .then(exercicios => {
-            console.log(exercicios); // Exibe a lista de exercícios no console
             // Filtra os exercícios de acordo com a divisão
             const exerciciosFiltrados = filtrarExerciciosPorDivisao(exercicios, divisao);
             // Chama a função para criar o formulário de exercícios
@@ -67,7 +66,7 @@ document.addEventListener('DOMContentLoaded', function() {
             checkboxes.forEach(checkbox => {
                 const id_exercicio = checkbox.value;
                 const data = new URLSearchParams();
-                data.append('id_ficha', fichaSelecionada.id);
+                data.append('id_ficha', idFicha);
                 data.append('id_exercicio', id_exercicio);
                 data.append('dia_semana', selectedDay);
     
@@ -80,7 +79,7 @@ document.addEventListener('DOMContentLoaded', function() {
             try {
                 await Promise.all(promises);
                 alert('Exercícios adicionados com sucesso');
-                window.location.href = '/pages/CadastroExercicio.html';
+                window.location.href = `/pages/CadastroExercicio.html?id_ficha=${idFicha}`;
             } catch (error) {
                 console.error('Erro ao adicionar exercícios:', error);
                 alert('Erro ao adicionar exercícios');

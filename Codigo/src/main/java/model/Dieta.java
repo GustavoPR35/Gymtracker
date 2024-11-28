@@ -29,6 +29,15 @@ public class Dieta {
         this.proteinaTotal = proteinaTotal;
         this.gorduraTotal = gorduraTotal;
     }
+    public Dieta(String nome, int idUsuario, int caloriasTotal, double carboTotal, double proteinaTotal, double gorduraTotal, int idCriador) {
+        this.nome = nome;
+        this.idUsuario = idUsuario;
+        this.caloriasTotal = caloriasTotal;
+        this.carboTotal = carboTotal;
+        this.proteinaTotal = proteinaTotal;
+        this.gorduraTotal = gorduraTotal;
+        this.id_criador = idCriador;
+    }
     public Dieta(String nome, int idUsuario, int caloriasTotal, double carboTotal, double proteinaTotal, double gorduraTotal) {
         this.nome = nome;
         this.idUsuario = idUsuario;

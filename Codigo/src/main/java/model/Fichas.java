@@ -24,6 +24,12 @@ public class Fichas {
         this.nome = nome;
     }
 
+    public Fichas(int id_usuario, int id_criador, String nome) {
+        this.id_usuario = id_usuario;
+        this.id_criador = id_criador;
+        this.nome = nome;
+    }
+
     public Fichas(int id_usuario, String nome) {
         this.id_usuario = id_usuario;
         this.nome = nome;

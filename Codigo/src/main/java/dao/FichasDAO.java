@@ -27,7 +27,7 @@ public class FichasDAO extends DAO{
         try (PreparedStatement pst = conexao.prepareStatement(sql,  PreparedStatement.RETURN_GENERATED_KEYS)) {
             // Definindo os valores dos parâmetros
             pst.setInt(1, ficha.getIdUsuario());
-            pst.setInt(2, ficha.getIdUsuario());
+            pst.setInt(2, ficha.getIdCriador());
             pst.setString(3, ficha.getNome());
 
             // Executando a inserção
@@ -52,6 +52,31 @@ public class FichasDAO extends DAO{
         
         try (PreparedStatement pst = conexao.prepareStatement(sql)) {
             pst.setInt(1, id);
+            
+            ResultSet rs = pst.executeQuery();
+            
+            if (rs.next()) {
+                ficha = new Fichas(
+                    rs.getInt("id_usuario"),
+                    rs.getInt("id_criador"), 
+                    rs.getInt("id_ficha"), 
+                    rs.getString("nome")
+                    );
+            }
+        } catch (SQLException e) {
+            System.err.println("Erro ao buscar ficha: " + e.getMessage());
+        }
+        
+        return ficha;
+    }
+
+    public Fichas getByCreatorId(int id_criador, int id_usuario) {
+        Fichas ficha = null;
+        String sql = "SELECT * FROM fichas WHERE id_criador = ? AND id_usuario = ?";
+        
+        try (PreparedStatement pst = conexao.prepareStatement(sql)) {
+            pst.setInt(1, id_criador);
+            pst.setInt(2, id_usuario);
             
             ResultSet rs = pst.executeQuery();
             

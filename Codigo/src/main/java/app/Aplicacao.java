@@ -7,7 +7,11 @@ import service.DietaService;
 import service.ExercicioService;
 import service.Ficha_ExerciciosService;
 import service.FichasService;
+import service.ProfissionalService;
 import service.UsuarioService;
+import service.AnuncioService;
+import service.ContratoService;
+
 import static spark.Spark.delete;
 import static spark.Spark.get;
 import static spark.Spark.port;
@@ -24,6 +28,9 @@ public class Aplicacao {
 	private static final ExercicioService exercicioService = new ExercicioService();
 	private static final FichasService fichasService = new FichasService();
 	private static final Ficha_ExerciciosService ficha_exerciciosService = new Ficha_ExerciciosService();
+	private static final ProfissionalService profissionalService = new ProfissionalService();
+	private static final AnuncioService anuncioService = new AnuncioService();
+	private static final ContratoService contratoService = new ContratoService();
 	
 	public static void main(String[] args) {
 		
@@ -35,7 +42,11 @@ public class Aplicacao {
 
 		get("/exercicios/:id", (request, response) -> exercicioService.obterExercicioPorId(request, response));
 
-		post("/fichas", (request, response) -> fichasService.add(request, response));
+		post("/fichas", (request, response) -> fichasService.add(request, response));	
+
+		get("/fichas/getFicha/:id_ficha", (request, response) -> fichasService.get(request, response));
+
+		get("/fichas/profissional/:id_criador", (request, response) -> fichasService.obterFichaPorIdCriador(request, response));
 
 		get("/fichas/:id_usuario", (request, response) -> fichasService.obterFichasPorIdUsuario(request, response));
 
@@ -71,7 +82,9 @@ public class Aplicacao {
 
 		delete("/dieta/:id", (request, response) -> dietaService.deletarDieta(request, response));
 
-		get("/dieta/:id", (request, response) -> dietaService.getDietaById(request, response));		
+		get("/dieta/profissional/:id_criador", (request, response) -> dietaService.getDietaByCriador(request, response));
+
+		get("/dieta/:id_dieta", (request, response) -> dietaService.getDietaById(request, response));		
 		
 		post("/dieta/criar", (request, response) -> dietaService.criarDieta(request, response));
 		
@@ -83,5 +96,22 @@ public class Aplicacao {
 
 		post("/usuario/update", (request, response) -> usuarioService.update(request, response) );
 
+		get("/usuario/get/:id", (request, response) -> usuarioService.get(request, response));
+
+		post("/profissional/cadastro", (request, response) -> profissionalService.add(request, response));
+
+		get("/profissional/:id", (request, response) -> profissionalService.get(request, response));
+
+		post("/anuncio/criar", (request, response) -> anuncioService.add(request, response));
+
+		get("/anuncio/listar", (request, response) -> anuncioService.listar(request, response));
+
+		get("/anuncio/get/:id", (request, response) -> anuncioService.get(request, response));
+
+		post("/contrato/adicionar", (request, response) -> contratoService.add(request, response));
+
+		get("/contrato/listar", (request, response) -> contratoService.list(request, response));
+
+		get("/contrato/listar/:id", (request, response) -> contratoService.listById(request, response));
 	}
 }

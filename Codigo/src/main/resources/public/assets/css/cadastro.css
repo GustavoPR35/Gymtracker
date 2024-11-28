@@ -53,6 +53,10 @@ body {
 
 /*Fim*/
 
+#form-cadastro {
+    transition: all 0.3 ease-in-out;
+}
+
 #form-cadastro label { /*Nomes dos campos*/
     font-weight: bold;
 }
@@ -64,6 +68,11 @@ body {
     background-color: #525252;
     color: white;
     padding: 5px;
+}
+
+#form-cadastro input.error {
+    box-shadow: 0 0 6px red;
+    border-color: red;
 }
 
 #form-cadastro input:focus-visible { /*Pra tirar a outline ciana que aparece quando clica*/

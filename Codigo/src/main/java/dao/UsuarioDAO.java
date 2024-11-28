@@ -23,13 +23,17 @@ public class UsuarioDAO extends DAO{
 	
 	public int insert(Usuario usuario) {
 		int generatedId = -1;
-        String sql = "INSERT INTO usuario (nome, email, senha) VALUES (?, ?, ?)";
+        String sql = "INSERT INTO usuario (nome, email, senha, data_nascimento, altura, peso, foto_perfil) VALUES (?, ?, ?, ?, ?, ?, ?)";
 
         try (PreparedStatement pst = conexao.prepareStatement(sql,  PreparedStatement.RETURN_GENERATED_KEYS)) {
             // Definindo os valores dos parâmetros
             pst.setString(1, usuario.getNome());
             pst.setString(2, usuario.getEmail());
             pst.setString(3, usuario.getSenha()); // já hashada
+			pst.setDate(4, usuario.getDataNascimento());
+			pst.setDouble(5, usuario.getAltura());
+			pst.setDouble(6, usuario.getPeso());
+			pst.setString(7, usuario.getFotoPerfil());
 
             // Executando a inserção
             int rowsAffected = pst.executeUpdate();
