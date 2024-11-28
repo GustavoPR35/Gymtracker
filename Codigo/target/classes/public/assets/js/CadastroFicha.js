@@ -8,9 +8,20 @@
 //    }
 //}
 
-document.addEventListener('DOMContentLoaded', function() {
-    displayFichas();
-});
+async function isProfissional(userId){
+    try {
+        const response = await fetch(`/profissional/${userId}`)
+        if(response.ok){
+            return true
+        } else if (response.status == 500){
+            return false;
+        }
+        return false;
+    } catch (error) {
+        console.error("Erro: ", error);
+        return false;
+    }
+}
 
 function displayFichas() {
     // Verifica se os dados do usuário estão armazenados no localStorage
@@ -89,9 +100,14 @@ async function deletarFicha(id_ficha) {
     }
 }
 
-document.addEventListener('DOMContentLoaded', function() {
+document.addEventListener('DOMContentLoaded', async function() {
     // Verifica se os dados do usuário estão armazenados no localStorage
     const usuarioLogado = JSON.parse(localStorage.getItem('usuarioLogado'));
+    const onlyProfissional = document.getElementById('onlyProfissional');
+    onlyProfissional.style.display = 'none';
+    if(await isProfissional(usuarioLogado.id)){
+        onlyProfissional.style.display = 'list-item';
+    }
 
     if (!usuarioLogado) {
         window.href.location = "Home.html";
@@ -128,4 +144,5 @@ document.addEventListener('DOMContentLoaded', function() {
             mensagemDiv.style.color = 'red';
         }
     });
+    displayFichas();
 });
