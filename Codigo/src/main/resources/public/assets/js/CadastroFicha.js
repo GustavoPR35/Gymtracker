@@ -41,7 +41,7 @@ function displayFichas() {
                         fichaDiv.addEventListener('click', function() {
                             // Armazena a ficha selecionada no localStorage com nome e id
                             localStorage.setItem('fichaSelecionada', JSON.stringify({ id: ficha.id_ficha, nome: ficha.nome }));
-                            window.location.href = 'CadastroExercicio.html';
+                            window.location.href = `CadastroExercicio.html?id_ficha=${ficha.id_ficha}`;
                         });
 
                         const fichaDelete = document.createElement('span');
@@ -93,9 +93,8 @@ document.addEventListener('DOMContentLoaded', function() {
     // Verifica se os dados do usuário estão armazenados no localStorage
     const usuarioLogado = JSON.parse(localStorage.getItem('usuarioLogado'));
 
-    if (usuarioLogado && usuarioLogado.id) {
-        // Preenche o campo oculto com o ID do usuário
-        document.getElementById('user-id').value = usuarioLogado.id;
+    if (!usuarioLogado) {
+        window.href.location = "Home.html";
     }
 
     // Adiciona um evento de submit ao formulário para enviar os dados ao servidor
@@ -103,6 +102,8 @@ document.addEventListener('DOMContentLoaded', function() {
         event.preventDefault(); // Evita o envio padrão do formulário
 
         const formData = new FormData(this);
+        formData.append("idUsuario", usuarioLogado.id);
+        formData.append("idCriador", usuarioLogado.id);
 
         try {
             const response = await fetch('/fichas', {
@@ -116,7 +117,6 @@ document.addEventListener('DOMContentLoaded', function() {
             if (response.ok) {
                 mensagemDiv.textContent = data.mensagem;
                 mensagemDiv.style.color = 'rgb(0, 204, 0)';
-                // Redireciona ou atualiza a página conforme necessário
             } else {
                 mensagemDiv.textContent = data.mensagem;
                 mensagemDiv.style.color = 'red';

@@ -1,28 +1,24 @@
-let fichaSelecionada = null;
-
-document.addEventListener('DOMContentLoaded', function() {
-    showExercises();
-});
+let urlParams = new URLSearchParams(window.location.search);
+let idFicha = urlParams.get('id_ficha');
+let possoEditar = false;
 
 function capitalizeFirstLetter(string) {
     return string.charAt(0).toUpperCase() + string.slice(1);
 }
 
-async function showExercises() {
-    const fichaSelecionada = JSON.parse(localStorage.getItem('fichaSelecionada'));
-
-    if (fichaSelecionada && fichaSelecionada.id) {
+async function showExercises(fichaSelecionada) {
+    if (fichaSelecionada != null) {
         const campoFicha = document.getElementById('nome-ficha-div');
         campoFicha.innerText = fichaSelecionada.nome;
         campoFicha.innerHTML += ` <i class="bi bi-pencil-square edit-icon"></i>`;
 
         const editIcon = campoFicha.querySelector('.edit-icon');
         editIcon.addEventListener('click', function() {
-            editarNomeFicha(campoFicha, fichaSelecionada.id);
+            editarNomeFicha(campoFicha, fichaSelecionada.id_ficha);
         });
 
         try {
-            const response = await fetch(`/fichas/${fichaSelecionada.id}/exercicios`);
+            const response = await fetch(`/fichas/${fichaSelecionada.id_ficha}/exercicios`);
             if (!response.ok) {
                 throw new Error('Erro ao obter exercícios');
             }
@@ -66,7 +62,7 @@ async function showExercises() {
                         exercicioDelete.innerHTML += `<i class="fa-solid fa-trash"></i>`;
                         exercicioDelete.classList.add("ficha-delete-btn");
                         exercicioDelete.addEventListener('click', async function() {
-                            await deletarExercicio(fichaSelecionada.id, exercicio.id_exercicio, dia);
+                            await deletarExercicio(fichaSelecionada.id_ficha, exercicio.id_exercicio, dia);
                             showExercises(); // Atualiza a lista de exercícios após a exclusão
                         });
 
@@ -81,7 +77,7 @@ async function showExercises() {
 
                         // Adiciona evento de clique para editar o exercício
                         exercicioItem.addEventListener('click', function() {
-                            editarExercicio(exercicioItem, exercicio, fichaSelecionada.id, dia);
+                            editarExercicio(exercicioItem, exercicio, fichaSelecionada.id_ficha, dia);
                         });
                     });
 
@@ -99,7 +95,7 @@ async function showExercises() {
             console.error('Erro ao obter exercícios:', error);
         }
     } else {
-        window.location.href = 'CadastroFicha.html';
+        console.log("pio")
     }
 }
 
@@ -177,11 +173,6 @@ async function salvarNomeFicha(id_ficha, novoNome) {
             throw new Error('Erro ao salvar nome da ficha');
         }
         alert('Nome da ficha salvo com sucesso');
-        // pra atualizar o nome no localStorage
-        const fichaSelecionada = JSON.parse(localStorage.getItem('fichaSelecionada'));
-        fichaSelecionada.nome = novoNome;
-        localStorage.setItem('fichaSelecionada', JSON.stringify(fichaSelecionada));
-
         window.location.reload();
     } catch (error) {
         console.error('Erro:', error);
@@ -189,7 +180,19 @@ async function salvarNomeFicha(id_ficha, novoNome) {
     }
 }
 
-function editarExercicio(exercicioItem, exercicio, id_ficha, dia) {
+async function editarExercicio(exercicioItem, exercicio, id_ficha, dia) {
+
+    let fichaSelecionada = null;
+    try {
+        const response = await fetch(`/fichas/getFicha/${idFicha}`);
+        if(!response.ok){
+            throw new Error("Erro ao buscar ficha.");
+        }
+        fichaSelecionada = await response.json();
+    } catch (error) {
+        console.error("Erro: ", error);
+    }
+
     // Limpa o conteúdo atual
     exercicioItem.innerHTML = '';
 
@@ -245,7 +248,7 @@ function editarExercicio(exercicioItem, exercicio, id_ficha, dia) {
     exercicioSave.addEventListener('click', async function(event) {
         event.stopPropagation();
         await salvarExercicio(id_ficha, exercicio.id_exercicio, dia, exercicioReps.value, exercicioSets.value, exercicioPeso.value, exercicioObsEdit.value);
-        showExercises(); // Atualiza a lista de exercícios após a edição
+        showExercises(fichaSelecionada); // Atualiza a lista de exercícios após a edição
     });
 
     exercicioItem.appendChild(exercicioNome);
@@ -258,12 +261,37 @@ function editarExercicio(exercicioItem, exercicio, id_ficha, dia) {
     exercicioItem.appendChild(exercicioSave);
 }
 
-document.addEventListener('DOMContentLoaded', function() {
-    const addExerciseBtns = document.querySelectorAll(".add-exercicio-btn");
-    addExerciseBtns.forEach(btn => {
-        btn.onclick = function() {
-            localStorage.setItem("selectedDay", this.getAttribute("data-dia"));
-            window.location.href = 'SelecaoExercicio.html';
+document.addEventListener('DOMContentLoaded', async function() {
+    const usuarioLogado = JSON.parse(localStorage.getItem('usuarioLogado'));
+    let fichaSelecionada = null;
+    try {
+        const response = await fetch(`/fichas/getFicha/${idFicha}`);
+        if(!response.ok){
+            throw new Error("Erro ao buscar ficha.");
         }
-    });
+        fichaSelecionada = await response.json();
+    } catch (error) {
+        console.error("Erro: ", error);
+    }
+    if(!(fichaSelecionada.id_usuario == usuarioLogado.id || fichaSelecionada.id_criador == usuarioLogado.id)){
+        window.location.href = "Home.html";
+    }
+    if(fichaSelecionada.id_criador == usuarioLogado.id){
+        possoEditar = true;
+    }
+    if(possoEditar){
+        const addExerciseBtns = document.querySelectorAll(".add-exercicio-btn");
+        addExerciseBtns.forEach(btn => {
+            btn.onclick = function() {
+                localStorage.setItem("selectedDay", this.getAttribute("data-dia"));
+                window.location.href = `SelecaoExercicio.html?id_ficha=${idFicha}`;
+            }
+        });
+    } else {
+        const addExerciseBtns = document.querySelectorAll(".add-exercicio-btn");
+        addExerciseBtns.forEach((btn) => {
+            btn.style.display = "none";
+        });
+    }
+    await showExercises(fichaSelecionada);
 });

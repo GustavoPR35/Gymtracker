@@ -19,19 +19,20 @@ public class ProfissionalDAO extends DAO{
     }
     public int insert(Profissional profissional) {
 		int generatedId = -1;
-        String sql = "INSERT INTO Profissionais (isNutricionista, crn) VALUES (?, ?)";
-
+        String sql = "INSERT INTO Profissionais (id, isPersonal, isNutricionista, crn) VALUES (?, ?, ?, ?)";
         try (PreparedStatement pst = conexao.prepareStatement(sql,  PreparedStatement.RETURN_GENERATED_KEYS)) {
             // Definindo os valores dos parâmetros
-            pst.setBoolean(1, profissional.getIsNutricionista());
-            pst.setString(2, profissional.getCrn());
+            pst.setInt(1, profissional.getId());
+            pst.setBoolean(2, profissional.getIsPersonal());
+            pst.setBoolean(3, profissional.getIsNutricionista());
+            pst.setString(4, profissional.getCrn());
 
             // Executando a inserção
             int rowsAffected = pst.executeUpdate();
             if (rowsAffected > 0) {
                 try (ResultSet generatedKeys = pst.getGeneratedKeys()) {
                     if (generatedKeys.next()) {
-                        generatedId = generatedKeys.getInt(1); // Obtém o ID gerado
+                        generatedId = profissional.getId(); // Obtém o ID gerado
                         return generatedId;
                     }
                 }
@@ -43,7 +44,7 @@ public class ProfissionalDAO extends DAO{
 	}
     public Profissional get(int id) {
         Profissional profissional = null;
-        String sqlUsuario = "SELECT * FROM usuarios WHERE id = ?";
+        String sqlUsuario = "SELECT * FROM Usuario WHERE id_usuario = ?";
         String sqlProfissional = "SELECT * FROM Profissionais WHERE id = ?";
     
         try {
@@ -60,9 +61,14 @@ public class ProfissionalDAO extends DAO{
     
                 if (rsProfissional.next()) {
                     profissional = new Profissional(
-                        rsUsuario.getInt("id"),
+                        rsUsuario.getInt("id_usuario"),
                         rsUsuario.getString("nome"),
                         rsUsuario.getString("email"),
+                        rsUsuario.getDate("data_nascimento"),
+                        rsUsuario.getDouble("altura"),
+                        rsUsuario.getDouble("peso"),
+                        rsUsuario.getString("foto_perfil"),
+                        rsProfissional.getBoolean("isPersonal"),
                         rsProfissional.getBoolean("isNutricionista"),
                         rsProfissional.getString("crn")
                     );
@@ -75,13 +81,14 @@ public class ProfissionalDAO extends DAO{
 	}
 	public boolean update(Profissional profissional) {
 	    boolean status = false;
-	    String sql = "UPDATE Profissionais SET isNutricionista = ?, crn = ? WHERE id = ?";
+	    String sql = "UPDATE Profissionais SET isPersonal = ?, isNutricionista = ?, crn = ? WHERE id = ?";
 
 	    try (PreparedStatement pst = conexao.prepareStatement(sql)) {
 	        // Definindo os valores dos parâmetros
-	        pst.setBoolean(1, profissional.getIsNutricionista());
-	        pst.setString(2, profissional.getCrn());
-	        pst.setInt(3, profissional.getId());
+	        pst.setBoolean(1, profissional.getIsPersonal());
+            pst.setBoolean(2, profissional.getIsNutricionista());
+	        pst.setString(3, profissional.getCrn());
+	        pst.setInt(4, profissional.getId());
 	        // Executando a atualização
 	        int rowsAffected = pst.executeUpdate();
 	        status = (rowsAffected > 0); // Se pelo menos uma linha foi afetada, a atualização foi bem-sucedida
@@ -112,7 +119,8 @@ public class ProfissionalDAO extends DAO{
 			ResultSet rs = pst.executeQuery();
 			while(rs.next()) {
 				Profissional p = new Profissional(
-						rs.getInt("id"), 
+						rs.getInt("id"),
+                        rs.getBoolean("isPersonal"),
 						rs.getBoolean("isNutricionista"), 
 						rs.getString("crn")
 						);

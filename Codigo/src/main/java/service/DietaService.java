@@ -24,8 +24,8 @@ public class DietaService {
         try {
             String nome = request.queryParams("nome");
             int idUsuario = Integer.parseInt(request.queryParams("id_usuario"));
-
-            Dieta novaDieta = new Dieta(nome, idUsuario, 0, 0.0, 0.0, 0.0);
+            int idCriador = Integer.parseInt(request.queryParams("id_criador"));
+            Dieta novaDieta = new Dieta(nome, idUsuario, 0, 0.0, 0.0, 0.0, idCriador);
             int idGerado = dietaDAO.insert(novaDieta);
 
             if (idGerado != -1) {
@@ -44,10 +44,9 @@ public class DietaService {
         }
     }
     public Object getDietaById(Request request, Response response) {
-    	
         try {
-        	int id = Integer.parseInt(request.params(":id"));
-            Dieta dieta = dietaDAO.get(id);
+        	int id_dieta = Integer.parseInt(request.params(":id_dieta"));
+            Dieta dieta = dietaDAO.get(id_dieta);
             if (dieta != null) {
                 response.status(200);
                 return new Gson().toJson(dieta); // Certifique-se de ter a biblioteca Gson
@@ -57,6 +56,23 @@ public class DietaService {
             }
         } catch (Exception e) {
             response.status(500); // Internal Server Error
+            return "{ \"mensagem\": \"Erro ao buscar dieta: " + e.getMessage() + "\" }";
+        }
+    }
+    public Object getDietaByCriador(Request request, Response response) {
+        try {
+        	int id_criador = Integer.parseInt(request.params(":id_criador"));
+            int id_usuario = Integer.parseInt(request.queryParams("idUsuario"));
+            Dieta dieta = dietaDAO.getByCreatorId(id_criador, id_usuario);
+            if (dieta != null) {
+                response.status(200);
+                return new Gson().toJson(dieta);
+            } else {
+                response.status(404);
+                return "{ \"mensagem\": \"Dieta não encontrada\" }";
+            }
+        } catch (Exception e) {
+            response.status(500);
             return "{ \"mensagem\": \"Erro ao buscar dieta: " + e.getMessage() + "\" }";
         }
     }

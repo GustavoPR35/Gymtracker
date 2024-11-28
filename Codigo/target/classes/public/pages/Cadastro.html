@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cadastro - Gymtracker</title>
     <link rel="stylesheet" href="../assets/css/cadastro.css">
+    <script src="../assets/js/Cadastro.js"></script>
     <link rel="icon" type="image/x-icon" href="../assets/images/Logo.ico">
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap');
@@ -15,7 +16,7 @@
         <div class="caixa-logo"></div>
         <div id="subcontainer-cadastro">
             <h2>Cadastro</h2>
-            <form action="/usuario/cadastro" method="POST" id="form-cadastro">
+            <form action="/usuario/cadastro" method="POST" id="form-cadastro" onsubmit="cadastrarUsuario(event)">
                 <div class="campo-cadastro">
                     <label for="nome-cadastro">Nome:</label><br>
                     <input type="text" id="nome-cadastro" name="nome" required><br>
@@ -27,6 +28,18 @@
                 <div class="campo-cadastro">
                     <label for="senha-cadastro">Senha:</label><br>
                     <input type="password" id="senha-cadastro" name="senha" required><br>
+                </div>
+                <div class="campo-cadastro">
+                    <label for="altura-cadastro">Altura (m):</label><br>
+                    <input type="text" id="altura-cadastro" name="altura" required oninput="formatarEntrada(this)"><br>
+                </div>
+                <div class="campo-cadastro">
+                    <label for="peso-cadastro">Peso (kg):</label><br>
+                    <input type="text" id="peso-cadastro" name="peso" required oninput="formatarEntrada(this)"><br>
+                </div>
+                <div class="campo-cadastro">
+                    <label for="data-nascimento-cadastro">Data de Nascimento:</label><br>
+                    <input type="date" id="data-nascimento-cadastro" name="dataNascimento" required/><br>
                 </div>
                 <div class="campo-cadastro btn-cadastro">
                     <input type="submit" value="Cadastrar" id="btn-cadastrar">

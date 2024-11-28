@@ -69,6 +69,21 @@ function capitalizeFirstLetter(string) {
     return string.charAt(0).toUpperCase() + string.slice(1);
 }
 
+async function isProfissional(userId){
+    try {
+        const response = await fetch(`/profissional/${userId}`)
+        if(response.ok){
+            return true
+        } else if (response.status == 500){
+            return false;
+        }
+        return false;
+    } catch (error) {
+        console.error("Erro: ", error);
+        return false;
+    }
+}
+
 async function displayWorkouts() {
     let fichaSelecionada = JSON.parse(localStorage.getItem('fichaSelecionada'));
     let nomeFicha = fichaSelecionada.nome;
@@ -243,10 +258,14 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 });
 
-document.addEventListener('DOMContentLoaded', function() {
+document.addEventListener('DOMContentLoaded', async function() {
     // Verifica se os dados do perfil estão armazenados no localStorage
     const perfil = JSON.parse(localStorage.getItem('usuarioLogado'));
-
+    const onlyProfissional = document.getElementById('onlyProfissional');
+    onlyProfissional.style.display = 'none';
+    if(await isProfissional(perfil.id)){
+        onlyProfissional.style.display = 'list-item';
+    }
     if (perfil) {
         //const idade = calcularIdade(new Date(perfil.dataNascimento));
         const imc = calcularIMC(perfil.peso, perfil.altura);

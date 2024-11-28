@@ -1,14 +1,18 @@
 package model;
 
-public class Servicos {
+public class Anuncios {
     private int id;
     private int profissionalId;
     private String tipoServico;
     private String descricao;
     private double preco;
     private boolean isAtivo;
-    public Servicos(int id, int profissionalId, String tipoServico, String descricao, double preco, boolean isAtivo){
+    public Anuncios(int id, int profissionalId, String tipoServico, String descricao, double preco, boolean isAtivo){
         this.id = id; this.profissionalId = profissionalId; this.tipoServico = tipoServico; this.descricao = descricao; this.preco = preco;
+        this.isAtivo = isAtivo;
+    }
+    public Anuncios(int profissionalId, String tipoServico, String descricao, double preco, boolean isAtivo){
+        this.profissionalId = profissionalId; this.tipoServico = tipoServico; this.descricao = descricao; this.preco = preco;
         this.isAtivo = isAtivo;
     }
     public void setId(int id){

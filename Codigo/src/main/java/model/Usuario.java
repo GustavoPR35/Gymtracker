@@ -52,6 +52,15 @@ public class Usuario {
 		this.dataNascimento = new Date(System.currentTimeMillis());
 		this.foto_perfil = "https://i.ibb.co/kK77dWF/user.png";
 	}
+
+	public Usuario(String nome, String email, String senha, double altura, double peso, Date dataNascimento) {
+		this.nome = nome;
+		this.email = email;
+		setSenha(senha);
+		this.altura = altura;
+		this.peso = peso;
+		this.dataNascimento = dataNascimento;
+	}
 	
 	public Usuario(int id, String nome, String email, String senha, Date dataNascimento, double altura, double peso) {
 		this.id = id;
@@ -104,7 +113,11 @@ public class Usuario {
 		this.foto_perfil = foto_perfil;
 	}
 
-	/*
+	public Usuario(int id, String nome, String email, Date data_nascimento, double altura, double peso, String foto_perfil) {
+        this.id = id; this.nome = nome; this.email = email; this.dataNascimento = data_nascimento; this.altura = altura; this.peso = peso; this.foto_perfil = foto_perfil;
+    }
+
+    /*
 	 * Getters e Setters
 	 */
 	public int getId() {
