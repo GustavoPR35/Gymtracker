@@ -38,6 +38,20 @@ async function carregarDieta() {
             document.getElementById('carbs-value').innerText = carboTotal + " g";
             document.getElementById('proteins-value').innerText = proteinaTotal + " g";
             document.getElementById('fats-value').innerText = gorduraTotal + " g";
+
+            /* CALCULO PRAS BARRA DE PORTENCAGEM */
+            let porcentagemCarbo = ((carboTotal * 4) / caloriasTotal) * 100;
+            let porcentagemProteina = ((proteinaTotal * 4) / caloriasTotal) * 100;
+            let porcentagemGordura = ((gorduraTotal * 9) / caloriasTotal) * 100;
+
+            document.getElementById('porcentagemCarb').style.width = porcentagemCarbo + "%";
+            document.getElementById('visualPorcentagemCarb').innerText = porcentagemCarbo + "%";
+
+            document.getElementById('porcentagemProteina').style.width = porcentagemProteina + "%";
+            document.getElementById('visualPorcentagemProteina').innerText =  porcentagemProteina + "%";
+
+            document.getElementById('porcentagemGordura').style.width = porcentagemGordura + "%";
+            document.getElementById('visualPorcentagemGordura').innerText =  porcentagemGordura + "%";
         } else {
             console.error('Erro ao carregar dieta:', response.statusText);
         }
@@ -187,6 +201,21 @@ async function atualizarMacros(idDieta) {
             document.getElementById('carbs-value').innerText = carboTotal + " g";
             document.getElementById('proteins-value').innerText = proteinaTotal + " g";
             document.getElementById('fats-value').innerText = gorduraTotal + " g";
+
+            /* CALCULO PRAS BARRA DE PORTENCAGEM */
+            let porcentagemCarbo = ((carboTotal * 4) / caloriasTotal) * 100;
+            let porcentagemProteina = ((proteinaTotal * 4) / caloriasTotal) * 100;
+            let porcentagemGordura = ((gorduraTotal * 9) / caloriasTotal) * 100;
+
+            document.getElementById('porcentagemCarb').style.width = porcentagemCarbo + "%";
+            document.getElementById('visualPorcentagemCarb').innerText =  porcentagemCarbo + "%";
+
+            document.getElementById('porcentagemProteina').style.width = porcentagemProteina + "%";
+            document.getElementById('visualPorcentagemProteina').innerText =  porcentagemProteina + "%";
+
+            document.getElementById('porcentagemGordura').style.width = porcentagemGordura + "%";
+            document.getElementById('visualPorcentagemGordura').innerText =  porcentagemGordura + "%";
+
         } else {
             console.error('Erro ao atualizar os macros');
         }
@@ -261,10 +290,10 @@ window.onclick = function(event) {
 document.addEventListener('DOMContentLoaded', () => {
     let usuarioLogado = JSON.parse(localStorage.getItem('usuarioLogado'));
     let idDieta = getDietaId();
-    if (!usuarioLogado) {
-        window.location.href = "Login.html";
-        return;
-    }
+    //if (!usuarioLogado) {
+    //    window.location.href = "Login.html";
+    //    return;
+    //}
     fetch(`/dieta/verify?id_usuario=${usuarioLogado.id}&id_dieta=${idDieta}`, {
         method: 'GET'
     }).then(response => {
