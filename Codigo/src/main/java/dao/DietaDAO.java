@@ -104,6 +104,33 @@ public class DietaDAO extends DAO {
 		}
 		return dieta;
 	}
+	public Dieta getByCreatorId(int id_criador, int id_usuario) {
+		Dieta dieta = null;
+		String sql = "SELECT * FROM dieta WHERE id_criador = ? AND id_usuario = ?";
+		
+		try (PreparedStatement pst = conexao.prepareStatement(sql)) {
+			pst.setInt(1, id_criador);
+			pst.setInt(2, id_usuario);
+			
+			ResultSet rs = pst.executeQuery();
+			
+			if (rs.next()) {
+				dieta = new Dieta(
+						rs.getInt("id"),
+						rs.getInt("id_criador"),
+						rs.getString("nome"),
+						rs.getInt("id_usuario"),
+						rs.getInt("calorias_total"),
+						rs.getDouble("carbo_total"),
+						rs.getDouble("proteina_total"),
+						rs.getDouble("gordura_total")
+						);
+			}
+		} catch (SQLException e) {
+			System.err.println("Erro ao procurar alimento: " + e.getMessage()); 
+		}
+		return dieta;
+	}
 	public List<Dieta> getDietasByUsuario(int id_usuario) {
 		List<Dieta> dietas = new ArrayList<>();
 		String sql = "SELECT * FROM dieta WHERE id_usuario = ?";

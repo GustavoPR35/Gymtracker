@@ -117,7 +117,6 @@ document.addEventListener('DOMContentLoaded', function() {
             if (response.ok) {
                 mensagemDiv.textContent = data.mensagem;
                 mensagemDiv.style.color = 'rgb(0, 204, 0)';
-                // Redireciona ou atualiza a página conforme necessário
             } else {
                 mensagemDiv.textContent = data.mensagem;
                 mensagemDiv.style.color = 'red';

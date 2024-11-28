@@ -56,7 +56,6 @@ public class FichasService {
         try {
             int id_usuario = Integer.parseInt(request.params(":id_usuario"));
             List<Fichas> fichas = fichasDAO.getAllById(id_usuario);
-
             response.status(200); // 200 OK
             return gson.toJson(fichas);
         } catch (NumberFormatException e) {
@@ -65,14 +64,15 @@ public class FichasService {
         }
     }
 
-    public Object obterFichaPorId(Request request, Response response) {
+    public Object obterFichaPorIdCriador(Request request, Response response) {
         try {
-            int id = Integer.parseInt(request.params(":id_ficha"));
-            Fichas ficha = fichasDAO.get(id);
+            int id_criador = Integer.parseInt(request.params(":id_criador"));
+            int id_usuario = Integer.parseInt(request.queryParams("idUsuario"));
+            Fichas ficha = fichasDAO.getByCreatorId(id_criador, id_usuario);
 
             if (ficha != null) {
                 response.status(200); // OK
-                return ficha;
+                return gson.toJson(ficha);
             }
             else {
                 response.status(500);

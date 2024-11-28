@@ -44,6 +44,8 @@ public class Aplicacao {
 
 		post("/fichas", (request, response) -> fichasService.add(request, response));	
 
+		get("/fichas/profissional/:id_criador", (request, response) -> fichasService.obterFichaPorIdCriador(request, response));
+
 		get("/fichas/:id_usuario", (request, response) -> fichasService.obterFichasPorIdUsuario(request, response));
 
 		get("/fichas/:id/exercicios", (request, response) -> ficha_exerciciosService.obterExerciciosPorFichaId(request, response));
@@ -77,6 +79,8 @@ public class Aplicacao {
 		get("/dieta/listar", (request, response) -> dietaService.getDietasPorUsuario(request, response));
 
 		delete("/dieta/:id", (request, response) -> dietaService.deletarDieta(request, response));
+
+		get("/dieta/profissional/:id_criador", (request, response) -> dietaService.getDietaByCriador(request, response));
 
 		get("/dieta/:id", (request, response) -> dietaService.getDietaById(request, response));		
 		

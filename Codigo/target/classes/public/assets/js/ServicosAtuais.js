@@ -1,3 +1,5 @@
+const usuarioLogado = JSON.parse(localStorage.getItem('usuarioLogado'));
+
 async function isProfissional(userId){
     try {
         const response = await fetch(`/profissional/${userId}`)
@@ -11,6 +13,69 @@ async function isProfissional(userId){
         console.error("Erro: ", error);
         return false;
     }
+}
+
+async function verificarFicha(idUsuario) {
+    try {
+        const response = await fetch(`/fichas/profissional/${usuarioLogado.id}?idUsuario=${idUsuario}`);
+        if (!response.ok) throw new Error("Erro ao verificar ficha.");
+        const ficha = await response.json();
+        return true; 
+    } catch (error) {
+        console.error("Erro ao verificar ficha:", error);
+        return false;
+    }
+}
+
+async function verificarDieta(idUsuario) {
+    try {
+        const response = await fetch(`/dieta/profissional/${usuarioLogado.id}?idUsuario=${idUsuario}`);
+        if (!response.ok) throw new Error("Erro ao verificar dieta.");
+        const dieta = await response.json();
+        return dieta.length > 0;
+    } catch (error) {
+        console.error("Erro ao verificar dieta:", error);
+        return false;
+    }
+}
+
+async function criarFichaTreino(idUsuario, nomeUsuario){
+    const modal = document.getElementById('criar-ficha');
+    let labelNomeFicha = document.getElementById('workout-name');
+    labelNomeFicha.value = "";
+    let formFicha = document.getElementById('workout-form');
+    const spanNome = document.getElementById('nomeUsuarioFicha');
+    spanNome.innerHTML = nomeUsuario;
+    const closeModal = document.getElementById('fechar-criacao-ficha');
+    modal.style.display = 'flex';
+    window.onclick = function(event) {
+        if (event.target === modal) {
+            modal.style.display = 'none';
+        }
+    };
+    closeModal.onclick = function() {
+        modal.style.display = 'none';
+    };
+    formFicha.addEventListener('submit', async function(event) {
+        event.preventDefault();
+        const formData = new FormData(this);
+        formData.append("idUsuario", idUsuario);
+        formData.append("idCriador", usuarioLogado.id);
+        try {
+            const response = await fetch('/fichas', {
+                method: 'POST',
+                body: new URLSearchParams(formData)
+            });
+            if (response.ok) {
+                alert("Ficha criada com sucesso.");
+            } else {
+                alert("Erro ao criar ficha.");
+            }
+            modal.style.display = "none";
+        } catch (error) {
+            console.error('Erro:', error);
+        }
+    });
 }
 
 async function getAnuncio(idAnuncio) {
@@ -78,16 +143,19 @@ async function carregarContratos(profissionalId) {
             `;
         
             if (anuncio.tipoServico === "treino" || anuncio.tipoServico === "ambos") {
+                let fichaExiste = await verificarFicha(contrato.idUsuario);
+                console.log(fichaExiste);
                 const botaoTreino = document.createElement("button");
-                botaoTreino.textContent = "Criar Ficha de Treino";
-                botaoTreino.onclick = () => criarFichaTreino(contrato.idUsuario);
+                botaoTreino.textContent = fichaExiste ? "Editar Ficha de Treino" : "Criar Ficha de Treino";
+                botaoTreino.onclick = () => fichaExiste ? editarFichaTreino(contrato.idUsuario, usuario.nome) : criarFichaTreino(contrato.idUsuario, usuario.nome);
                 card.appendChild(botaoTreino);
             }
         
             if (anuncio.tipoServico === "dieta" || anuncio.tipoServico === "ambos") {
+                let dietaExiste = await verificarDieta(contrato.idUsuario);
                 const botaoDieta = document.createElement("button");
-                botaoDieta.textContent = "Criar Dieta";
-                botaoDieta.onclick = () => criarDieta(contrato.idUsuario);
+                botaoDieta.textContent = dietaExiste ? "Editar Dieta" : "Criar Dieta";
+                botaoDieta.onclick = () => dietaExiste ? editarDieta(contrato.idUsuario) : criarDieta(contrato.idUsuario);
                 card.appendChild(botaoDieta);
             }
         

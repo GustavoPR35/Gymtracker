@@ -70,6 +70,31 @@ public class FichasDAO extends DAO{
         return ficha;
     }
 
+    public Fichas getByCreatorId(int id_criador, int id_usuario) {
+        Fichas ficha = null;
+        String sql = "SELECT * FROM fichas WHERE id_criador = ? AND id_usuario = ?";
+        
+        try (PreparedStatement pst = conexao.prepareStatement(sql)) {
+            pst.setInt(1, id_criador);
+            pst.setInt(2, id_usuario);
+            
+            ResultSet rs = pst.executeQuery();
+            
+            if (rs.next()) {
+                ficha = new Fichas(
+                    rs.getInt("id_usuario"),
+                    rs.getInt("id_criador"), 
+                    rs.getInt("id_ficha"), 
+                    rs.getString("nome")
+                    );
+            }
+        } catch (SQLException e) {
+            System.err.println("Erro ao buscar ficha: " + e.getMessage());
+        }
+        
+        return ficha;
+    }
+
     public List<Fichas> getAllById(int id) {
         List<Fichas> fichas = new ArrayList<>();
         String sql = "SELECT * FROM fichas WHERE id_usuario = ?";
