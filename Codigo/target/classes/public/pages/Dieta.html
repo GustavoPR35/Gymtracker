@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dieta - Gymtracker</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css">
-    <link rel="stylesheet" href="../assets/css/Dieta.css">
+    <link rel="stylesheet" href="../assets/css/Dieta.css"> <!-- voltar pro padrao dps -->
     <link rel="icon" type="image/x-icon" href="../assets/images/Logo.ico">
-    <script src="../assets/js/Dieta.js"></script>
+    <script src="../assets/js/Dieta.js"></script> <!-- voltar pro padrao dps -->
     <script src="https://kit.fontawesome.com/fd3c424b96.js" crossorigin="anonymous"></script>
 </head>
 <body>
@@ -50,20 +50,43 @@
                 <div class="nutri" id="carbs">
                     <p>Carboidratos <i class="bi bi-pencil-square edit-icon"></i></p>
                     <span id="carbs-value">xx g</span>
+
+                    <div class="caixaPorcentagem">
+                        <div class="fundoPorcentagem">
+                            <div id="porcentagemCarb"></div>
+                        </div>
+                        <div id="visualPorcentagemCarb"></div>  
+                    </div>
+                    
                     <input type="number" class="edit-input" id="carbs-input" style="display: none;">
                     <button class="save-button" id="carbs-save" style="display: none;">Salvar</button>
                 </div>
-                <div class="divisao-nutri"></div> <!-- Divisão visual no css -->
+                
                 <div class="nutri" id="proteins">
                     <p>Proteínas <i class="bi bi-pencil-square edit-icon"></i></p>
                     <span id="proteins-value">xx g</span>
+
+                    <div class="caixaPorcentagem">
+                        <div class="fundoPorcentagem">
+                            <div id="porcentagemProteina"></div>
+                        </div>
+                        <div id="visualPorcentagemProteina"></div>
+                    </div>
+
                     <input type="number" class="edit-input" id="proteins-input" style="display: none;">
                     <button class="save-button" id="proteins-save" style="display: none;">Salvar</button>
                 </div>
-                <div class="divisao-nutri"></div>
+                
                 <div class="nutri" id="fats">
                     <p>Gorduras <i class="bi bi-pencil-square edit-icon"></i></p>
                     <span id="fats-value">xx g</span>
+
+                    <div class="caixaPorcentagem">
+                        <div class="fundoPorcentagem">
+                            <div id="porcentagemGordura"></div>
+                        </div>
+                        <div id="visualPorcentagemGordura"></div>
+                    </div>
                     <input type="number" class="edit-input" id="fats-input" style="display: none;">
                     <button class="save-button" id="fats-save" style="display: none;">Salvar</button>
                 </div>

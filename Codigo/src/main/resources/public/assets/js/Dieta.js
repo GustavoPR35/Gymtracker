@@ -290,10 +290,10 @@ window.onclick = function(event) {
 document.addEventListener('DOMContentLoaded', () => {
     let usuarioLogado = JSON.parse(localStorage.getItem('usuarioLogado'));
     let idDieta = getDietaId();
-    //if (!usuarioLogado) {
-    //    window.location.href = "Login.html";
-    //    return;
-    //}
+    if (!usuarioLogado) {
+        window.location.href = "Login.html";
+        return;
+    }
     fetch(`/dieta/verify?id_usuario=${usuarioLogado.id}&id_dieta=${idDieta}`, {
         method: 'GET'
     }).then(response => {

@@ -68,26 +68,36 @@ CREATE TABLE dietas_alimentos (
     quantidade DOUBLE PRECISION NOT NULL
 );
 
-CREATE TABLE profissional (
-    id_profissional SERIAL PRIMARY KEY,
-    id_usuario INT,
-    id_criador INT,
-    nome VARCHAR(255),
-    email VARCHAR(255),
-    isNutricionista BOOLEAN,
-    crn VARCHAR(255),
-    FOREIGN KEY (id_usuario) REFERENCES usuario(id_usuario),
-    FOREIGN KEY (id_criador) REFERENCES usuario(id_usuario)
+CREATE TABLE Profissionais (
+    id INT PRIMARY KEY,
+    isPersonal BOOLEAN NOT NULL,
+    isNutricionista BOOLEAN NOT NULL,
+    crn VARCHAR(20),
+    FOREIGN KEY (id) REFERENCES Usuario(id_usuario)
 );
 
-CREATE TABLE servico (
-    id_servico SERIAL PRIMARY KEY,
-    id_profissional INT,
-    tipo VARCHAR(255),
-    descricao VARCHAR(255),
-    isAtivo BOOLEAN,
-    preco DOUBLE,
-    FOREIGN KEY (id_profissional) REFERENCES servico(id_profissional)
+CREATE TABLE Anuncios (
+    id SERIAL PRIMARY KEY,
+    profissionalId INT NOT NULL,
+    tipoServico VARCHAR(50) NOT NULL,
+    descricao TEXT,
+    preco DECIMAL(10, 2) NOT NULL,
+    isAtivo BOOLEAN DEFAULT TRUE,
+    FOREIGN KEY (profissionalId)
+ REFERENCES Profissionais(id)
+);
+
+CREATE TABLE Contrato (
+    id SERIAL PRIMARY KEY,
+    idProfissional INT NOT NULL,
+    idUsuario INT NOT NULL,
+    idAnuncio INT NOT NULL,
+    dataInicio TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    dataFim TIMESTAMP NOT NULL,
+    status BOOLEAN DEFAULT true,
+    FOREIGN KEY (idProfissional) REFERENCES Profissionais(id),
+    FOREIGN KEY (idUsuario) REFERENCES Usuario(id_usuario),
+    FOREIGN KEY (idAnuncio) REFERENCES Anuncios(id)
 );
 
 /* ANTIGO
