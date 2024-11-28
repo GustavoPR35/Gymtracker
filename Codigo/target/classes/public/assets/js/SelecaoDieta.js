@@ -1,3 +1,18 @@
+async function isProfissional(userId){
+    try {
+        const response = await fetch(`/profissional/${userId}`)
+        if(response.ok){
+            return true
+        } else if (response.status == 500){
+            return false;
+        }
+        return false;
+    } catch (error) {
+        console.error("Erro: ", error);
+        return false;
+    }
+}
+
 // Função para habilitar/desabilitar o botão com base no input do nome da dieta
 function toggleButtonState() {
     const nomeDietaInput = document.getElementById('tst-nome-dieta');
@@ -103,11 +118,17 @@ function preencherListaDietas(dietas) {
 }
 
 // Adicionar listeners ao carregar a página
-document.addEventListener('DOMContentLoaded', function() {
+document.addEventListener('DOMContentLoaded', async function() {
+    const usuarioLogado = JSON.parse(localStorage.getItem('usuarioLogado'));
     const modal = document.getElementById('container-criar-dieta');
     const openModalBtn = document.getElementById('btn-abrir-criacao');
     const closeModal = document.getElementById('fechar-criacao');
     const visualizarDietaBtn = document.getElementById('btn-visualizar-dieta');
+    const onlyProfissional = document.getElementById('onlyProfissional');
+    onlyProfissional.style.display = 'none';
+    if(await isProfissional(usuarioLogado.id)){
+        onlyProfissional.style.display = 'list-item';
+    }
     
     // Abrir o modal
     openModalBtn.onclick = function() {
