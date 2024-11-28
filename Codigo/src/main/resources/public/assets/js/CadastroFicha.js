@@ -126,16 +126,8 @@ document.addEventListener('DOMContentLoaded', async function() {
                 method: 'POST',
                 body: new URLSearchParams(formData)
             });
-
-            const data = await response.json();
-            const mensagemDiv = document.getElementById('mensagemDiv');
-
             if (response.ok) {
-                mensagemDiv.textContent = data.mensagem;
-                mensagemDiv.style.color = 'rgb(0, 204, 0)';
-            } else {
-                mensagemDiv.textContent = data.mensagem;
-                mensagemDiv.style.color = 'red';
+                displayFichas();
             }
         } catch (error) {
             console.error('Erro:', error);
