@@ -21,10 +21,9 @@ async function carregarAnuncios(){
         } else {
             const result = await response.text();
             console.error('Erro na resposta:', result);
-            alert('Erro ao buscar anuncios.');
         }
     } catch (error) {
-        alert('Erro ao buscar anuncios: ' + error.message);
+        console.error('Erro ao buscar anuncios: ' + error.message);
     }
 }
 

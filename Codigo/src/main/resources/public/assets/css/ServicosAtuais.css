@@ -156,7 +156,7 @@ div.container-nav {
 
 /* Container Criar Ficha */
 
-#criar-ficha {
+#criar-ficha, #criar-dieta {
     display: none;
     flex-direction: column;
     position: fixed;
@@ -188,24 +188,24 @@ div.container-nav {
     transform: translate(-50%, -50%);
 }
 
-#fechar-criacao-ficha {
+#fechar-criacao-ficha, #fechar-criacao-dieta {
     cursor: pointer;
 }
 
-#workout-form {
+#workout-form, #dieta-form {
     display: flex;
     flex-direction: column;
 }
 
-#workout-form h2{
+#workout-form h2, #dieta-form h2{
     margin-bottom: 10px;
 }
 
-#workout-form label {
+#workout-form label, #dieta-form label {
     margin-bottom: 10px;
 }
 
-#workout-form input {
+#workout-form input, #dieta-form input {
     border-color: #ff6600;
     border-style: solid;
     border-radius: 5px;
@@ -215,7 +215,7 @@ div.container-nav {
     padding: 10px;
 }
 
-#workout-form button {
+#workout-form button, #dieta-form button {
     transition: 0.3s ease-in-out;
     box-sizing: border-box;
     margin-top: 15px;
@@ -229,7 +229,7 @@ div.container-nav {
     cursor: pointer;
 }
 
-#workout-form button:hover {
+#workout-form button:hover, #dieta-form button:hover {
     background-color: #ce5200;
     border-color: #ce5200;
 }

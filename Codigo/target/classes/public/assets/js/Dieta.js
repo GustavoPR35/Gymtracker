@@ -1,9 +1,12 @@
 let alimentosOriginais = [];
+let possoEditar = false;
+
 // Função para pegar o ID da dieta da URL
 function getDietaId() {
     const urlParams = new URLSearchParams(window.location.search);
     return urlParams.get('id');
 }
+
 function adicionarAlimento(idAlimento, quantidade) {
     const idDieta = getDietaId(); // Supondo que você armazena o ID da dieta no localStorage
     console.log(`id dieta: ${parseInt(idDieta)}, id alimento: ${parseInt(idAlimento)} qtd: ${parseFloat(quantidade)}`);
@@ -128,19 +131,32 @@ async function listarAlimentosDaDieta() {
 }
 function exibirAlimentosDaDieta(alimentos) {
     const listaAlimentos = document.getElementById("lista-alimentos-dieta");
-    listaAlimentos.innerHTML = ""; // Limpa a lista atual antes de exibir os novos alimentos
-    alimentos.forEach(alimento => {
-        // Cria um item de lista para cada alimento
-        const itemAlimento = document.createElement("li");
-        // Exibe o nome do alimento e a quantidade
-        itemAlimento.innerHTML = `
-            <div id="alimento-item"><div id="nome-do-alimento">${alimento.nome}</div><div id="quantidade-do-alimento">
-            Quantidade: <input type="number" value="${alimento.quantidade}" min="1" data-id="${alimento.id}" onchange="atualizarQuantidade(this)">gramas</div>
-            <div id="icon-excluir-alimento"><i class="fa-solid fa-trash" onclick="removerAlimentoDaDieta(${alimento.id})"></i></div></div>
-        `;
-        // Adiciona o item à lista de alimentos
-        listaAlimentos.appendChild(itemAlimento);
-    });
+    if(alimentos.length > 0){
+        listaAlimentos.innerHTML = "";
+        alimentos.forEach(alimento => {
+            // Cria um item de lista para cada alimento
+            const itemAlimento = document.createElement("li");
+            const quantidadeHTML = possoEditar
+            ? `<input type="number" value="${alimento.quantidade}" min="1" data-id="${alimento.id}" onchange="atualizarQuantidade(this)"> gramas`
+            : `${alimento.quantidade} gramas`;
+            // Exibe o nome do alimento e a quantidade
+            itemAlimento.innerHTML = `
+                <div id="alimento-item">
+                    <div id="nome-do-alimento">${alimento.nome}</div>
+                    <div id="quantidade-do-alimento">
+                        Quantidade: ${quantidadeHTML}
+                    </div>
+                    ${possoEditar ? `
+                    <div id="icon-excluir-alimento">
+                        <i class="fa-solid fa-trash" onclick="removerAlimentoDaDieta(${alimento.id})"></i>
+                    </div>` : ""}
+                </div>
+            `;
+            listaAlimentos.appendChild(itemAlimento);
+        });
+    } else {
+        listaAlimentos.innerHTML = "Nenhum alimento adicionado na dieta.";
+    }
 }
 function atualizarQuantidade(element) {
     const idAlimento = element.getAttribute("data-id");
@@ -252,32 +268,46 @@ function removerDieta(){
         console.error("Erro: ", error);
     })
 }
-  // Fecha o modal ao clicar fora dele
+
 window.onclick = function(event) {
     if (event.target == document.getElementById("modal-alimentos")) {
         fecharModal();
     }
 }
-document.addEventListener('DOMContentLoaded', () => {
+
+document.addEventListener('DOMContentLoaded', async function () {
     let usuarioLogado = JSON.parse(localStorage.getItem('usuarioLogado'));
     let idDieta = getDietaId();
+    let dietaSelecionada = null;
+    let scanBtn = document.getElementById("scan-label");
+    let addAlimento = document.getElementById("add-alimento");
+    let removerBtn = document.getElementById("remover-dieta");
+    scanBtn.style.display = "none";
+    addAlimento.style.display = "none";
+    removerBtn.style.display = "none";
     if (!usuarioLogado) {
         window.location.href = "Login.html";
         return;
     }
-    fetch(`/dieta/verify?id_usuario=${usuarioLogado.id}&id_dieta=${idDieta}`, {
-        method: 'GET'
-    }).then(response => {
-        if(response.status === 401){
-            alert("Você não tem permissão para acessar esta dieta.");
-            window.location.href = "Home.html";
-            return;
-        } else {
-            atualizarMacros(getDietaId());
-            carregarDieta();
-            listarAlimentosDaDieta();
+    try {
+        const response = await fetch(`/dieta/${idDieta}`);
+        if(!response.ok){
+            throw new Error("Erro ao buscar dieta.");
         }
-    }).catch(error => {
-        console.error('Erro na requisicao: ', error);
-    })
+        dietaSelecionada = await response.json();
+    } catch (error) {
+        console.error("Erro: ", error);
+    }
+    if(!(dietaSelecionada.idUsuario == usuarioLogado.id || dietaSelecionada.id_criador == usuarioLogado.id)){
+        window.location.href = "Home.html";
+    }
+    if(dietaSelecionada.id_criador == usuarioLogado.id){
+        possoEditar = true;
+        scanBtn.style.display = "block";
+        addAlimento.style.display = "block";
+        removerBtn.style.display = "block";
+    }
+    atualizarMacros(getDietaId());
+    carregarDieta();
+    listarAlimentosDaDieta();
 })

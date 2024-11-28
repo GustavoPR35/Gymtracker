@@ -84,7 +84,7 @@ public class Aplicacao {
 
 		get("/dieta/profissional/:id_criador", (request, response) -> dietaService.getDietaByCriador(request, response));
 
-		get("/dieta/:id", (request, response) -> dietaService.getDietaById(request, response));		
+		get("/dieta/:id_dieta", (request, response) -> dietaService.getDietaById(request, response));		
 		
 		post("/dieta/criar", (request, response) -> dietaService.criarDieta(request, response));
 		

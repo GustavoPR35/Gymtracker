@@ -45,8 +45,8 @@ public class DietaService {
     }
     public Object getDietaById(Request request, Response response) {
         try {
-        	int id = Integer.parseInt(request.params(":id"));
-            Dieta dieta = dietaDAO.get(id);
+        	int id_dieta = Integer.parseInt(request.params(":id_dieta"));
+            Dieta dieta = dietaDAO.get(id_dieta);
             if (dieta != null) {
                 response.status(200);
                 return new Gson().toJson(dieta); // Certifique-se de ter a biblioteca Gson

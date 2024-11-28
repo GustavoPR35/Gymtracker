@@ -81,7 +81,6 @@ public class DietaDAO extends DAO {
 	public Dieta get(int id) {
 		Dieta dieta = null;
 		String sql = "SELECT * FROM dieta WHERE id = ?";
-		
 		try (PreparedStatement pst = conexao.prepareStatement(sql)) {
 			pst.setInt(1, id);
 			

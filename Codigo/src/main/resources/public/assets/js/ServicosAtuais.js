@@ -94,6 +94,51 @@ async function editarFichaTreino(idFicha){
     window.location.href = `CadastroExercicio.html?id_ficha=${idFicha}`;
 }
 
+async function criarDieta(idUsuario, nomeUsuario){
+    const modal = document.getElementById('criar-dieta');
+    let labelNomeDieta = document.getElementById('dieta-name');
+    labelNomeDieta.value = "";
+    let formDieta = document.getElementById('dieta-form');
+    const spanNome = document.getElementById('nomeUsuarioDieta');
+    spanNome.innerHTML = nomeUsuario;
+    const closeModal = document.getElementById('fechar-criacao-dieta');
+    modal.style.display = 'flex';
+    window.onclick = function(event) {
+        if (event.target === modal) {
+            modal.style.display = 'none';
+        }
+    };
+    closeModal.onclick = function() {
+        modal.style.display = 'none';
+    };
+    formDieta.addEventListener('submit', async function(event) {
+        event.preventDefault();
+        const formData = new FormData(this);
+        const dietaData = new URLSearchParams();
+        dietaData.append("id_usuario", idUsuario);
+        dietaData.append("id_criador", usuarioLogado.id);
+        dietaData.append("nome", formData.get("nome"));
+        try {
+            const response = await fetch('/dieta/criar', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded'
+                },
+                body: dietaData.toString()
+            });
+            if (response.ok) {
+                alert("Dieta criada com sucesso.");
+            } else {
+                alert("Erro ao criar dieta.");
+            }
+            modal.style.display = "none";
+        } catch (error) {
+            console.error('Erro:', error);
+        }
+    });
+}
+
+
 function parseDataPortugues(dataString) {
     const meses = {
         jan: "01", fev: "02", mar: "03", abr: "04", mai: "05", jun: "06",
@@ -161,7 +206,7 @@ async function carregarContratos(profissionalId) {
                 let dietaExiste = await verificarDieta(contrato.idUsuario);
                 const botaoDieta = document.createElement("button");
                 botaoDieta.textContent = dietaExiste ? "Editar Dieta" : "Criar Dieta";
-                botaoDieta.onclick = () => dietaExiste ? editarDieta(contrato.idUsuario) : criarDieta(contrato.idUsuario);
+                botaoDieta.onclick = () => dietaExiste ? editarDieta(dietaExiste.id) : criarDieta(contrato.idUsuario, usuario.nome);
                 card.appendChild(botaoDieta);
             }
         
