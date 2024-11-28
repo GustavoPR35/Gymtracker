@@ -1,31 +1,34 @@
 cff-version: 1.0.1
 message: Please cite this software using these metadata.
-title: 
+title: Gymtracker
 authors:
-  - family-names: 
-    given-names: 
-  - family-names: 
-    given-names: 
-  - family-names: 
-    given-names: 
-  - family-names: 
-    given-names: 
-  - family-names: 
-    given-names: 
-  - family-names: 
-    given-names:
+  - family-names: Barbosa Maciel
+    given-names: Anna Elisa
+  - family-names: Pereira Rodrigues
+    given-names: Gustavo
+  - family-names: Pereira de Alexandria
+    given-names: Pedro Henrique
+  - family-names: Dias Lopes
+    given-names: Rian Eduardo
   - name-suffix: Professor
     affiliation: PUC Minas
-    family-names: 
-    given-names: 
+    family-names: Jerônimo de Almeida
+    given-names: Sandro
   - name-suffix: Professor
     affiliation: PUC Minas
-    family-names: 
-    given-names: 
+    family-names: Ferreira de Carvalho
+    given-names: Walisson
 keywords:
-  - 
-  - 
-repository-code: 
+  - Dieta
+  - Exercícios
+  - Academia
+  - Saúde
+  - Treino
+  - Fitness
+  - Alimentação
+  - Nutrição
+  - Bem-estar
+repository-code: https://github.com/ICEI-PUC-Minas-CC-TI/plmg-cc-ti2-2024-2-g30-gymtracker
 license: CC-BY-4.0
 version: 1.0.0
-date-released: 2022-07-14
+date-released: 2024-11-19
