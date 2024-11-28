@@ -42,7 +42,7 @@ public class Aplicacao {
 
 		get("/exercicios/:id", (request, response) -> exercicioService.obterExercicioPorId(request, response));
 
-		post("/fichas", (request, response) -> fichasService.add(request, response));
+		post("/fichas", (request, response) -> fichasService.add(request, response));	
 
 		get("/fichas/:id_usuario", (request, response) -> fichasService.obterFichasPorIdUsuario(request, response));
 
@@ -90,6 +90,8 @@ public class Aplicacao {
 
 		post("/usuario/update", (request, response) -> usuarioService.update(request, response) );
 
+		get("/usuario/get/:id", (request, response) -> usuarioService.get(request, response));
+
 		post("/profissional/cadastro", (request, response) -> profissionalService.add(request, response));
 
 		get("/profissional/:id", (request, response) -> profissionalService.get(request, response));
@@ -98,6 +100,12 @@ public class Aplicacao {
 
 		get("/anuncio/listar", (request, response) -> anuncioService.listar(request, response));
 
+		get("/anuncio/get/:id", (request, response) -> anuncioService.get(request, response));
+
 		post("/contrato/adicionar", (request, response) -> contratoService.add(request, response));
+
+		get("/contrato/listar", (request, response) -> contratoService.list(request, response));
+
+		get("/contrato/listar/:id", (request, response) -> contratoService.listById(request, response));
 	}
 }

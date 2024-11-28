@@ -5,6 +5,7 @@ import java.time.format.DateTimeParseException;
 import java.util.List;
 import java.sql.Date;
 
+import com.google.gson.Gson;
 import com.google.gson.JsonObject;
 
 import dao.UsuarioDAO;
@@ -73,7 +74,6 @@ public class UsuarioService {
 	        return "Erro ao cadastrar o usuário: " + e.getMessage();
 	    }
 	}
-	
 	/*
 	 * Efetuar login
 	 */
@@ -213,7 +213,7 @@ public class UsuarioService {
 
 			if (usuario != null) {
 				response.status(200); // OK
-				return usuario;
+				return new Gson().toJson(usuario);
 			}
 			else {
 				response.status(500);

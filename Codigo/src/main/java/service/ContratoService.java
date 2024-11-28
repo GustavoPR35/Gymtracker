@@ -1,5 +1,7 @@
 package service;
 
+import java.util.List;
+
 import com.google.gson.Gson;
 import com.google.gson.JsonObject;
 import dao.ContratoDAO;
@@ -43,4 +45,37 @@ public class ContratoService {
 	        return "Erro ao cadastrar o contrato: " + e.getMessage();
 	    }
     }
+	public Object list(Request request, Response response){
+        try {
+			List<Contrato> contratos = contratoDAO.listar();
+            if (contratos != null && !contratos.isEmpty()) {
+                response.status(200); // OK
+                return contratos;
+            }
+            else {
+                response.status(404); // Não encontrado
+                return "Nenhum contrato encontrado";
+            }
+        } catch (Exception e) {
+            response.status(500);
+            return "Erro ao listar contratos: " + e.getMessage();
+        }
+    }
+	public Object listById(Request request, Response response){
+        try {
+			int idProfissional = Integer.parseInt(request.params(":id"));
+			List<Contrato> contratos = contratoDAO.getAllById(idProfissional);
+            if (contratos != null && !contratos.isEmpty()) {
+                response.status(200); // OK
+                return new Gson().toJson(contratos);
+            }
+            else {
+                response.status(404); // Não encontrado
+                return "Nenhum contrato encontrado";
+            }
+        } catch (Exception e) {
+            response.status(500);
+            return "Erro ao listar contratos: " + e.getMessage();
+        }
+	}
 }

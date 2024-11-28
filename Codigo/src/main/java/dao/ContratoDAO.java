@@ -3,6 +3,8 @@ package dao;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
 
 import model.Contrato;
 
@@ -41,5 +43,52 @@ public class ContratoDAO extends DAO{
             System.err.println("Erro ao inserir contrato: " + e.getMessage());
         }
         return generatedId;
+	}
+    public List<Contrato> listar(){
+        List<Contrato> contratos = new ArrayList<>();
+        String sql = "SELECT * FROM Contrato";
+
+        try (PreparedStatement pst = conexao.prepareStatement(sql)) {
+            ResultSet rs = pst.executeQuery();
+            while(rs.next()){
+                Contrato contrato = new Contrato(
+                    rs.getInt("id"),
+                    rs.getInt("idProfissional"),
+                    rs.getInt("idUsuario"),
+                    rs.getInt("idAnuncio"),
+                    rs.getDate("dataInicio"),
+                    rs.getDate("dataFim"),
+                    rs.getBoolean("status")
+                );
+                contratos.add(contrato);
+            }
+        } catch (SQLException e) {
+            System.err.println("Erro ao buscar contratos: " + e.getMessage());
+        }
+        return contratos;
+    }
+	public List<Contrato> getAllById(int idProfissional) {
+        List<Contrato> contratos = new ArrayList<>();
+        String sql = "SELECT * FROM Contrato WHERE idProfissional = ?";
+
+        try (PreparedStatement pst = conexao.prepareStatement(sql)) {
+        	pst.setInt(1, idProfissional);
+            ResultSet rs = pst.executeQuery();
+            while(rs.next()){
+                Contrato contrato = new Contrato(
+                    rs.getInt("id"),
+                    rs.getInt("idProfissional"),
+                    rs.getInt("idUsuario"),
+                    rs.getInt("idAnuncio"),
+                    rs.getDate("dataInicio"),
+                    rs.getDate("dataFim"),
+                    rs.getBoolean("status")
+                );
+                contratos.add(contrato);
+            }
+        } catch (SQLException e) {
+            System.err.println("Erro ao buscar contratos: " + e.getMessage());
+        }
+        return contratos;
 	}
 }

@@ -42,6 +42,22 @@ public class AnuncioService {
 	        return "Erro ao cadastrar o anuncio: " + e.getMessage();
 	    }
     }
+	public Object get(Request request, Response response) {
+		try {
+			int idAnuncio = Integer.parseInt(request.params(":id"));
+			Anuncios anuncio = anuncioDAO.get(idAnuncio);
+			if(anuncio != null){
+				response.status(200);
+				return new Gson().toJson(anuncio);
+			} else {
+				response.status(404); // Não encontrado
+                return "Nenhum anuncio encontrado";
+			}
+		} catch (Exception e) {
+            response.status(500);
+            return "Erro ao pegar anuncio: " + e.getMessage();
+        }
+	}
 	public Object listar(Request request, Response response) {
 		try {
         	List<Anuncios> anuncios =  anuncioDAO.listar();
