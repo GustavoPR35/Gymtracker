@@ -1,12 +1,54 @@
-CREATE TABLE usuario (
-    id_usuario SERIAL PRIMARY KEY,
+CREATE TABLE alimentos (
+    id SERIAL PRIMARY KEY,
     nome VARCHAR(255) NOT NULL,
-    email VARCHAR(255) NOT NULL UNIQUE,
-    senha VARCHAR(255) NOT NULL,
-    data_nascimento DATE,
-    altura DECIMAL(3,2),
-    peso DECIMAL(5,2),
-    foto_perfil TEXT
+    calorias INT NOT NULL,
+    carboidratos NUMERIC(10, 2) NOT NULL,
+    proteinas NUMERIC(10, 2) NOT NULL,
+    gordura NUMERIC(10, 2) NOT NULL
+);
+
+CREATE TABLE Anuncios (
+    id SERIAL PRIMARY KEY,
+    profissionalId INT NOT NULL,
+    tipoServico VARCHAR(50) NOT NULL,
+    descricao TEXT,
+    preco DECIMAL(10, 2) NOT NULL,
+    isAtivo BOOLEAN DEFAULT TRUE,
+    FOREIGN KEY (profissionalId)
+ REFERENCES Profissionais(id)
+);
+
+CREATE TABLE Contrato (
+    id SERIAL PRIMARY KEY,
+    idProfissional INT NOT NULL,
+    idUsuario INT NOT NULL,
+    idAnuncio INT NOT NULL,
+    dataInicio TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    dataFim TIMESTAMP NOT NULL,
+    status BOOLEAN DEFAULT true,
+    FOREIGN KEY (idProfissional) REFERENCES Profissionais(id),
+    FOREIGN KEY (idUsuario) REFERENCES Usuario(id_usuario),
+    FOREIGN KEY (idAnuncio) REFERENCES Anuncios(id)
+);
+
+CREATE TABLE dieta (
+    id SERIAL PRIMARY KEY,
+    nome VARCHAR(255),
+    id_usuario INT,
+    calorias_total INT,
+    carbo_total FLOAT,
+    proteina_total FLOAT,
+    gordura_total FLOAT,
+    id_criador INT,
+    FOREIGN KEY (id_usuario) REFERENCES usuario(id_usuario),
+    FOREIGN KEY (id_criador) REFERENCES usuario(id_usuario)
+);
+
+CREATE TABLE dietas_alimentos (
+    id SERIAL PRIMARY KEY,
+    id_dieta INT REFERENCES dieta(id_dieta),
+    id_alimento INT REFERENCES alimentos(id_alimentos),
+    quantidade DOUBLE PRECISION NOT NULL
 );
 
 CREATE TABLE exercicio (
@@ -15,15 +57,6 @@ CREATE TABLE exercicio (
     regiao VARCHAR(255) NOT NULL,
     equipamento VARCHAR(255) NOT NULL,
     execucao TEXT NOT NULL
-);
-
-CREATE TABLE fichas (
-    id_ficha SERIAL PRIMARY KEY,
-    id_usuario INT NOT NULL,
-    id_criador INT NOT NULL,
-    nome VARCHAR(255) NOT NULL,
-    FOREIGN KEY (id_usuario) REFERENCES usuario(id_usuario),
-    FOREIGN KEY (id_criador) REFERENCES usuario(id_usuario)
 );
 
 CREATE TABLE ficha_exercicios (
@@ -39,55 +72,32 @@ CREATE TABLE ficha_exercicios (
     FOREIGN KEY (id_exercicio) REFERENCES exercicio(id_exercicio)
 );
 
-CREATE TABLE dieta (
-    id_dieta SERIAL PRIMARY KEY,
-    nome VARCHAR(255),
-    id_usuario INT,
-    calorias_total INT,
-    carbo_total FLOAT,
-    proteina_total FLOAT,
-    gordura_total FLOAT,
-    id_criador INT,
-    FOREIGN KEY (id_usuario) REFERENCES usuario(id_usuario),
-    FOREIGN KEY (id_criador) REFERENCES usuario(id_usuario)
-);
-
-CREATE TABLE alimentos (
-    id_alimentos SERIAL PRIMARY KEY,
+CREATE TABLE fichas (
+    id_ficha SERIAL PRIMARY KEY,
+    id_usuario INT NOT NULL,
+    id_criador INT NOT NULL,
     nome VARCHAR(255) NOT NULL,
-    calorias INT NOT NULL,
-    carboidratos NUMERIC(10, 2) NOT NULL,
-    proteinas NUMERIC(10, 2) NOT NULL,
-    gordura NUMERIC(10, 2) NOT NULL
-);
-
-CREATE TABLE dietas_alimentos (
-    id_dietas_alimentos SERIAL PRIMARY KEY,
-    id_dieta INT REFERENCES dieta(id_dieta),
-    id_alimento INT REFERENCES alimentos(id_alimentos),
-    quantidade DOUBLE PRECISION NOT NULL
-);
-
-CREATE TABLE profissional (
-    id_profissional SERIAL PRIMARY KEY,
-    id_usuario INT,
-    id_criador INT,
-    nome VARCHAR(255),
-    email VARCHAR(255),
-    isNutricionista BOOLEAN,
-    crn VARCHAR(255),
     FOREIGN KEY (id_usuario) REFERENCES usuario(id_usuario),
     FOREIGN KEY (id_criador) REFERENCES usuario(id_usuario)
 );
 
-CREATE TABLE servico (
-    id_servico SERIAL PRIMARY KEY,
-    id_profissional INT,
-    tipo VARCHAR(255),
-    descricao VARCHAR(255),
-    isAtivo BOOLEAN,
-    preco DOUBLE,
-    FOREIGN KEY (id_profissional) REFERENCES servico(id_profissional)
+CREATE TABLE profissionais (
+    id INT PRIMARY KEY,
+    isPersonal BOOLEAN NOT NULL,
+    isNutricionista BOOLEAN NOT NULL,
+    crn VARCHAR(20),
+    FOREIGN KEY (id) REFERENCES Usuario(id_usuario)
+);
+
+CREATE TABLE usuario (
+    id_usuario SERIAL PRIMARY KEY,
+    nome VARCHAR(255) NOT NULL,
+    email VARCHAR(255) NOT NULL UNIQUE,
+    senha VARCHAR(255) NOT NULL,
+    data_nascimento DATE,
+    altura DECIMAL(3,2),
+    peso DECIMAL(5,2),
+    foto_perfil TEXT
 );
 
 /* ANTIGO
