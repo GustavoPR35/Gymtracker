@@ -44,6 +44,8 @@ public class Aplicacao {
 
 		post("/fichas", (request, response) -> fichasService.add(request, response));	
 
+		get("/fichas/getFicha/:id_ficha", (request, response) -> fichasService.get(request, response));
+
 		get("/fichas/profissional/:id_criador", (request, response) -> fichasService.obterFichaPorIdCriador(request, response));
 
 		get("/fichas/:id_usuario", (request, response) -> fichasService.obterFichasPorIdUsuario(request, response));

@@ -15,12 +15,24 @@ async function isProfissional(userId){
     }
 }
 
+async function getAnuncio(idAnuncio) {
+    try {
+        const response = await fetch(`/anuncio/get/${idAnuncio}`);
+        if (!response.ok) throw new Error(`Erro ao buscar anúncio com ID ${idAnuncio}`);
+        const anuncio = await response.json();
+        return anuncio;
+    } catch (error) {
+        console.error("Erro ao buscar anúncio:", error);
+        return null;
+    }
+}
+
 async function verificarFicha(idUsuario) {
     try {
         const response = await fetch(`/fichas/profissional/${usuarioLogado.id}?idUsuario=${idUsuario}`);
         if (!response.ok) throw new Error("Erro ao verificar ficha.");
         const ficha = await response.json();
-        return true; 
+        return ficha; 
     } catch (error) {
         console.error("Erro ao verificar ficha:", error);
         return false;
@@ -32,7 +44,7 @@ async function verificarDieta(idUsuario) {
         const response = await fetch(`/dieta/profissional/${usuarioLogado.id}?idUsuario=${idUsuario}`);
         if (!response.ok) throw new Error("Erro ao verificar dieta.");
         const dieta = await response.json();
-        return dieta.length > 0;
+        return true; 
     } catch (error) {
         console.error("Erro ao verificar dieta:", error);
         return false;
@@ -78,16 +90,8 @@ async function criarFichaTreino(idUsuario, nomeUsuario){
     });
 }
 
-async function getAnuncio(idAnuncio) {
-    try {
-        const response = await fetch(`/anuncio/get/${idAnuncio}`);
-        if (!response.ok) throw new Error(`Erro ao buscar anúncio com ID ${idAnuncio}`);
-        const anuncio = await response.json();
-        return anuncio;
-    } catch (error) {
-        console.error("Erro ao buscar anúncio:", error);
-        return null;
-    }
+async function editarFichaTreino(idFicha){
+    window.location.href = `CadastroExercicio.html?id_ficha=${idFicha}`;
 }
 
 function parseDataPortugues(dataString) {
@@ -110,7 +114,10 @@ async function carregarContratos(profissionalId) {
 
         // Fazendo a requisição
         const response = await fetch(`/contrato/listar/${profissionalId}`);
-        if (!response.ok) throw new Error("Erro ao buscar contratos.");
+        if (!response.ok){
+            container.innerHTML = "Nenhum contrato encontrado!";
+            return;
+        } 
 
         const contratos = await response.json();
 
@@ -144,10 +151,9 @@ async function carregarContratos(profissionalId) {
         
             if (anuncio.tipoServico === "treino" || anuncio.tipoServico === "ambos") {
                 let fichaExiste = await verificarFicha(contrato.idUsuario);
-                console.log(fichaExiste);
                 const botaoTreino = document.createElement("button");
                 botaoTreino.textContent = fichaExiste ? "Editar Ficha de Treino" : "Criar Ficha de Treino";
-                botaoTreino.onclick = () => fichaExiste ? editarFichaTreino(contrato.idUsuario, usuario.nome) : criarFichaTreino(contrato.idUsuario, usuario.nome);
+                botaoTreino.onclick = () => fichaExiste != false ? editarFichaTreino(fichaExiste.id_ficha) : criarFichaTreino(contrato.idUsuario, usuario.nome);
                 card.appendChild(botaoTreino);
             }
         

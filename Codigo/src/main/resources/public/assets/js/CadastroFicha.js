@@ -41,7 +41,7 @@ function displayFichas() {
                         fichaDiv.addEventListener('click', function() {
                             // Armazena a ficha selecionada no localStorage com nome e id
                             localStorage.setItem('fichaSelecionada', JSON.stringify({ id: ficha.id_ficha, nome: ficha.nome }));
-                            window.location.href = 'CadastroExercicio.html';
+                            window.location.href = `CadastroExercicio.html?id_ficha=${ficha.id_ficha}`;
                         });
 
                         const fichaDelete = document.createElement('span');

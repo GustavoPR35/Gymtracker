@@ -52,6 +52,18 @@ public class FichasService {
         }
     }
 
+    public Object get(Request request, Response response) {
+        try {
+            int id_ficha = Integer.parseInt(request.params(":id_ficha"));
+            Fichas ficha = fichasDAO.get(id_ficha);
+            response.status(200); // 200 OK
+            return gson.toJson(ficha);
+        } catch (NumberFormatException e) {
+            response.status(400);
+            return "ID do usuário inválido.";
+        }
+    }
+
     public Object obterFichasPorIdUsuario(Request request, Response response) {
         try {
             int id_usuario = Integer.parseInt(request.params(":id_usuario"));
