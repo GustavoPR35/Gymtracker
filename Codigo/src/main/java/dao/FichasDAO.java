@@ -27,7 +27,7 @@ public class FichasDAO extends DAO{
         try (PreparedStatement pst = conexao.prepareStatement(sql,  PreparedStatement.RETURN_GENERATED_KEYS)) {
             // Definindo os valores dos parâmetros
             pst.setInt(1, ficha.getIdUsuario());
-            pst.setInt(2, ficha.getIdUsuario());
+            pst.setInt(2, ficha.getIdCriador());
             pst.setString(3, ficha.getNome());
 
             // Executando a inserção

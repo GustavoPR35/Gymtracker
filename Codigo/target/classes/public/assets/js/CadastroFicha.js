@@ -93,9 +93,8 @@ document.addEventListener('DOMContentLoaded', function() {
     // Verifica se os dados do usuário estão armazenados no localStorage
     const usuarioLogado = JSON.parse(localStorage.getItem('usuarioLogado'));
 
-    if (usuarioLogado && usuarioLogado.id) {
-        // Preenche o campo oculto com o ID do usuário
-        document.getElementById('user-id').value = usuarioLogado.id;
+    if (!usuarioLogado) {
+        window.href.location = "Home.html";
     }
 
     // Adiciona um evento de submit ao formulário para enviar os dados ao servidor
@@ -103,6 +102,8 @@ document.addEventListener('DOMContentLoaded', function() {
         event.preventDefault(); // Evita o envio padrão do formulário
 
         const formData = new FormData(this);
+        formData.append("idUsuario", usuarioLogado.id);
+        formData.append("idCriador", usuarioLogado.id);
 
         try {
             const response = await fetch('/fichas', {

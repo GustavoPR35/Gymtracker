@@ -26,7 +26,8 @@ public class FichasService {
     public Object add(Request request, Response response) {
         try {
             String nome = request.queryParams("nome");
-            int id_usuario = Integer.parseInt(request.queryParams("id_usuario"));
+            int id_usuario = Integer.parseInt(request.queryParams("idUsuario"));
+            int id_criador = Integer.parseInt(request.queryParams("idCriador"));
 
             // Validações
             if (nome == null || nome.isEmpty() || nome.length() > 50) {
@@ -34,9 +35,9 @@ public class FichasService {
                 return criarRespostaJson("Nome deve ter até 50 caracteres.");
             }
 
-            Fichas ficha = new Fichas(id_usuario, nome);
+            Fichas ficha = new Fichas(id_usuario, id_criador, nome);
             int idGerado = fichasDAO.insert(ficha); // Insere a ficha e obtém o ID gerado
-
+ 
             // O insert retorna -1 se houver algum erro ao inserir a ficha
             if (idGerado != -1) {
                 response.status(201); // Status HTTP 201 Created
