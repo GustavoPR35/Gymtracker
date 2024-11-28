@@ -44,7 +44,7 @@ async function verificarDieta(idUsuario) {
         const response = await fetch(`/dieta/profissional/${usuarioLogado.id}?idUsuario=${idUsuario}`);
         if (!response.ok) throw new Error("Erro ao verificar dieta.");
         const dieta = await response.json();
-        return true; 
+        return dieta; 
     } catch (error) {
         console.error("Erro ao verificar dieta:", error);
         return false;
@@ -138,6 +138,10 @@ async function criarDieta(idUsuario, nomeUsuario){
     });
 }
 
+async function editarDieta(idDieta){
+    window.location.href = `Dieta.html?id=${idDieta}`;
+}
+
 
 function parseDataPortugues(dataString) {
     const meses = {
@@ -206,7 +210,7 @@ async function carregarContratos(profissionalId) {
                 let dietaExiste = await verificarDieta(contrato.idUsuario);
                 const botaoDieta = document.createElement("button");
                 botaoDieta.textContent = dietaExiste ? "Editar Dieta" : "Criar Dieta";
-                botaoDieta.onclick = () => dietaExiste ? editarDieta(dietaExiste.id) : criarDieta(contrato.idUsuario, usuario.nome);
+                botaoDieta.onclick = () => dietaExiste != false ? editarDieta(dietaExiste.id) : criarDieta(contrato.idUsuario, usuario.nome);
                 card.appendChild(botaoDieta);
             }
         
