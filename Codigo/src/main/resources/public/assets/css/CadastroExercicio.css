@@ -236,6 +236,20 @@ button[type="submit"]:hover {
     display: none;
 }
 
+#removerFichaBtn {
+    transition: 0.3s ease-in-out;
+    display: flex;
+    flex: 1;
+    width: 100%;
+    justify-content: center;
+    background-color: red;
+}
+
+#removerFichaBtn:hover {
+    cursor: pointer;
+    background-color: rgb(179, 1, 1);
+}
+
 div#ficha-selecionada {
     background-color: #222;
     padding: 20px;

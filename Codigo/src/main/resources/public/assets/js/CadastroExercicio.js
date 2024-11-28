@@ -22,6 +22,26 @@ async function isProfissional(userId){
     }
 }
 
+async function deletarFicha() {
+    try {
+        const response = await fetch(`/fichas/${idFicha}`, {
+            method: 'DELETE'
+        });
+        if (!response.ok) {
+            throw new Error('Erro ao deletar ficha');
+        }
+        alert('Ficha deletada com sucesso');
+        if(userIsCreator){
+            window.location.href = "CadastroFicha.html";
+        } else {
+            window.location.href = "ServicosAtuais.html";
+        }
+    } catch (error) {
+        console.error('Erro ao deletar ficha:', error);
+        alert('Erro ao deletar ficha');
+    }
+}
+
 async function showExercises(fichaSelecionada) {
     if (fichaSelecionada != null) {
         const campoFicha = document.getElementById('nome-ficha-div');
@@ -324,7 +344,9 @@ async function editarExercicio(exercicioItem, exercicio, id_ficha, dia) {
 document.addEventListener('DOMContentLoaded', async function() {
     const usuarioLogado = JSON.parse(localStorage.getItem('usuarioLogado'));
     const onlyProfissional = document.getElementById('onlyProfissional');
+    const removerFichaBtn = document.getElementById('remover-ficha-btn');
     onlyProfissional.style.display = 'none';
+    removerFichaBtn.style.display = 'none';
     if(await isProfissional(usuarioLogado.id)){
         onlyProfissional.style.display = 'list-item';
     }
@@ -343,6 +365,9 @@ document.addEventListener('DOMContentLoaded', async function() {
     }
     if(fichaSelecionada.id_criador == usuarioLogado.id){
         possoEditar = true;
+        removerFichaBtn.innerHTML = "Remover Ficha";
+        removerFichaBtn.style.display = "flex";
+        removerFichaBtn.setAttribute("id", "removerFichaBtn");
     }
     if(fichaSelecionada.id_criador == fichaSelecionada.id_usuario){
         userIsCreator = true;
