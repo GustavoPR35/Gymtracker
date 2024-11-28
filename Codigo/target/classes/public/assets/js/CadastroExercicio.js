@@ -6,6 +6,21 @@ function capitalizeFirstLetter(string) {
     return string.charAt(0).toUpperCase() + string.slice(1);
 }
 
+async function isProfissional(userId){
+    try {
+        const response = await fetch(`/profissional/${userId}`)
+        if(response.ok){
+            return true
+        } else if (response.status == 500){
+            return false;
+        }
+        return false;
+    } catch (error) {
+        console.error("Erro: ", error);
+        return false;
+    }
+}
+
 async function showExercises(fichaSelecionada) {
     if (fichaSelecionada != null) {
         const campoFicha = document.getElementById('nome-ficha-div');
@@ -263,6 +278,11 @@ async function editarExercicio(exercicioItem, exercicio, id_ficha, dia) {
 
 document.addEventListener('DOMContentLoaded', async function() {
     const usuarioLogado = JSON.parse(localStorage.getItem('usuarioLogado'));
+    const onlyProfissional = document.getElementById('onlyProfissional');
+    onlyProfissional.style.display = 'none';
+    if(await isProfissional(usuarioLogado.id)){
+        onlyProfissional.style.display = 'list-item';
+    }
     let fichaSelecionada = null;
     try {
         const response = await fetch(`/fichas/getFicha/${idFicha}`);

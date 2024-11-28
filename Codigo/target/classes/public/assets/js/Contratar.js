@@ -1,3 +1,19 @@
+async function isProfissional(userId){
+    try {
+        const response = await fetch(`/profissional/${userId}`)
+        if(response.ok){
+            return true
+        } else if (response.status == 500){
+            return false;
+        }
+        return false;
+    } catch (error) {
+        console.error("Erro: ", error);
+        return false;
+    }
+}
+
+
 async function carregarAnuncios(){
     try {
         const response = await fetch(`/anuncio/listar`, {
@@ -134,12 +150,17 @@ async function isProfissional(userId){
     }
 }
 
-document.addEventListener("DOMContentLoaded", function () {
+document.addEventListener("DOMContentLoaded", async function () {
     const usuarioLogado = JSON.parse(localStorage.getItem('usuarioLogado'));
     const modal = document.getElementById("modal_criar_anuncio");
     const btnCriarAnuncio = document.getElementById("btn_criar_anuncio");
     const spanClose = modal.querySelector(".close");
     const formCriarAnuncio = document.getElementById("form_criar_anuncio");
+    const onlyProfissional = document.getElementById('onlyProfissional');
+    onlyProfissional.style.display = 'none';
+    if(await isProfissional(usuarioLogado.id)){
+        onlyProfissional.style.display = 'list-item';
+    }
     if (!usuarioLogado) {
         window.location.href = "Login.html";
         return;
