@@ -41,11 +41,13 @@
         </nav>
     </header>
     <div id="container-criar-dieta">
-        <div class="criacao-aux">
-            <label for="tst-nome-dieta">Nome da dieta:</label><span id="fechar-criacao">&times</span>
+        <div id="modal-content-criar-dieta">
+            <div class="criacao-aux">
+                <label for="tst-nome-dieta">Nome da dieta:</label><span id="fechar-criacao">&times</span>
+            </div>
+            <input type="text" id="tst-nome-dieta"><br>
+            <button id="btn-tst-criar-dietas" onclick="criarDieta()">Confirmar</button><br>
         </div>
-        <input type="text" id="tst-nome-dieta"><br>
-        <button id="btn-tst-criar-dietas" onclick="criarDieta()">Confirmar</button><br>
     </div>
     <div class="container-dietas">
         <div class="subcontainer-dietas">
