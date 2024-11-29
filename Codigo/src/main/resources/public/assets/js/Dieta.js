@@ -12,8 +12,7 @@ function getDietaId() {
 }
 
 function adicionarAlimento(idAlimento, quantidade) {
-    const idDieta = getDietaId(); // Supondo que você armazena o ID da dieta no localStorage
-    console.log(`id dieta: ${parseInt(idDieta)}, id alimento: ${parseInt(idAlimento)} qtd: ${parseFloat(quantidade)}`);
+    const idDieta = getDietaId()
     fetch('/dieta/alimento/adicionar', {
         method: 'POST',
         headers: {
@@ -340,6 +339,18 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 });
 
+//Enviando imagem para api
+async function enviarImgParaAPI(imagem) {
+    const formData = new FormData();
+    formData.append('image', imagem);
+    const response = await fetch('https://api.imgbb.com/1/upload?key=d40dec01f29b3e891bdcb3fc528e2c6e', {
+        method: 'POST',
+        body: formData
+    });
+    const data = await response.json();
+    return data.data.url;
+}
+
 // Função para mostrar o segundo modal de escolha do modo de imagem
 function mostrarModalImagem() {
     const modalImagem = document.getElementById('modal-selecao-imagem');
@@ -373,7 +384,7 @@ function fecharModalSelecaoImagem() {
 
 
 // Função para abrir a galeria
-function abrirGaleria() {
+async function abrirGaleria() {
     document.getElementById('modal-selecao-imagem').style.display = 'none';
     const input = document.createElement('input');
     input.type = 'file';
@@ -381,7 +392,8 @@ function abrirGaleria() {
     input.onchange = async (event) => {
         const file = event.target.files[0];
         if (file) {
-            await processarImagem('alimento'); // Processa a imagem escolhida
+            let url = await enviarImgParaAPI(file);
+            await processarImagem('alimento', url); // Processa a imagem escolhida
         }
     };
     input.click();
@@ -472,12 +484,12 @@ async function enviarImagemParaBackend(imagemBlob, tipoImagem) {
         const formData = new FormData();
         formData.append('imagem', imagemBlob);
         formData.append('tipoImagem', tipoImagem);
+        let imgData = new URLSearchParams(formData);
 
-        const response = await fetch('/ia/processarImagem', {
+        const response = await fetch('/IA/analisarTabelaNutri', {
             method: 'POST',
-            body: formData,
+            body: imgData,
         });
-
         if (!response.ok) {
             throw new Error(`Erro ao processar imagem no backend: ${response.statusText}`);
         }
@@ -510,14 +522,13 @@ async function handleProcessarImagem(tipoImagem) {
 }
 
 // Função para capturar o tipo selecionado e enviar para o backend
-async function processarImagem(tipoImagem) {
+async function processarImagem(tipoImagem, linkImagem) {
     try {
         console.log('Processando imagem do tipo:', tipoImagem);
         // Aqui, obtenha o Blob da imagem capturada pela câmera ou gerenciador de arquivos
-        const imagemBlob = await obterBlobDaImagem(); // Essa função pega da câmera ou galeria
-
+        // const imagemBlob = await obterBlobDaImagem(); // Essa função pega da câmera ou galeria
         // Envie a imagem e o tipo para o backend
-        const resultado = await enviarImagemParaBackend(imagemBlob, tipoImagem);
+        const resultado = await enviarImagemParaBackend(linkImagem, tipoImagem);
 
         // Exiba o resultado na interface
         if (resultado) {
@@ -532,24 +543,6 @@ async function processarImagem(tipoImagem) {
         console.error('Erro ao processar a imagem:', error);
         alert('Erro ao processar a imagem.');
     }
-}
-
-// Função para enviar a imagem e o tipo para o backend
-async function enviarImagemParaBackend(imagemBlob, tipoImagem) {
-    const formData = new FormData();
-    formData.append('imagem', imagemBlob);
-    formData.append('tipoImagem', tipoImagem);
-
-    const response = await fetch('/ia/processarImagem', {
-        method: 'POST',
-        body: formData,
-    });
-
-    if (!response.ok) {
-        throw new Error(`Erro ao processar imagem no backend: ${response.statusText}`);
-    }
-
-    return await response.json(); // Resultado da IA
 }
 
 // Adicionar ao modal de seleção do tipo
@@ -580,6 +573,7 @@ async function obterBlobDaImagem() {
 
         // Verifica se um arquivo foi selecionado no gerenciador de arquivos
         const input = document.querySelector('input[type="file"]');
+        console.log(input);
         if (input && input.files && input.files.length > 0) {
             resolve(input.files[0]); // Retorna o blob da galeria
         }

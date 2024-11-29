@@ -19,6 +19,7 @@ import service.DietaService;
 import service.ExercicioService;
 import service.Ficha_ExerciciosService;
 import service.FichasService;
+import service.IAService;
 import service.ProfissionalService;
 import service.UsuarioService;
 import spark.Request;
@@ -29,10 +30,6 @@ import static spark.Spark.port;
 import static spark.Spark.post;
 import static spark.Spark.put;
 import static spark.Spark.staticFiles;
-
-
-
-
 
 public class Aplicacao {
 	
@@ -46,33 +43,7 @@ public class Aplicacao {
 	private static final ProfissionalService profissionalService = new ProfissionalService();
 	private static final AnuncioService anuncioService = new AnuncioService();
 	private static final ContratoService contratoService = new ContratoService();
-
-	private static String salvarImagemTemporaria(Request request) {
-		try {
-			Part imagemPart = request.raw().getPart("imagem");
-			String nomeArquivo = UUID.randomUUID().toString() + ".png";
-			File diretorio = new File("imagens-temporarias/");
-			if (!diretorio.exists()) {
-				diretorio.mkdirs();
-			}
-
-			File destino = new File("imagens-temporarias/" + nomeArquivo);
-	
-			try (InputStream input = imagemPart.getInputStream();
-				 FileOutputStream output = new FileOutputStream(destino)) {
-				byte[] buffer = new byte[1024];
-				int bytesRead;
-				while ((bytesRead = input.read(buffer)) != -1) {
-					output.write(buffer, 0, bytesRead);
-				}
-			}
-			return destino.getAbsolutePath();
-		} catch (Exception e) {
-			e.printStackTrace();
-			return null;
-		}
-	}
-	
+	private static final IAService iaService = new IAService();
 
 	public static String executarProcessoIA(String comando) {
 		try {
@@ -93,16 +64,15 @@ public class Aplicacao {
 	
 	public static void configurarRotasIA() {
 		post("/ia/processarImagem", (Request request, Response response) -> {
-			String caminhoImagem = request.queryParams("caminhoImagem");
-			String tipoImagem = request.queryParams("tipoImagem");
-	
+			String caminhoImagem = request.raw().getParameter("imagem");
+			String tipoImagem = request.raw().getParameter("tipoImagem");
 			if (caminhoImagem == null || tipoImagem == null) {
 				response.status(400);
 				return "Parâmetros inválidos.";
 			}
 	
 			String comando = String.format(
-				"node C:/Users/alexa/estudos/plmg-cc-ti2-2024-2-g30-gymtracker/Codigo/src/main/java/ia/js_test/main.js %s %s",
+				"node C:\\Users\\PC\\Documents\\GitHub\\plmg-cc-ti2-2024-2-g30-gymtracker\\Codigo\\src\\main\\java\\ia\\js_test\\main.js %s %s",
 				caminhoImagem, tipoImagem
 			);
 	
@@ -116,31 +86,26 @@ public class Aplicacao {
 		
 		port(4919);
 		
-		staticFiles.externalLocation("C:/Users/alexa/estudos/plmg-cc-ti2-2024-2-g30-gymtracker/Codigo/src/main/resources/public");
-		staticFiles.externalLocation("C:/Users/alexa/estudos/plmg-cc-ti2-2024-2-g30-gymtracker/Codigo/src/main/java/ia/js_test");
+		staticFiles.externalLocation("C:\\Users\\PC\\Documents\\GitHub\\plmg-cc-ti2-2024-2-g30-gymtracker\\Codigo\\src\\main\\resources\\public");
+		staticFiles.externalLocation("C:\\Users\\PC\\Documents\\GitHub\\plmg-cc-ti2-2024-2-g30-gymtracker\\Codigo\\src\\main\\java\\ia\\js_test");
 		configurarRotasIA();
 		
 		post("/ia/processarImagem", (request, response) -> {
 			response.type("application/json");
-			String tipo = request.queryParams("tipo");
-			String caminhoImagem = request.queryParams("caminho");
+			String tipo = request.queryParams("tipoImagem");
+			String caminhoImagem = request.queryParams("imagem");
 		
 			if (caminhoImagem != null) {
-				File imagem = new File("C:/Users/alexa/estudos/plmg-cc-ti2-2024-2-g30-gymtracker/Codigo/src/main/resources/public" + caminhoImagem);
-		
-				if (imagem.exists()) {
-					return executarProcessoIA(tipo);
-				} else {
-					response.status(404);
-					return "{\"erro\": \"Imagem não encontrada\"}";
-				}
+				//File imagem = new File("C:\\Users\\PC\\Documents\\GitHub\\plmg-cc-ti2-2024-2-g30-gymtracker\\Codigo\\src\\main\\resources\\public" + caminhoImagem);
+				return executarProcessoIA(tipo);
 			}
 		
 			response.status(400);
 			return "{\"erro\": \"Caminho ou tipo de imagem inválidos\"}";
 		});
 		
-		
+		post("/IA/analisarTabelaNutri", (request, response) -> iaService.analisarTabelaNutri(request, response));
+
 		get("/exercicios", (request, response) -> exercicioService.obterTodosExercicios(request, response) );
 
 		get("/exercicios/:id", (request, response) -> exercicioService.obterExercicioPorId(request, response));
