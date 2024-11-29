@@ -132,7 +132,7 @@ async function displayWorkouts() {
     }
     let nomeFicha = fichaSelecionada.nome;
     try {
-        const response = await fetch(`/fichas/${fichaSelecionada.id}/exercicios`);
+        const response = await fetch(`/fichas/${fichaSelecionada.id_ficha}/exercicios`);
         if (!response.ok) {
             throw new Error('Erro ao obter exercícios');
         }
