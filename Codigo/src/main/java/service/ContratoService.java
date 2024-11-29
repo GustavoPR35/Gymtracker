@@ -45,6 +45,26 @@ public class ContratoService {
 	        return "Erro ao cadastrar o contrato: " + e.getMessage();
 	    }
     }
+    public Object remove(Request request, Response response) {
+        try {
+            int id_contrato = Integer.parseInt(request.params(":id"));
+            boolean status = contratoDAO.remove(id_contrato);
+            if (status) {
+                response.status(204); // No Content
+                return "Contrato removido com sucesso.";
+            }
+            else {
+                response.status(500);
+                return "Não foi possível remover o contrato.";
+            }
+        } catch (NumberFormatException e) {
+			response.status(400);
+			return "ID deve ser um número";
+		} catch (Exception e) {
+			response.status(500);
+			return "Erro ao deletar contrato: " + e.getMessage();
+		}
+    }
 	public Object list(Request request, Response response){
         try {
 			List<Contrato> contratos = contratoDAO.listar();

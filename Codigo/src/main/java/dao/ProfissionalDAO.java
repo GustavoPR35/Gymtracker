@@ -79,6 +79,27 @@ public class ProfissionalDAO extends DAO{
         }
         return profissional;
 	}
+    public Profissional getPerm(int id) {
+        Profissional profissional = null;
+        String sqlProfissional = "SELECT * FROM Profissionais WHERE id = ?";
+    
+        try {
+            PreparedStatement pstProfissional = conexao.prepareStatement(sqlProfissional);
+            pstProfissional.setInt(1, id);
+            ResultSet rsProfissional = pstProfissional.executeQuery();
+
+            if (rsProfissional.next()) {
+                profissional = new Profissional(
+                    rsProfissional.getBoolean("isPersonal"),
+                    rsProfissional.getBoolean("isNutricionista"),
+                    rsProfissional.getString("crn")
+                );
+            }
+        } catch (SQLException e) {
+            System.err.println("Erro ao procurar profissional: " + e.getMessage());
+        }
+        return profissional;
+	}
 	public boolean update(Profissional profissional) {
 	    boolean status = false;
 	    String sql = "UPDATE Profissionais SET isPersonal = ?, isNutricionista = ?, crn = ? WHERE id = ?";

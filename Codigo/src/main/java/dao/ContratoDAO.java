@@ -91,4 +91,16 @@ public class ContratoDAO extends DAO{
         }
         return contratos;
 	}
+    public boolean remove(int id){
+	    boolean status = false;
+	    String sql = "DELETE FROM Contrato WHERE id = ?";
+	    try (PreparedStatement pst = conexao.prepareStatement(sql)) {
+	        pst.setInt(1, id);
+	        int rowsAffected = pst.executeUpdate();
+	        status = (rowsAffected > 0);
+	    } catch (SQLException e) {
+	        System.err.println("Erro ao remover contrato: " + e.getMessage());
+	    }
+	    return status;
+    }
 }
