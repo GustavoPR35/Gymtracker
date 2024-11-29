@@ -153,8 +153,6 @@ async function preencherListaDietas(dietas) {
         input.id = dieta.id;
         input.name = 'id-dieta';
         input.value = dieta.id;
-        console.log(dietaSelecionada);
-        console.log(dieta);
         if (dietaSelecionada && dieta.id === dietaSelecionada.id) {
             input.checked = true;
             cardDieta.classList.add("dieta-selecionada");
