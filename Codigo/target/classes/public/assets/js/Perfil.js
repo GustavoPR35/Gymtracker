@@ -91,7 +91,7 @@ function logout(){
 document.addEventListener('DOMContentLoaded', async function() {
     const usuarioLogado = JSON.parse(localStorage.getItem('usuarioLogado'));
     let onlyProfissional = document.getElementById('onlyProfissional');
-    onlyProfissional.style.display = 'none';
+    onlyProfissional.style.display = 'none';    
     if (!usuarioLogado) {
         window.location.href = "Login.html";
         return;

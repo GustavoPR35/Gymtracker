@@ -58,6 +58,25 @@ public class AnuncioService {
             return "Erro ao pegar anuncio: " + e.getMessage();
         }
 	}
+	public Object remove(Request request, Response response) {
+		try {
+        	int id_anuncio = Integer.parseInt(request.params(":id"));
+			boolean status = anuncioDAO.remove(id_anuncio);
+        	if (status) {
+                response.status(204); // No Content
+                return "Anuncio removido com sucesso.";
+			} else {
+				response.status(500);
+				return "Não foi possível remover o anuncio.";
+			}
+		} catch (NumberFormatException e) {
+			response.status(400);
+			return "ID deve ser um número";
+		} catch (Exception e) {
+			response.status(500);
+			return "Erro ao deletar anuncio: " + e.getMessage();
+		}
+	}
 	public Object listar(Request request, Response response) {
 		try {
         	List<Anuncios> anuncios =  anuncioDAO.listar();
