@@ -162,8 +162,13 @@ public class Principal {
                     } else {
                         peso = Double.parseDouble(pesoStr);
                     }
-					
-					userBusca = new Usuario(id, nome, email, senha, dataNascimento, altura, peso);
+					userBusca.setId(id);
+					userBusca.setNome(nome);
+					userBusca.setEmail(email);
+					userBusca.setSenha(senha);
+					userBusca.setIdade(dataNascimento);
+					userBusca.setAltura(altura);
+					userBusca.setPeso(peso);
 					status = usuarioDAO.update(userBusca);
 					
 					if (status) {

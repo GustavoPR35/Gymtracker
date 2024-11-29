@@ -69,7 +69,9 @@ public class UsuarioDAO extends DAO{
 						rs.getString("senha"),
 						dataNascimento,
 						rs.getDouble("altura"),
-						rs.getDouble("peso")
+						rs.getDouble("peso"),
+						rs.getString("foto_perfil"),
+						true
 						);
 			}
 		} catch (SQLException e) {
