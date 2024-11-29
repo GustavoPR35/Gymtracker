@@ -38,7 +38,7 @@ public class Aplicacao {
 		
 		port(4928);
 		
-		staticFiles.externalLocation("C:\\Users\\PC\\Documents\\GitHub\\plmg-cc-ti2-2024-2-g30-gymtracker\\Codigo\\src\\main\\resources\\public");
+		staticFiles.externalLocation("/app/public");
 
 		post("/IA/analisarTabelaNutri", (request, response) -> iaService.analisarTabelaNutri(request, response));
 
