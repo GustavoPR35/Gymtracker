@@ -55,7 +55,7 @@ async function carregarAnuncios(profissionalId){
                 if (profissional.id == usuarioLogado.id) {
                     montarCard(anuncio, profissional);
                 } else {
-                    console.error(`Profissional com ID ${anuncio.profissionalId} não encontrado.`);
+                    cancelarProfissional();
                 }
             }
         } else {
