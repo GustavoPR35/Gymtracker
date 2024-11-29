@@ -128,11 +128,11 @@ main {
     box-shadow: 0 1px 10px #ff6600;
 }
 
-.fa-trash {
+.fa-trash, .fa-eye {
     color: #ff6600;
 }
 
-.fa-trash:hover {
+.fa-trash:hover, .fa-eye:hover {
     cursor: pointer;
     color: wheat;
 }
@@ -357,6 +357,10 @@ input[type="radio"] {
     width: 15px;
     height: 15px;
     cursor: pointer;
+}
+
+.radio-container {
+    display: none;
 }
 
 /* Estilo para a barra de navegação fixa na parte inferior */
