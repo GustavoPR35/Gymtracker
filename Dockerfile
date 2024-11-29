@@ -30,4 +30,4 @@ COPY config.properties /app/config.properties
 EXPOSE 4928
 
 # Comando para executar a aplicação
-CMD ["java", "-jar", "gymtracker.com-0.0.1-SNAPSHOT.jar"]
+CMD ["java", "-Djava.security.manager", "-jar", "gymtracker.com-0.0.1-SNAPSHOT.jar"]
