@@ -119,5 +119,7 @@ public class Aplicacao {
 		post("/selecionados/cadastro", (request, response) -> selecionadoService.add(request, response));
 
 		post("/selecionados/update", (request, response) -> selecionadoService.update(request, response));
+
+		get("/selecionados/get/:id", (request, response) -> selecionadoService.get(request, response));
 	}
 }

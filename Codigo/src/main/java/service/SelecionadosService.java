@@ -41,7 +41,6 @@ public class SelecionadosService {
     public Object get(Request request, Response response){
     	try {
 			int id = Integer.parseInt(request.params(":id"));
-
 			Selecionados selecionado = selecionadosDAO.get(id);
 
 			if (selecionado != null) {
