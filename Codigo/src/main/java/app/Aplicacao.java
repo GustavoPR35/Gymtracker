@@ -103,17 +103,25 @@ public class Aplicacao {
 
 		get("/profissional/:id", (request, response) -> profissionalService.get(request, response));
 
+		get("/profissional/getPerm/:id", (request, response) -> profissionalService.getPerm(request, response));
+
+		delete("/profissional/:id", (request, response) -> profissionalService.remove(request, response));
+
 		post("/anuncio/criar", (request, response) -> anuncioService.add(request, response));
 
 		get("/anuncio/listar", (request, response) -> anuncioService.listar(request, response));
 
 		get("/anuncio/get/:id", (request, response) -> anuncioService.get(request, response));
 
+		delete("/anuncio/:id", (request, response) -> anuncioService.remove(request, response));
+
 		post("/contrato/adicionar", (request, response) -> contratoService.add(request, response));
 
 		get("/contrato/listar", (request, response) -> contratoService.list(request, response));
 
 		get("/contrato/listar/:id", (request, response) -> contratoService.listById(request, response));
+
+		delete("/contrato/:id", (request, response) -> contratoService.remove(request, response));
 
 		post("/selecionados/cadastro", (request, response) -> selecionadoService.add(request, response));
 
