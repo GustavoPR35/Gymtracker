@@ -50,6 +50,7 @@ async function verificarDiasDeTreino(){
 
 async function displayFichaSelecionada() {
     let perfil = JSON.parse(localStorage.getItem('usuarioLogado'));
+    if(!perfil) return;
     let divChangeFicha = document.getElementById('changeFicha');
     let botaoAlterarFicha = document.createElement('button');
     let fichaSelecionada = null;
@@ -111,6 +112,7 @@ async function isProfissional(userId){
 async function displayWorkouts() {
     const usuarioLogado = JSON.parse(localStorage.getItem("usuarioLogado"));
     let fichaSelecionada = null;
+    if(!usuarioLogado) return;
     try {
         // Requisição para obter a seleção do usuário
         const responseSelecionados = await fetch(`/selecionados/get/${usuarioLogado.id}`);
@@ -305,7 +307,7 @@ document.addEventListener('DOMContentLoaded', async function() {
     const perfil = JSON.parse(localStorage.getItem('usuarioLogado'));
     const onlyProfissional = document.getElementById('onlyProfissional');
     onlyProfissional.style.display = 'none';
-    if(await isProfissional(perfil.id)){
+    if(perfil && await isProfissional(perfil.id)){
         onlyProfissional.style.display = 'list-item';
     }
     if (perfil) {
@@ -324,8 +326,8 @@ document.addEventListener('DOMContentLoaded', async function() {
         document.getElementById('user-imc').innerHTML = `Pelo visto, você não está logado. Efetue o login clicando <a href="Login.html" id="botao-para-logar">aqui.</a>`;
         let edit_info_btn = document.getElementById('edit-info');
         let edit_diet_btn = document.getElementById('diet-button');
-        let change_schedule_btn = document.getElementById('change-schedule');
-        let add_schedule_btn = document.getElementById('add-schedule');
+        let addFicha = document.getElementById('add-schedule');
+        let calendario = document.getElementById('calendario-da-silva');
         let exercise_list_div = document.getElementById('exercise-list');
         edit_info_btn.onclick = function () {
             window.location.href = 'Login.html';
@@ -333,12 +335,10 @@ document.addEventListener('DOMContentLoaded', async function() {
         edit_diet_btn.onclick = function () {
             window.location.href = 'Login.html';
         }
-        change_schedule_btn.onclick = function () {
+        calendario.onclick = function () {
             window.location.href = 'Login.html';
         }
-        add_schedule_btn.onclick = function () {
-            window.location.href = 'Login.html';
-        }
+        addFicha.style.display = "none";
         exercise_list_div.style.display = 'none';
     }
 });

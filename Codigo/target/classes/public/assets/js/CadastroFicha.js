@@ -133,7 +133,7 @@ async function displayFichas() {
             fichasList.innerHTML = '<span id="sem-fichas">Erro ao carregar fichas.</span>';
         }
     } else {
-        console.error('ID do usuário não encontrado no localStorage');
+        console.error('ID do usuário não encontrado');
     }
 }
 
@@ -153,12 +153,10 @@ async function selecionarFicha(idUsuario, idFicha) {
         if (!response.ok) {
             throw new Error('Erro ao selecionar a ficha.');
         }
-
         const result = await response.json();
         displayFichas();
     } catch (error) {
         console.error('Erro ao selecionar ficha:', error);
-        alert('Erro ao selecionar a ficha.');
     }
 }
 
