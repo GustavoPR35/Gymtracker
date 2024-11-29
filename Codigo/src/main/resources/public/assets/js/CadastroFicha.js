@@ -80,6 +80,8 @@ async function displayFichas() {
                     const nomeFicha = document.createElement('span');
                     nomeFicha.innerHTML += `${ficha.nome}`;
                     nomeFicha.classList.add("nome-da-ficha");
+                    const radioContainer = document.createElement('span');
+                    radioContainer.classList.add('radio-container');
                     const radioButton = document.createElement('input');
                     radioButton.type = 'radio';
                     radioButton.classList.add("ficha-radio");
@@ -91,10 +93,12 @@ async function displayFichas() {
                     });
                     if (fichaSelecionada && fichaSelecionada.id_ficha === ficha.id_ficha) {
                         radioButton.checked = true;
+                        fichaDiv.classList.add("ficha-selecionada");
                     }
-                    radioButton.addEventListener('change', async function() {
+                    radioButton.addEventListener('click', function(event) {
+                        event.stopPropagation();
                         if (radioButton.checked) {
-                            await selecionarFicha(usuarioLogado.id, ficha.id_ficha);
+                            selecionarFicha(usuarioLogado.id, ficha.id_ficha);
                         }
                         displayFichas(); // Atualiza a lista de fichas após a seleção
                     });
@@ -109,8 +113,9 @@ async function displayFichas() {
                     } else {
                         fichaDelete.style.display = "none";
                     }
+                    radioContainer.appendChild(radioButton);
                     fichaDiv.appendChild(nomeFicha);
-                    fichaDiv.appendChild(radioButton);
+                    fichaDiv.appendChild(radioContainer);
                     fichaDiv.appendChild(fichaDelete);
                     fichasList.appendChild(fichaDiv);
                 });
@@ -148,11 +153,7 @@ async function selecionarFicha(idUsuario, idFicha) {
         }
 
         const result = await response.json();
-        if (result.success) {
-            alert('Ficha selecionada com sucesso!');
-        } else {
-            alert('Erro ao selecionar a ficha.');
-        }
+        displayFichas();
     } catch (error) {
         console.error('Erro ao selecionar ficha:', error);
         alert('Erro ao selecionar a ficha.');

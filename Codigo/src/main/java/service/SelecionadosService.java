@@ -74,10 +74,10 @@ public class SelecionadosService {
             }
 	        selecionadosDAO.update(antigo);
 	        response.status(200);
-	        return "{ \"mensagem\": \"Quantidade atualizada com sucesso!\" }";
+	        return "{ \"mensagem\": \"Selecionado atualizada com sucesso!\" }";
 	    } catch (Exception e) {
 	        response.status(500);
-	        return "{ \"mensagem\": \"Erro ao alterar a quantidade: " + e.getMessage() + "\" }";
+	        return "{ \"mensagem\": \"Erro ao alterar o selecionado: " + e.getMessage() + "\" }";
 	    }
 	}
 }

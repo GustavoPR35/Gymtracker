@@ -128,7 +128,6 @@ async function displayWorkouts() {
                 throw new Error("Erro ao obter a ficha.");
             }
             const ficha = await responseFicha.json();
-            console.log("Ficha selecionada:", ficha);
             fichaSelecionada = ficha;
         }
     } catch (error) {
