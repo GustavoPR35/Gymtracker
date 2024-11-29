@@ -43,6 +43,8 @@ async function carregarAnuncios() {
                         <button class="contratar-btn" data-id="${anuncio.id}">Contratar</button>
                     `;
                     itemsContainer.appendChild(card);
+                    const contratarBtn = card.querySelector(".contratar-btn");
+                    contratarBtn.addEventListener("click", () => contratarServico(anuncio));
                     return card;
                 } else {
                     console.error(`Profissional com ID ${anuncio.profissionalId} não encontrado.`);
