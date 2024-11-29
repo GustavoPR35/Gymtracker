@@ -89,6 +89,13 @@ CREATE TABLE profissionais (
     FOREIGN KEY (id) REFERENCES Usuario(id_usuario)
 );
 
+CREATE TABLE Selecionados (
+    id_usuario INTEGER NOT NULL REFERENCES usuario(id_usuario) ON DELETE CASCADE,
+    id_ficha INTEGER REFERENCES fichas(id_ficha) ON DELETE SET NULL,
+    id_dieta INTEGER REFERENCES dieta(id) ON DELETE SET NULL,
+    PRIMARY KEY (id_usuario)
+);
+
 CREATE TABLE usuario (
     id_usuario SERIAL PRIMARY KEY,
     nome VARCHAR(255) NOT NULL,
