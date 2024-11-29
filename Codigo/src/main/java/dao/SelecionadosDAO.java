@@ -16,12 +16,19 @@ public class SelecionadosDAO extends DAO {
     public int insert(Selecionados selecao){
 		int generatedId = -1;
         String sql = "INSERT INTO Selecionados (id_usuario, id_ficha, id_dieta) VALUES (?, ?, ?)";
-
         try (PreparedStatement pst = conexao.prepareStatement(sql,  PreparedStatement.RETURN_GENERATED_KEYS)) {
             // Definindo os valores dos parâmetros
             pst.setInt(1, selecao.getIdUsuario());
-            pst.setInt(2, selecao.getIdFicha() == -1 ? null : selecao.getIdFicha());
-            pst.setInt(3, selecao.getIdDieta() == -1 ? null : selecao.getIdDieta());
+            if (selecao.getIdFicha() == -1) {
+                pst.setNull(2, java.sql.Types.INTEGER);
+            } else {
+                pst.setInt(2, selecao.getIdFicha());
+            }
+            if (selecao.getIdDieta() == -1) {
+                pst.setNull(3, java.sql.Types.INTEGER);
+            } else {
+                pst.setInt(3, selecao.getIdDieta());
+            }
             // Executando a inserção
             int rowsAffected = pst.executeUpdate();
             if (rowsAffected > 0) {

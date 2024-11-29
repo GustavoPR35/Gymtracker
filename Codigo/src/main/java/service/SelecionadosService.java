@@ -1,7 +1,6 @@
 package service;
 
 import com.google.gson.Gson;
-import com.google.gson.JsonObject;
 import dao.SelecionadosDAO;
 import model.Selecionados;
 import spark.Request;
@@ -18,10 +17,11 @@ public class SelecionadosService {
     public Object add(Request request, Response response){
         try {
             Gson gson = new Gson();
-            JsonObject json = gson.fromJson(request.body(), JsonObject.class);
-            int id = json.get("id").getAsInt();        
-            Selecionados selecao = new Selecionados(id);
-            int idGerado = selecionadosDAO.insert(selecao);
+            Selecionados selecao = gson.fromJson(request.body(), Selecionados.class);
+            int id_usuario = selecao.getIdUsuario();
+            Selecionados selecaoNovo = new Selecionados();
+            selecaoNovo.setIdUsuario(id_usuario);
+            int idGerado = selecionadosDAO.insert(selecaoNovo);
 			// O insert retorna -1 se houver algum erro ao inserir o usuário
 	        if (idGerado != -1) {
 	            response.status(201); // Status HTTP 201 Created

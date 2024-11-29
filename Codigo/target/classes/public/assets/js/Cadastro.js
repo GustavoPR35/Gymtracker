@@ -42,23 +42,36 @@ async function cadastrarUsuario(event) {
     if (!valid) {
         return;
     }
-    const userData = new URLSearchParams(formData);
     try {
+        const formData = new FormData(document.getElementById("form-cadastro"));
         const response = await fetch('/usuario/cadastro', {
             method: 'POST',
-            body: userData
+            body: new URLSearchParams(formData),
         });
-        
-        if (response.ok) {
-            window.location.href = '/pages/Login.html';
-        } else {
-            const result = await response.json();
-            console.log(result);
+
+        if (!response.ok) {
+            const errorMessage = await response.text();
+            throw new Error(errorMessage);
         }
+
+        const data = await response.json();
+        const idGerado = data.idGerado;
+
+        // Faz o cadastro no selecionados
+        await fetch('/selecionados/cadastro', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({ id_usuario: idGerado }),
+        });
+
+        window.location.href = "/pages/Login.html";
     } catch (error) {
-        console.log(error);
-    }    
-}
+        console.error("Erro ao cadastrar usuário:", error);
+        alert("Erro ao cadastrar usuário: " + error.message);
+    }
+}   
 
 function setFieldError(fieldName, hasError) {
     const field = document.getElementById(fieldName);
