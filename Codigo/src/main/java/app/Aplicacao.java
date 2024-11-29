@@ -35,7 +35,7 @@ public class Aplicacao {
 	
 	public static void main(String[] args) {
 		
-		port(4919);
+		port(4928);
 		
 		staticFiles.externalLocation("/app/public");
 		
