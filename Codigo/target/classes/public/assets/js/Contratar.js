@@ -300,7 +300,13 @@ document.addEventListener("DOMContentLoaded", async function () {
 
         // Limpar o contêiner e adicionar os itens filtrados
         itemsContainer.innerHTML = '';
-        filteredItems.forEach(item => itemsContainer.appendChild(item));
+        if(filteredItems.length > 0){
+            filteredItems.forEach(item => itemsContainer.appendChild(item));
+        } else {
+            itemsContainer.innerHTML = "Nenhum anúncio encontrado."
+            itemsContainer.style.border = "none";
+            itemsContainer.style.backgroundColor = "#1a1a1a";
+        }
     }
     if(anuncioExists){
         btnCriarAnuncio.style.display = "none";
