@@ -1,9 +1,9 @@
-async function isProfissional(userId){
+async function isProfissional(userId) {
     try {
-        const response = await fetch(`/profissional/${userId}`)
-        if(response.ok){
-            return true
-        } else if (response.status == 500){
+        const response = await fetch(`/profissional/${userId}`);
+        if (response.ok) {
+            return true;
+        } else if (response.status == 500) {
             return false;
         }
         return false;
@@ -13,8 +13,7 @@ async function isProfissional(userId){
     }
 }
 
-
-async function carregarAnuncios(){
+async function carregarAnuncios() {
     try {
         const response = await fetch(`/anuncio/listar`, {
             method: 'GET',
@@ -25,21 +24,42 @@ async function carregarAnuncios(){
         if (response.ok) {
             const anuncios = await response.json();
             console.log(anuncios);
-            for (const anuncio of anuncios) {
+            const itemsContainer = document.getElementById('menu_dos_cards');
+            itemsContainer.innerHTML = ''; // Limpa o contêiner
+            const items = await Promise.all(anuncios.map(async anuncio => {
                 const profissional = await carregarProfissional(anuncio.profissionalId);
                 if (profissional) {
                     console.log(profissional);
-                    montarCard(anuncio, profissional);
+                    const card = document.createElement("div");
+                    card.classList.add("card");
+                    card.dataset.servico = anuncio.tipoServico;
+                    card.dataset.preco = anuncio.preco;
+                    card.innerHTML = `
+                        <img src="${profissional.foto_perfil}" alt="Foto de ${profissional.nome}" class="card-foto">
+                        <h3>${profissional.nome}</h3>
+                        <p><strong>Serviço:</strong> ${anuncio.tipoServico}</p>
+                        <p><strong>Preço:</strong> R$${anuncio.preco}</p>
+                        <p><strong>Descrição:</strong> ${anuncio.descricao}</p>
+                        <button class="contratar-btn" data-id="${anuncio.id}">Contratar</button>
+                    `;
+                    itemsContainer.appendChild(card);
+                    const contratarBtn = card.querySelector(".contratar-btn");
+                    contratarBtn.addEventListener("click", () => contratarServico(anuncio));
+                    return card;
                 } else {
                     console.error(`Profissional com ID ${anuncio.profissionalId} não encontrado.`);
+                    return null;
                 }
-            }
+            }));
+            return items.filter(item => item !== null);
         } else {
             const result = await response.text();
             console.error('Erro na resposta:', result);
+            return [];
         }
     } catch (error) {
         console.error('Erro ao buscar anuncios: ' + error.message);
+        return [];
     }
 }
 
@@ -83,7 +103,7 @@ function montarCard(anuncio, profissional) {
     contratarBtn.addEventListener("click", () => contratarServico(anuncio));
 }
 
-function contratarServico(anuncio){
+function contratarServico(anuncio) {
     const pixInfo = {
         valor: anuncio.preco,
         descricao: anuncio.descricao,
@@ -124,7 +144,7 @@ function contratarServico(anuncio){
                 },
                 body: JSON.stringify(contrato),
             });
-    
+
             if (response.ok) {
                 alert("Serviço contratado com sucesso!");
                 document.getElementById("modalPagamento").style.display = "none";
@@ -138,18 +158,6 @@ function contratarServico(anuncio){
     });
 }
 
-async function isProfissional(userId){
-    try {
-        const response = await fetch(`/profissional/${userId}`)
-        if(response.ok){
-            return true;
-        }
-        return false;
-    } catch (error) {
-        return false;
-    }
-}
-
 document.addEventListener("DOMContentLoaded", async function () {
     const usuarioLogado = JSON.parse(localStorage.getItem('usuarioLogado'));
     const modal = document.getElementById("modal_criar_anuncio");
@@ -158,14 +166,14 @@ document.addEventListener("DOMContentLoaded", async function () {
     const formCriarAnuncio = document.getElementById("form_criar_anuncio");
     const onlyProfissional = document.getElementById('onlyProfissional');
     onlyProfissional.style.display = 'none';
-    if(await isProfissional(usuarioLogado.id)){
+    if (await isProfissional(usuarioLogado.id)) {
         onlyProfissional.style.display = 'list-item';
     }
     if (!usuarioLogado) {
         window.location.href = "Login.html";
         return;
     }
-    if (isProfissional(usuarioLogado.id)) {
+    if (await isProfissional(usuarioLogado.id)) {
         btnCriarAnuncio.style.display = "block";
     }
     btnCriarAnuncio.addEventListener("click", () => {
@@ -200,6 +208,7 @@ document.addEventListener("DOMContentLoaded", async function () {
                 if (response.ok) {
                     alert("Anúncio criado com sucesso!");
                     modal.style.display = "none";
+                    this.location.reload();
                 } else {
                     alert("Erro ao criar o anúncio. Tente novamente.");
                 }
@@ -209,5 +218,36 @@ document.addEventListener("DOMContentLoaded", async function () {
                 alert("Erro ao criar o anúncio. Verifique sua conexão.");
             });
     });
-    carregarAnuncios();
+
+    const items = await carregarAnuncios();
+
+    const filtroServico = document.getElementById('filtro_servico');
+    const filtroPreco = document.getElementById('filtro_preco');
+    const itemsContainer = document.getElementById('menu_dos_cards');
+
+    filtroServico.addEventListener('change', filtrarItens);
+    filtroPreco.addEventListener('change', filtrarItens);
+
+    function filtrarItens() {
+        const servico = filtroServico.value;
+        const preco = filtroPreco.value;
+
+        let filteredItems = items;
+
+        // Filtrar por serviço
+        if (servico !== 'ambos') {
+            filteredItems = filteredItems.filter(item => item.dataset.servico === servico);
+        }
+
+        // Ordenar por preço
+        if (preco === 'baixo') {
+            filteredItems.sort((a, b) => parseFloat(a.dataset.preco) - parseFloat(b.dataset.preco));
+        } else if (preco === 'medio') {
+            filteredItems.sort((a, b) => parseFloat(b.dataset.preco) - parseFloat(a.dataset.preco));
+        }
+
+        // Limpar o contêiner e adicionar os itens filtrados
+        itemsContainer.innerHTML = '';
+        filteredItems.forEach(item => itemsContainer.appendChild(item));
+    }
 });
