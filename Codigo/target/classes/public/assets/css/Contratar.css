@@ -260,6 +260,8 @@ div.container-nav {
 }
 
 .card {
+    display: flex;
+    flex-direction: column;
     flex: 1 1 calc(25% - 10px); /* 25% da largura menos o espaçamento */
     box-sizing: border-box; /* Inclui padding e border na largura total */
     background-color: #313131;
@@ -271,13 +273,19 @@ div.container-nav {
     text-align: center;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
 }
-
 .card-foto {
     width: 100px;
     height: 100px;
     border-radius: 50%;
     object-fit: cover;
     margin-bottom: 10px;
+    align-self: center;
+}
+.anuncio-servico {
+    color: orange;
+}
+.anuncio-preco {
+    color: lightgreen;
 }
 
 .contratar-btn {
@@ -291,6 +299,8 @@ div.container-nav {
     font-weight: bold;
     width: 100%;
     cursor: pointer;
+    justify-self: flex-end;
+    margin-top: auto;
 }
 .contratar-btn:hover {
     background-color: #5c5c5c

@@ -13,6 +13,10 @@ async function isProfissional(userId) {
     }
 }
 
+function capitalizeFirstLetter(string) {
+    return string.charAt(0).toUpperCase() + string.slice(1).toLowerCase();
+}
+
 async function carregarAnuncios() {
     try {
         const response = await fetch(`/anuncio/listar`, {
@@ -37,8 +41,8 @@ async function carregarAnuncios() {
                     card.innerHTML = `
                         <img src="${profissional.foto_perfil}" alt="Foto de ${profissional.nome}" class="card-foto">
                         <h3>${profissional.nome}</h3>
-                        <p><strong>Serviço:</strong> ${anuncio.tipoServico}</p>
-                        <p><strong>Preço:</strong> R$${anuncio.preco}</p>
+                        <p><span class="anuncio-servico"><strong>Serviço: ${capitalizeFirstLetter(anuncio.tipoServico)}</strong></span></p>
+                        <p><span class="anuncio-preco"><strong>Preço: R$${anuncio.preco}</strong></span></p>
                         <p><strong>Descrição:</strong> ${anuncio.descricao}</p>
                         <button class="contratar-btn" data-id="${anuncio.id}">Contratar</button>
                     `;
@@ -55,6 +59,9 @@ async function carregarAnuncios() {
         } else {
             const result = await response.text();
             console.error('Erro na resposta:', result);
+            const itemsContainer = document.getElementById('menu_dos_cards');
+            itemsContainer.innerHTML = "Nenhum anúncio disponível.";
+            itemsContainer.style.borderStyle = "none";
             return [];
         }
     } catch (error) {
