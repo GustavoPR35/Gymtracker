@@ -277,8 +277,7 @@ function mostrarModalImagem() {
     });
 }
 
-// Função para abrir a galeria
-function abrirGaleria() {
+async function abrirGaleria() {
     document.getElementById('modal-selecao-imagem').style.display = 'none';
     const input = document.createElement('input');
     input.type = 'file';
@@ -286,15 +285,29 @@ function abrirGaleria() {
     input.onchange = async (event) => {
         const file = event.target.files[0];
         if (file) {
-            await processarImagem('alimento'); // Processa a imagem escolhida
+            let url = await enviarImgParaAPI(file);
+            await processarImagem('alimento', url); // Processa a imagem escolhida
         }
     };
     input.click();
 }
+
 const cameraElement = document.getElementById('camera-modal');
 if (cameraElement) {
     cameraElement.parentNode.removeChild(cameraElement);
 }
+
+async function enviarImgParaAPI(imagem) {
+    const formData = new FormData();
+    formData.append('image', imagem);
+    const response = await fetch('https://api.imgbb.com/1/upload?key=d40dec01f29b3e891bdcb3fc528e2c6e', {
+        method: 'POST',
+        body: formData
+    });
+    const data = await response.json();
+    return data.data.url;
+}
+
 // Função para abrir a câmera
 function abrirCamera() {
     document.getElementById('modal-selecao-imagem').style.display = 'none';
@@ -428,10 +441,11 @@ async function enviarImagemParaBackend(imagemBlob, tipoImagem) {
     }
 }
 
-// Fecha o modal de seleção de imagem
-document.getElementById('close-imagem').addEventListener('click', () => {
-    document.getElementById('modal-selecao-imagem').style.display = 'none';
-});
+// Atualize a função selecionarOpcao para abrir o próximo modal
+function selecionarOpcao(tipo) {
+    document.getElementById('modal-escanear-rotulo').style.display = 'none';
+    mostrarModalImagem(); // Abre o próximo modal
+}
 
 function selecionarAlimento(id, nome) {
     const quantidade = prompt(`Quantas gramas de ${nome} você deseja adicionar?`);
@@ -449,6 +463,29 @@ function abrirModal() {
 function fecharModal() {
     document.getElementById("modal-alimentos").style.display = "none";
     document.getElementById("pesquisa-alimento").value = "";
+}
+
+async function processarImagem(tipoImagem, linkImagem) {
+    try {
+        //console.log('Processando imagem do tipo:', tipoImagem);
+        // Aqui, obtenha o Blob da imagem capturada pela câmera ou gerenciador de arquivos
+        // const imagemBlob = await obterBlobDaImagem(); // Essa função pega da câmera ou galeria
+        // Envie a imagem e o tipo para o backend
+        const resultado = await enviarImagemParaBackend(linkImagem, tipoImagem);
+
+        // Exiba o resultado na interface
+        if (resultado) {
+            if (resultado.nome) {
+                alert(`Nome do produto: ${resultado.nome}`);
+            }
+            if (resultado.tabela) {
+                alert(`Tabela nutricional: ${JSON.stringify(resultado.tabela)}`);
+            }
+        }
+    } catch (error) {
+        console.error('Erro ao processar a imagem:', error);
+        alert('Erro ao processar a imagem.');
+    }
 }
  
 function removerDieta(){

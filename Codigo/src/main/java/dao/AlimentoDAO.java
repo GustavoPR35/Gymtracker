@@ -3,6 +3,7 @@ package dao;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -17,24 +18,38 @@ public class AlimentoDAO extends DAO {
     public void close() {
         super.close();
     }
+	private void realinharSequencia() throws SQLException {
+        // Primeiro, obtém o maior ID atual da tabela
+        String sqlMaxId = "SELECT MAX(id) AS maior_id FROM alimentos";
+        try (Statement stmt = conexao.createStatement(); ResultSet rs = stmt.executeQuery(sqlMaxId)) {
+            if (rs.next()) {
+                int maiorId = rs.getInt("maior_id");
+
+                // Realinha a sequência para garantir que o próximo ID seja maior que o maior ID atual
+                String sqlAlterSequence = "ALTER SEQUENCE alimentos_id_seq RESTART WITH " + (maiorId + 1);
+                try (Statement stmtAlter = conexao.createStatement()) {
+                    stmtAlter.execute(sqlAlterSequence);
+                }
+            }
+        }
+    }
 	public int insert(Alimento alimento) {
 		int generatedId = -1;
-        String sql = "INSERT INTO alimentos (ID, nome, calorias, carboidratos, proteinas, gordura) VALUES (?, ?, ?, ?, ?, ?)";
-
+        String sql = "INSERT INTO alimentos (nome, calorias, carboidratos, proteinas, gordura) VALUES (?, ?, ?, ?, ?)";
         try (PreparedStatement pst = conexao.prepareStatement(sql,  PreparedStatement.RETURN_GENERATED_KEYS)) {
-            pst.setInt(1, alimento.getId());
-            pst.setString(2, alimento.getNome());
-            pst.setInt(3, alimento.getCalorias());
-            pst.setDouble(4, alimento.getCarboidratos());
-            pst.setDouble(5, alimento.getProteinas());
-            pst.setDouble(6, alimento.getGordura());
-
+            pst.setString(1, alimento.getNome());
+            pst.setInt(2, alimento.getCalorias());
+            pst.setDouble(3, alimento.getCarboidratos());
+            pst.setDouble(4, alimento.getProteinas());
+            pst.setDouble(5, alimento.getGordura());
+			realinharSequencia();
             // Executando a inserção
             int rowsAffected = pst.executeUpdate();
             if (rowsAffected > 0) {
                 try (ResultSet generatedKeys = pst.getGeneratedKeys()) {
                     if (generatedKeys.next()) {
                         generatedId = generatedKeys.getInt(1); // Obtém o ID gerado
+						alimento.setId(generatedId);
                         return generatedId;
                     }
                 }

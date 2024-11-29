@@ -111,6 +111,7 @@ async function isProfissional(userId){
 
 async function displayWorkouts() {
     const usuarioLogado = JSON.parse(localStorage.getItem("usuarioLogado"));
+    if(!usuarioLogado) return;
     let fichaSelecionada = null;
     if(!usuarioLogado) return;
     try {

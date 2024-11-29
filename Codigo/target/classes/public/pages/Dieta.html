@@ -91,7 +91,31 @@
                     <button class="save-button" id="fats-save" style="display: none;">Salvar</button>
                 </div>
             </div>
-            <button id="scan-label">Escanear Rótulo</button>
+            <!-- Botão Escanear Rótulo -->
+            <button id="scan-label" class="scan-button">Escanear Rótulo</button>
+            <!-- Modal de Escolha -->
+            <div id="modal-escanear-rotulo" class="modal">
+                <div class="modal-content">
+                    <span id="close-escanear" class="close">&times;</span>
+                    <h2>O que deseja escanear?</h2>
+                    <ul>
+                        <li class="modal-option" onclick="selecionarOpcao('alimento')">Somente Alimento</li>
+                        <li class="modal-option" onclick="selecionarOpcao('alimento-com-tabela')">Alimento com Tabela Nutricional</li>
+                        <li class="modal-option" onclick="selecionarOpcao('tabela')">Somente Tabela Nutricional</li>
+                    </ul>
+                </div>
+            </div>
+            <!-- Modal de Seleção de Modo de Imagem -->
+            <div id="modal-selecao-imagem" class="modal">
+                <div class="modal-content">
+                    <span class="close" onclick="fecharModalSelecaoImagem()">&times;</span>
+                    <h2>Como deseja enviar a imagem?</h2>
+                    <ul>
+                        <li class="modal-option" onclick="abrirGaleria()">Escolher da Galeria</li>
+                        <li class="modal-option" onclick="abrirCamera()">Abrir Câmera</li>
+                    </ul>
+                </div>
+            </div>
             <button id="add-alimento" onclick="abrirModal()">Adicionar alimento</button>
             <button id="remover-dieta" onclick="removerDieta()">Remover dieta</button>
         </section>

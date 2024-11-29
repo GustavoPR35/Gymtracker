@@ -1,6 +1,5 @@
 package app;
 
-
 import service.AlimentoService;
 import service.AnuncioService;
 import service.ContratoService;
@@ -10,6 +9,7 @@ import service.ExercicioService;
 import service.Ficha_ExerciciosService;
 import service.FichasService;
 import service.ProfissionalService;
+import service.IAService;
 import service.SelecionadosService;
 import service.UsuarioService;
 import static spark.Spark.delete;

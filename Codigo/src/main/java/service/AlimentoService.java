@@ -31,7 +31,7 @@ public class AlimentoService {
 			return "{ \"mensagem\": \"Anuncio adicionado com sucesso\", \"id\": " + idGerado + " }";
 		} else {
 			response.status(500); // 500 Internal Server Error
-			return "{ \"mensagem\": \"Erro ao adicionar o anuncio\" }";
+			return "{ \"mensagem\": \"Erro ao adicionar o alimento\" }";
 		}
 	}
 	public Object getAlimentos(Request request, Response response) {
