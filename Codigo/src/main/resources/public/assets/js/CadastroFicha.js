@@ -89,19 +89,14 @@ async function displayFichas() {
                     radioButton.id = `ficha-${ficha.id_ficha}`;
                     fichaDiv.setAttribute("id", "loaded-ficha");
                     fichaDiv.addEventListener('click', function() {
-                        window.location.href = `CadastroExercicio.html?id_ficha=${ficha.id_ficha}`;
+                        event.stopPropagation();
+                        selecionarFicha(usuarioLogado.id, ficha.id_ficha);
+                        displayFichas();
                     });
                     if (fichaSelecionada && fichaSelecionada.id_ficha === ficha.id_ficha) {
                         radioButton.checked = true;
                         fichaDiv.classList.add("ficha-selecionada");
                     }
-                    radioButton.addEventListener('click', function(event) {
-                        event.stopPropagation();
-                        if (radioButton.checked) {
-                            selecionarFicha(usuarioLogado.id, ficha.id_ficha);
-                        }
-                        displayFichas(); // Atualiza a lista de fichas após a seleção
-                    });
                     let fichaDelete = document.createElement('span');
                     if(ficha.id_criador == usuarioLogado.id){
                         fichaDelete.innerHTML = `<i class="fa-solid fa-trash"></i>`;
@@ -113,9 +108,16 @@ async function displayFichas() {
                     } else {
                         fichaDelete.style.display = "hidden";
                     }
+                    let fichaSee = document.createElement('span');
+                    fichaSee.innerHTML = `<i class="fa-solid fa-eye"></i>`;
+                    fichaSee.addEventListener('click', function() {
+                        window.location.href = `CadastroExercicio.html?id_ficha=${ficha.id_ficha}`;
+                    })
+                    radioContainer.style.display = "hidden";
                     radioContainer.appendChild(radioButton);
                     fichaDiv.appendChild(nomeFicha);
                     fichaDiv.appendChild(radioContainer);
+                    fichaDiv.appendChild(fichaSee);
                     fichaDiv.appendChild(fichaDelete);
                     fichasList.appendChild(fichaDiv);
                 });
