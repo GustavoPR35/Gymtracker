@@ -62,6 +62,7 @@ async function carregarAnuncios() {
             const itemsContainer = document.getElementById('menu_dos_cards');
             itemsContainer.innerHTML = "Nenhum anúncio disponível.";
             itemsContainer.style.borderStyle = "none";
+            itemsContainer.style.backgroundColor = "#1a1a1a"
             return [];
         }
     } catch (error) {
