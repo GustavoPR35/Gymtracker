@@ -223,17 +223,17 @@ document.addEventListener("DOMContentLoaded", async function () {
             modal.style.display = "none";
         }
     });
-    if (profissional.isPersonal && profissional.isNutricionista) {
+    if (profissional && profissional.isPersonal && profissional.isNutricionista) {
         tipoServicoSelect.disabled = false; // Habilita o select
         tipoServicoSelect.querySelectorAll('option').forEach(option => {option.disabled = false;}); // Habilita todas as opções
     }
-    else if (profissional.isPersonal) {
+    else if (profissional && profissional.isPersonal) {
         tipoServicoSelect.disabled = false; // Habilita o select
         tipoServicoSelect.querySelectorAll('option').forEach(option => {
             option.disabled = option.value === 'dieta' || option.value === 'ambos';
         });
     }
-    else if (profissional.isNutricionista) {
+    else if (profissional && profissional.isNutricionista) {
         tipoServicoSelect.disabled = false; // Habilita o select
         tipoServicoSelect.querySelectorAll('option').forEach(option => {
             option.disabled = option.value === 'treino' || option.value === 'ambos';
