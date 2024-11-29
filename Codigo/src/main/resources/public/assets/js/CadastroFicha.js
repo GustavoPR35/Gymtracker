@@ -88,10 +88,17 @@ async function displayFichas() {
                     radioButton.name = 'ficha-selecionada';
                     radioButton.id = `ficha-${ficha.id_ficha}`;
                     fichaDiv.setAttribute("id", "loaded-ficha");
+
+                    fichaDiv.addEventListener('click', function() {
+                        event.stopPropagation();
+                        selecionarFicha(usuarioLogado.id, ficha.id_ficha);
+                        displayFichas();
+
                     fichaDiv.addEventListener('click', function(event) {
                         event.stopPropagation();
                         selecionarFicha(usuarioLogado.id, ficha.id_ficha);
                         displayFichas(); // Atualiza a lista de fichas após a seleção
+
                     });
                     if (fichaSelecionada && fichaSelecionada.id_ficha === ficha.id_ficha) {
                         radioButton.checked = true;
