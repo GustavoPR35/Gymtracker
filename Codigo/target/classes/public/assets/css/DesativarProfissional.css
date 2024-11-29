@@ -135,6 +135,25 @@ div.container-nav {
     box-shadow: 0 6px 10px rgba(0, 0, 0, 0.15);
 }
 
+.cancelar-contrato, .cancelar-btn {
+    margin-top: 10px;
+    background-color: #ff0000;
+    transition: 0.3s ease-in-out;
+    padding: 5px;
+    font-weight: bold;
+    border: solid 5px #ff0000;
+    border-radius: 10px;
+    cursor: pointer;
+    color: white;
+}
+
+.cancelar-contrato:hover, .cancelar-btn:hover {
+    cursor: pointer;
+    border: solid 5px #cf0000;
+    background-color: #cf0000;
+    box-shadow: 0 6px 10px rgba(0, 0, 0, 0.15);
+}
+
 @media screen and (max-width: 800px) {
     body{
         overflow-x: hidden;
