@@ -35,9 +35,9 @@ public class Aplicacao {
 	
 	public static void main(String[] args) {
 		
-		port(4928);
+		port(4919);
 		
-		staticFiles.externalLocation("C:\\Users\\Pichau\\Desktop\\gymt\\plmg-cc-ti2-2024-2-g30-gymtracker\\Codigo\\src\\main\\resources\\public");
+		staticFiles.externalLocation("C:\\Users\\PC\\Documents\\GitHub\\plmg-cc-ti2-2024-2-g30-gymtracker\\Codigo\\src\\main\\resources\\public");
 		
 		get("/exercicios", (request, response) -> exercicioService.obterTodosExercicios(request, response) );
 
@@ -103,17 +103,23 @@ public class Aplicacao {
 
 		get("/profissional/:id", (request, response) -> profissionalService.get(request, response));
 
+		delete("/profissional/:id", (request, response) -> profissionalService.remove(request, response));
+
 		post("/anuncio/criar", (request, response) -> anuncioService.add(request, response));
 
 		get("/anuncio/listar", (request, response) -> anuncioService.listar(request, response));
 
 		get("/anuncio/get/:id", (request, response) -> anuncioService.get(request, response));
 
+		delete("/anuncio/:id", (request, response) -> anuncioService.remove(request, response));
+
 		post("/contrato/adicionar", (request, response) -> contratoService.add(request, response));
 
 		get("/contrato/listar", (request, response) -> contratoService.list(request, response));
 
 		get("/contrato/listar/:id", (request, response) -> contratoService.listById(request, response));
+
+		delete("/contrato/:id", (request, response) -> contratoService.remove(request, response));
 
 		post("/selecionados/cadastro", (request, response) -> selecionadoService.add(request, response));
 

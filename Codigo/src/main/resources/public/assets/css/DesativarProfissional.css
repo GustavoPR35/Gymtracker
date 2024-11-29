@@ -80,6 +80,61 @@ div.container-nav {
     transition: 0.3s;
 }
 
+#container {
+    border: solid 2px #ff6600;
+    border-radius: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    margin: 20px;
+}
+
+#info-contratos {
+    display: flex;
+    flex: 1;
+    gap: 16px;
+    padding: 20px;
+    background-color: #2c2c2c;
+    border-radius: 10px;
+}
+
+.card {
+    background-color: #646464;
+    color: rgb(196, 196, 196);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    border-right: solid;
+    border-bottom: solid;
+    border-width: 2px;
+    border-color: #e47e39;
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 10px rgba(0, 0, 0, 0.15);
+}
+
+#cancelarBtn {
+    background-color: #ff0000;
+    transition: 0.3s ease-in-out;
+    padding: 10px;
+    font-weight: bold;
+    border: solid 5px #ff0000;
+    border-radius: 10px;
+    cursor: pointer;
+    color: white;
+}
+
+#cancelarBtn:hover {
+    cursor: pointer;
+    border: solid 5px #cf0000;
+    background-color: #cf0000;
+    transform: translateY(-5px);
+    box-shadow: 0 6px 10px rgba(0, 0, 0, 0.15);
+}
+
 @media screen and (max-width: 800px) {
     body{
         overflow-x: hidden;

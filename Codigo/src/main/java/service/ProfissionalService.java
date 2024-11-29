@@ -64,4 +64,23 @@ public class ProfissionalService {
 			return "Erro ao buscar profissional: " + e.getMessage();
 		}
     }
+	public Object remove(Request request, Response response) {
+		try {
+        	int id_profissional = Integer.parseInt(request.params(":id"));
+			boolean status = profissionalDAO.remove(id_profissional);
+        	if (status) {
+                response.status(204); // No Content
+                return "Profissional removido com sucesso.";
+			} else {
+				response.status(500);
+				return "Não foi possível remover o profissional.";
+			}
+		} catch (NumberFormatException e) {
+			response.status(400);
+			return "ID deve ser um número";
+		} catch (Exception e) {
+			response.status(500);
+			return "Erro ao deletar profissional: " + e.getMessage();
+		}
+	}
 }
