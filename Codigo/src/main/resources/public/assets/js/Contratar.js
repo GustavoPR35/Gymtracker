@@ -206,6 +206,7 @@ document.addEventListener("DOMContentLoaded", async function () {
                 if (response.ok) {
                     alert("Anúncio criado com sucesso!");
                     modal.style.display = "none";
+                    this.location.reload();
                 } else {
                     alert("Erro ao criar o anúncio. Tente novamente.");
                 }
