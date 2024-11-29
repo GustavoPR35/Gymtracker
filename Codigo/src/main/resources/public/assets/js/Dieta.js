@@ -307,15 +307,6 @@ document.addEventListener('DOMContentLoaded', async function () {
         window.location.href = "Login.html";
         return;
     }
-    if(await isProfissional(usuarioLogado.id)){
-        backButton[0].onclick = function() {
-            window.location.href = "ServicosAtuais.html";
-        };
-    } else {
-        backButton[0].onclick = function() {
-            window.location.href = "SelecaoDieta.html";
-        };
-    }
     try {
         const response = await fetch(`/dieta/${idDieta}`);
         if(!response.ok){
@@ -336,6 +327,15 @@ document.addEventListener('DOMContentLoaded', async function () {
         scanBtn.style.display = "block";
         addAlimento.style.display = "block";
         removerBtn.style.display = "block";
+    }
+    if(await isProfissional(usuarioLogado.id) && dietaSelecionada.idUsuario != usuarioLogado.id){
+        backButton[0].onclick = function() {
+            window.location.href = "ServicosAtuais.html";
+        };
+    } else {
+        backButton[0].onclick = function() {
+            window.location.href = "SelecaoDieta.html";
+        };
     }
     atualizarMacros(getDietaId());
     carregarDieta();

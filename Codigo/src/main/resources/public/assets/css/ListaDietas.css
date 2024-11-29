@@ -157,6 +157,7 @@ i.fa-solid {
         border-radius: 5px;
         border-color: var(--laranja-gt);
         width: 100%;
+        transition: 0.3s ease-in-out;
     }
 
     #btn-visualizar-dieta:enabled:active {
@@ -213,6 +214,12 @@ input#btn-visualizar-dieta:enabled:hover{
     border-color: #b84900;
 }
 
+#btn-visualizar-dieta:hover {
+    cursor:pointer;
+    background-color: #b84900;
+    border-color: #b84900;
+}
+
 #btn-abrir-criacao:hover {
     cursor: pointer;
     background-color: #b84900;
@@ -256,6 +263,7 @@ input#btn-visualizar-dieta:enabled:hover{
 #btn-tst-criar-dietas {
     box-sizing: border-box;
     margin-top: 15px;
+    transition: 0.3s ease-in-out;
     color: white;
     font-weight: bold;
     background-color: var(--laranja-gt);
@@ -263,6 +271,12 @@ input#btn-visualizar-dieta:enabled:hover{
     border-radius: 5px;
     border-color: var(--laranja-gt);
     height: 35px;
+}
+
+#btn-tst-criar-dietas:hover {
+    cursor: pointer;
+    background-color: #b84900;
+    border-color: #b84900;
 }
 
 #container-criar-dieta input {
@@ -276,6 +290,15 @@ input#btn-visualizar-dieta:enabled:hover{
 
 #container-criar-dieta label {
     font-weight: bold;
+}
+
+#cardDieta {
+    display: flex;
+    width: 100%;
+}
+
+#cardDieta.dieta-selecionada label.dieta {
+    box-shadow: 0 1px 10px #ff6600;
 }
 
 /*Fim*/
