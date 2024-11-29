@@ -1,6 +1,7 @@
 let urlParams = new URLSearchParams(window.location.search);
 let idFicha = urlParams.get('id_ficha');
 let possoEditar = false;
+let userIsCreator = false;
 
 function capitalizeFirstLetter(string) {
     return string.charAt(0).toUpperCase() + string.slice(1);
@@ -18,6 +19,26 @@ async function isProfissional(userId){
     } catch (error) {
         console.error("Erro: ", error);
         return false;
+    }
+}
+
+async function deletarFicha() {
+    try {
+        const response = await fetch(`/fichas/${idFicha}`, {
+            method: 'DELETE'
+        });
+        if (!response.ok) {
+            throw new Error('Erro ao deletar ficha');
+        }
+        alert('Ficha deletada com sucesso');
+        if(userIsCreator){
+            window.location.href = "CadastroFicha.html";
+        } else {
+            window.location.href = "ServicosAtuais.html";
+        }
+    } catch (error) {
+        console.error('Erro ao deletar ficha:', error);
+        alert('Erro ao deletar ficha');
     }
 }
 
@@ -74,12 +95,15 @@ async function showExercises(fichaSelecionada) {
                         exercicioObs.innerHTML += exercicio.observacoes ? exercicio.observacoes : "Sem observações";
 
                         const exercicioDelete = document.createElement('span');
-                        exercicioDelete.innerHTML += `<i class="fa-solid fa-trash"></i>`;
-                        exercicioDelete.classList.add("ficha-delete-btn");
-                        exercicioDelete.addEventListener('click', async function() {
-                            await deletarExercicio(fichaSelecionada.id_ficha, exercicio.id_exercicio, dia);
-                            showExercises(); // Atualiza a lista de exercícios após a exclusão
-                        });
+
+                        if(possoEditar){
+                            exercicioDelete.innerHTML += `<i class="fa-solid fa-trash"></i>`;
+                            exercicioDelete.classList.add("ficha-delete-btn");
+                            exercicioDelete.addEventListener('click', async function() {
+                                await deletarExercicio(fichaSelecionada.id_ficha, exercicio.id_exercicio, dia);
+                                showExercises();
+                            });
+                        }
 
                         exercicioItem.appendChild(exercicioNome);
                         exercicioItem.appendChild(exercicioRegiao);
@@ -218,54 +242,95 @@ async function editarExercicio(exercicioItem, exercicio, id_ficha, dia) {
     const exercicioRegiao = document.createElement('span');
     exercicioRegiao.setAttribute("class", "exerc-regiao");
     exercicioRegiao.innerHTML += "Região: " + exercicio.regiao;
+    let exerciciosReps = document.createElement('span');
+    let exerciciosSets = document.createElement('span');
+    let exerciciosPeso = document.createElement('span');
+    let exercicioObsButton = document.createElement('span');
+    let exercicioObsEdit = document.createElement('span');
+    if(possoEditar){
+        exercicioReps = document.createElement('input');
+        exercicioReps.setAttribute("class", "exerc-reps");
+        exercicioReps.type = "number";
+        exercicioReps.value = exercicio.reps;
+        exercicioReps.addEventListener('click', function(event) {
+            event.stopPropagation();
+        });
 
-    const exercicioReps = document.createElement('input');
-    exercicioReps.setAttribute("class", "exerc-reps");
-    exercicioReps.type = "number";
-    exercicioReps.value = exercicio.reps;
-    exercicioReps.addEventListener('click', function(event) {
-        event.stopPropagation();
-    });
+        exercicioSets = document.createElement('input');
+        exercicioSets.setAttribute("class", "exerc-sets");
+        exercicioSets.type = "number";
+        exercicioSets.value = exercicio.sets;
+        exercicioSets.addEventListener('click', function(event) {
+            event.stopPropagation();
+        });
 
-    const exercicioSets = document.createElement('input');
-    exercicioSets.setAttribute("class", "exerc-sets");
-    exercicioSets.type = "number";
-    exercicioSets.value = exercicio.sets;
-    exercicioSets.addEventListener('click', function(event) {
-        event.stopPropagation();
-    });
+        exercicioPeso = document.createElement('input');
+        exercicioPeso.setAttribute("class", "exerc-peso");
+        exercicioPeso.type = "number";
+        exercicioPeso.value = exercicio.peso;
+        exercicioPeso.addEventListener('click', function(event) {
+            event.stopPropagation();
+        });
+    } else {
+        exercicioReps = document.createElement('span');
+        exercicioReps.setAttribute("class", "exerc-reps");
+        exercicioReps.innerHTML += exercicio.reps + " Reps";
 
-    const exercicioPeso = document.createElement('input');
-    exercicioPeso.setAttribute("class", "exerc-peso");
-    exercicioPeso.type = "number";
-    exercicioPeso.value = exercicio.peso;
-    exercicioPeso.addEventListener('click', function(event) {
-        event.stopPropagation();
-    });
+        exercicioSets = document.createElement('span');
+        exercicioSets.setAttribute("class", "exerc-sets");
+        exercicioSets.innerHTML += exercicio.sets + " Sets";
 
-    const exercicioObsButton = document.createElement('button');
-    exercicioObsButton.setAttribute("class", "exerc-obs-button");
-    exercicioObsButton.innerHTML = "Ver Observação";
-    exercicioObsButton.addEventListener('click', function(event) {
-        event.stopPropagation();
-        alert(exercicio.observacoes);
-    });
-
-    const exercicioObsEdit = document.createElement('textarea');
-    exercicioObsEdit.setAttribute("class", "exerc-obs-edit");
-    exercicioObsEdit.value = exercicio.observacoes;
-    exercicioObsEdit.addEventListener('click', function(event) {
-        event.stopPropagation();
-    });
-
+        exercicioPeso = document.createElement('span');
+        exercicioPeso.setAttribute("class", "exerc-peso");
+        exercicioPeso.innerHTML += exercicio.peso + " Kg";
+    }
+    if(possoEditar && userIsCreator){
+        exercicioObsButton = document.createElement('button');
+        exercicioObsButton.setAttribute("class", "exerc-obs-button");
+        exercicioObsButton.innerHTML = "Ver Observação";
+        exercicioObsButton.addEventListener('click', function(event) {
+            event.stopPropagation();
+            alert(exercicio.observacoes);
+        });
+        exercicioObsEdit = document.createElement('textarea');
+        exercicioObsEdit.setAttribute("class", "exerc-obs-edit");
+        exercicioObsEdit.value = exercicio.observacoes;
+        exercicioObsEdit.addEventListener('click', function(event) {
+            event.stopPropagation();
+        });
+    } else if (possoEditar && !userIsCreator){ 
+        exercicioObsButton = document.createElement('button');
+        exercicioObsButton.setAttribute("class", "exerc-obs-button");
+        exercicioObsButton.innerHTML = "Ver Observação";
+        exercicioObsButton.addEventListener('click', function(event) {
+            event.stopPropagation();
+            alert(exercicio.observacoes);
+        });
+        exercicioObsEdit.style.display = "none";
+    } else {
+        exercicioObsButton.style.display = "none";
+        exercicioObsEdit = document.createElement('textarea');
+        exercicioObsEdit.setAttribute("class", "exerc-obs-edit");
+        exercicioObsEdit.value = exercicio.observacoes;
+        exercicioObsEdit.addEventListener('click', function(event) {
+            event.stopPropagation();
+        });
+    }
     const exercicioSave = document.createElement('button');
     exercicioSave.innerHTML = "Salvar";
-    exercicioSave.addEventListener('click', async function(event) {
-        event.stopPropagation();
-        await salvarExercicio(id_ficha, exercicio.id_exercicio, dia, exercicioReps.value, exercicioSets.value, exercicioPeso.value, exercicioObsEdit.value);
-        showExercises(fichaSelecionada); // Atualiza a lista de exercícios após a edição
-    });
-
+    if(possoEditar){
+        exercicioSave.addEventListener('click', async function(event) {
+            event.stopPropagation();
+            await salvarExercicio(id_ficha, exercicio.id_exercicio, dia, exercicioReps.value, exercicioSets.value, exercicioPeso.value, exercicioObsEdit.value);
+            showExercises(fichaSelecionada);
+        });
+    } else {
+        exercicioSave.addEventListener('click', async function(event) {
+            event.stopPropagation();
+            await salvarExercicio(id_ficha, exercicio.id_exercicio, dia, exercicio.reps, exercicio.sets, exercicio.peso, exercicioObsEdit.value);
+            showExercises(fichaSelecionada);
+        });
+    }
     exercicioItem.appendChild(exercicioNome);
     exercicioItem.appendChild(exercicioRegiao);
     exercicioItem.appendChild(exercicioReps);
@@ -279,7 +344,9 @@ async function editarExercicio(exercicioItem, exercicio, id_ficha, dia) {
 document.addEventListener('DOMContentLoaded', async function() {
     const usuarioLogado = JSON.parse(localStorage.getItem('usuarioLogado'));
     const onlyProfissional = document.getElementById('onlyProfissional');
+    const removerFichaBtn = document.getElementById('remover-ficha-btn');
     onlyProfissional.style.display = 'none';
+    removerFichaBtn.style.display = 'none';
     if(await isProfissional(usuarioLogado.id)){
         onlyProfissional.style.display = 'list-item';
     }
@@ -298,6 +365,12 @@ document.addEventListener('DOMContentLoaded', async function() {
     }
     if(fichaSelecionada.id_criador == usuarioLogado.id){
         possoEditar = true;
+        removerFichaBtn.innerHTML = "Remover Ficha";
+        removerFichaBtn.style.display = "flex";
+        removerFichaBtn.setAttribute("id", "removerFichaBtn");
+    }
+    if(fichaSelecionada.id_criador == fichaSelecionada.id_usuario){
+        userIsCreator = true;
     }
     if(possoEditar){
         const addExerciseBtns = document.querySelectorAll(".add-exercicio-btn");

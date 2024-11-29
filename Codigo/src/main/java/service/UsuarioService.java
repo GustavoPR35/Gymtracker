@@ -57,22 +57,21 @@ public class UsuarioService {
 			usuario.setFotoPerfil("https://i.ibb.co/kK77dWF/user.png");
 	        int idGerado = usuarioDAO.insert(usuario); // Insere o usuário e obtém o ID gerado
 
-			// O insert retorna -1 se houver algum erro ao inserir o usuário
-	        if (idGerado != -1) {
-	            response.status(201); // Status HTTP 201 Created
-	            response.redirect("/pages/Login.html");
-	            return null;
-	        } else {
-	            response.status(500); // 500 Internal Server Error
-	            return "Erro ao cadastrar o usuário.";
-	        }
-	    } catch (NumberFormatException e) {
-	        response.status(400); // 400 Bad Request
-	        return "Código deve ser um número.";
-	    } catch (Exception e) {
-	        response.status(500); // 500 Internal Server Error
-	        return "Erro ao cadastrar o usuário: " + e.getMessage();
-	    }
+			if (idGerado != -1) {
+				response.status(201);
+				response.type("application/json");
+				return "{\"idGerado\":" + idGerado + "}";
+			} else {
+				response.status(500);
+				return "Erro ao cadastrar o usuário.";
+			}
+		} catch (NumberFormatException e) {
+			response.status(400);
+			return "Altura e peso devem ser números.";
+		} catch (Exception e) {
+			response.status(500);
+			return "Erro ao cadastrar o usuário: " + e.getMessage();
+		}
 	}
 	/*
 	 * Efetuar login

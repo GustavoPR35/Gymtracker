@@ -111,7 +111,6 @@ public class Ficha_ExerciciosService {
             int id_ficha = Integer.parseInt(request.params(":id_ficha"));
             int id_exercicio = Integer.parseInt(request.params(":id_exercicio"));
             String diaSemana = request.params(":dia_semana");
-
             JsonObject jsonObject = gson.fromJson(request.body(), JsonObject.class);
             int reps = jsonObject.get("reps").getAsInt();
             int sets = jsonObject.get("sets").getAsInt();
@@ -123,7 +122,6 @@ public class Ficha_ExerciciosService {
             }
 
             boolean status = ficha_exerciciosDAO.update(id_ficha, id_exercicio, diaSemana, reps, sets, peso, observacoes);
-
             if (status) {
                 response.status(200); // OK
                 return "Exercício atualizado com sucesso.";

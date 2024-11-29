@@ -88,11 +88,16 @@ function logout(){
     window.location.href = "Home.html";
 }
 
-window.onload = function() {
+document.addEventListener('DOMContentLoaded', async function() {
     const usuarioLogado = JSON.parse(localStorage.getItem('usuarioLogado'));
+    let onlyProfissional = document.getElementById('onlyProfissional');
+    onlyProfissional.style.display = 'none';
     if (!usuarioLogado) {
         window.location.href = "Login.html";
         return;
+    }
+    if(await isProfissional(usuarioLogado.id)){
+        onlyProfissional.style.display = 'list-item';
     }
     document.getElementById('nome-cadastro').value = usuarioLogado.nome;
     document.getElementById('altura-cadastro').value = usuarioLogado.altura;
@@ -107,5 +112,5 @@ window.onload = function() {
             return atualizarDadosUsuario(event);
         })
     })
-}
+});
 
