@@ -22,7 +22,7 @@ public class DAO implements AutoCloseable {
 	
 	static {
         Properties props = new Properties();
-        try (FileInputStream fis = new FileInputStream("C:\\Users\\Pichau\\Desktop\\gymt\\plmg-cc-ti2-2024-2-g30-gymtracker\\config.properties")) {
+        try (FileInputStream fis = new FileInputStream("/app/config.properties")) {
             props.load(fis);
             driverName = "org.postgresql.Driver";
             serverName = props.getProperty("DB_SERVER_NAME");
