@@ -265,6 +265,174 @@ async function atualizarMacros(idDieta) {
         console.error('Erro na requisição:', error);
     }
 }
+
+function mostrarModalImagem() {
+    const modalImagem = document.getElementById('modal-selecao-imagem');
+    modalImagem.style.display = 'block';
+    // Fecha o modal ao clicar fora
+    window.addEventListener('click', (event) => {
+        if (event.target === modalImagem) {
+            modalImagem.style.display = 'none';
+        }
+    });
+}
+
+// Função para abrir a galeria
+function abrirGaleria() {
+    document.getElementById('modal-selecao-imagem').style.display = 'none';
+    const input = document.createElement('input');
+    input.type = 'file';
+    input.accept = 'image/*';
+    input.onchange = async (event) => {
+        const file = event.target.files[0];
+        if (file) {
+            await processarImagem('alimento'); // Processa a imagem escolhida
+        }
+    };
+    input.click();
+}
+const cameraElement = document.getElementById('camera-modal');
+if (cameraElement) {
+    cameraElement.parentNode.removeChild(cameraElement);
+}
+// Função para abrir a câmera
+function abrirCamera() {
+    document.getElementById('modal-selecao-imagem').style.display = 'none';
+    if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+        navigator.mediaDevices.getUserMedia({ video: true })
+            .then((stream) => {
+                // Cria um modal em tela cheia para a câmera
+                const cameraModal = document.createElement('div');
+                cameraModal.id = 'camera-modal';
+                cameraModal.innerHTML = `
+                    <div class="camera-fullscreen">
+                        <span class="close" id="close-camera-modal">&times;</span>
+                        <video id="camera-video" autoplay></video>
+                        <button id="capture-photo" class="capture-button">Tirar Foto</button>
+                    </div>
+                `;
+                document.body.appendChild(cameraModal);
+                const video = document.getElementById('camera-video');
+                video.srcObject = stream;
+                // Função para fechar o modal da câmera
+                const fecharCamera = () => {
+                    // Para o fluxo da câmera
+                    stream.getTracks().forEach((track) => track.stop());
+                    // Força a remoção do modal e do vídeo
+                    if (cameraModal) {
+                        cameraModal.remove();
+                    }
+                    const cameraElement = document.getElementById('camera-modal');
+                    if (cameraElement) {
+                        cameraElement.parentNode.removeChild(cameraElement);
+                    }
+                };
+                // Fecha o modal da câmera ao clicar no "X"
+                document.getElementById('close-camera-modal').addEventListener('click', fecharCamera);
+                // Evento para capturar a foto
+                document.getElementById('capture-photo').addEventListener('click', async () => {
+                    try {
+                        // Cria um canvas para capturar a imagem do vídeo
+                        const canvas = document.createElement('canvas');
+                        canvas.width = video.videoWidth;
+                        canvas.height = video.videoHeight;
+                        canvas.getContext('2d').drawImage(video, 0, 0, canvas.width, canvas.height);
+                        // Converte a imagem capturada para um Blob
+                        const dataUrl = canvas.toDataURL('image/png');
+                        const blob = await (await fetch(dataUrl)).blob();
+                        // Fecha a tela da câmera imediatamente após capturar a foto
+                        fecharCamera();
+                        // Envia a imagem capturada para processamento (executa em segundo plano)
+                        processImage(blob).catch((error) => {
+                            console.error('Erro ao processar a imagem:', error);
+                            alert('Erro ao processar a imagem.');
+                        });
+                    } catch (error) {
+                        alert('Erro ao capturar a foto: ' + error.message);
+                        fecharCamera(); // Fecha a câmera mesmo em caso de erro
+                    }
+                });
+            })
+            .catch((error) => {
+                alert('Erro ao acessar a câmera: ' + error.message);
+            });
+    } else {
+        alert('Câmera não disponível no dispositivo.');
+    }
+}
+
+async function enviarImagemParaBackend(imagemBlob, tipoImagem) {
+    try {
+        const formData = new FormData();
+        formData.append('imagem', imagemBlob);
+        formData.append('tipoImagem', tipoImagem);
+        let imgData = new URLSearchParams(formData);
+
+        // Enviar imagem para o backend
+        const response = await fetch('/IA/analisarTabelaNutri', {
+            method: 'POST',
+            body: imgData,
+        });
+        if (!response.ok) {
+            throw new Error(`Erro ao processar imagem no backend: ${response.statusText}`);
+        }
+
+        // Obter o resultado da análise
+        const resultado = await response.json();
+        console.log('Resultado do backend:', resultado);
+
+        // Solicitar ao usuário o nome do alimento
+        const inputUsuario = prompt("Qual o nome do alimento?");
+        if (!inputUsuario) {
+            throw new Error("Nome do alimento não fornecido.");
+        }
+
+        // Criar o objeto do alimento
+        const formAlimento = {
+            nome: inputUsuario,
+            calorias: parseInt(resultado.calorias),
+            carboidratos: parseFloat(resultado.carboidratos),
+            proteinas: parseFloat(resultado.proteinas),
+            gordura: parseFloat(resultado.gordura),
+        };
+
+        // Enviar os dados do alimento para o backend
+        const alimentoResponse = await fetch("/alimentos/adicionar", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+            },
+            body: JSON.stringify(formAlimento),
+        });
+
+        if (!alimentoResponse.ok) {
+            throw new Error("Erro ao adicionar alimento.");
+        }
+
+        const resposta = await alimentoResponse.json();
+
+        // Solicitar ao usuário a quantidade desejada
+        const quantidade = prompt("Digite a quantidade desejada:");
+        if (!quantidade || isNaN(quantidade)) {
+            throw new Error("Quantidade inválida fornecida.");
+        }
+
+        // Adicionar alimento com a quantidade fornecida
+        await adicionarAlimento(resposta.id, quantidade);
+
+        alert("Alimento adicionado com sucesso!");
+        return resultado;
+    } catch (error) {
+        console.error('Erro ao enviar a imagem:', error);
+        alert('Erro ao processar a imagem no backend.');
+    }
+}
+
+// Fecha o modal de seleção de imagem
+document.getElementById('close-imagem').addEventListener('click', () => {
+    document.getElementById('modal-selecao-imagem').style.display = 'none';
+});
+
 function selecionarAlimento(id, nome) {
     const quantidade = prompt(`Quantas gramas de ${nome} você deseja adicionar?`);
     if (quantidade && !isNaN(quantidade)) {
@@ -342,6 +510,20 @@ document.addEventListener('DOMContentLoaded', async function () {
     let scanBtn = document.getElementById("scan-label");
     let addAlimento = document.getElementById("add-alimento");
     let removerBtn = document.getElementById("remover-dieta");
+    const scanButton = document.getElementById('scan-label');
+    const modal = document.getElementById('modal-escanear-rotulo');
+    const closeModal = document.getElementById('close-escanear');
+    scanButton.addEventListener('click', () => {
+        modal.style.display = 'block';
+    });
+    closeModal.addEventListener('click', () => {
+        modal.style.display = 'none';
+    });
+    window.addEventListener('click', (event) => {
+        if (event.target === modal) {
+            modal.style.display = 'none';
+        }
+    });
     scanBtn.style.display = "none";
     addAlimento.style.display = "none";
     removerBtn.style.display = "none";
