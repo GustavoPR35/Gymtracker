@@ -33,6 +33,13 @@
             </div>
         </nav>
     </header>
+    <header id="header-mobile">
+        <nav class="navbar-mobile">
+            <div class="container-nav-mobile">
+                <button class="back-button" onclick="window.location.href='Home.html'">&#x2190;</button>
+            </div>
+        </nav>
+    </header>
     <div id="modalPagamento" style="display:none;">
         <div id="modalPagamentoContent">
             <h2>Realize o pagamento via PIX</h2>
@@ -55,7 +62,7 @@
                 <textarea id="descricao" name="descricao" rows="4" required></textarea>
                 <label for="preco">Preço (R$):</label>
                 <input type="number" id="preco" name="preco" min="0" step="0.01" required>
-                <button type="submit">Enviar</button>
+                <button type="submit">Criar</button>
             </form>
         </div>
     </div>
@@ -78,13 +85,6 @@
         <div id="menu_dos_cards">
         </div>
     </div>
-    <header id="header-mobile">
-        <nav class="navbar-mobile">
-            <div class="container-nav-mobile">
-                <button class="back-button" onclick="window.location.href='Home.html'">&#x2190;</button>
-            </div>
-        </nav>
-    </header>
     <!-- Barra de navegação fixa na parte inferior -->
     <nav id="bottom-nav">
         <a href="SelecaoDieta.html" class="nav-link"><i class="fas fa-apple-alt"></i></a>
