@@ -109,7 +109,7 @@ function criarFormularioExercicios(exercicios) {
 
         const span = document.createElement('span');
         span.className = 'exercicio-nome';
-        span.innerHTML = exercicio.nome + " - " + `<span class="exerc-equipamento">${exercicio.equipamento}</span>`;
+        span.innerHTML = exercicio.nome;
 
         const spanInfo = document.createElement('span');
         spanInfo.className = 'exercicio-info';

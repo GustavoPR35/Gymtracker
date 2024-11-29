@@ -2,17 +2,16 @@ package app;
 
 
 import service.AlimentoService;
+import service.AnuncioService;
+import service.ContratoService;
 import service.DietaAlimentoService;
 import service.DietaService;
 import service.ExercicioService;
 import service.Ficha_ExerciciosService;
 import service.FichasService;
 import service.ProfissionalService;
-import service.UsuarioService;
-import service.AnuncioService;
-import service.ContratoService;
 import service.SelecionadosService;
-
+import service.UsuarioService;
 import static spark.Spark.delete;
 import static spark.Spark.get;
 import static spark.Spark.port;
@@ -36,9 +35,9 @@ public class Aplicacao {
 	
 	public static void main(String[] args) {
 		
-		port(4919);
+		port(4928);
 		
-		staticFiles.externalLocation("/Codigo/src/main/resources/public");
+		staticFiles.externalLocation("C:\\Users\\Pichau\\Desktop\\gymt\\plmg-cc-ti2-2024-2-g30-gymtracker\\Codigo\\src\\main\\resources\\public");
 		
 		get("/exercicios", (request, response) -> exercicioService.obterTodosExercicios(request, response) );
 

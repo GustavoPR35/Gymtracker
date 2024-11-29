@@ -155,7 +155,7 @@ async function displayWorkouts() {
                     exerciseInfoButton.setAttribute("id", "exerc-info-button-span");
 
                     exerciseItself.innerHTML += 
-                    `<span class="exerc-nome">${exercicio.nome} - <span class="exerc-equipamento">${exercicio.equipamento}</span></span><br>
+                    `<span class="exerc-nome">${exercicio.nome}</span><br>
                     <span class="exerc-regiao"> Região: ${capitalizeFirstLetter(exercicio.regiao)}</span><br>
                     <span class="exerc-sets">Sets: ${exercicio.sets}</span> | <span class="exerc-reps"> Reps: ${exercicio.reps}</span><br>
                     <span class="exerc-carga">Carga: ${exercicio.peso} Kg</span><br>

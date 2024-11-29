@@ -46,14 +46,36 @@ async function carregarDieta() {
         const response = await fetch(`/dieta/${dietaId}`); // Substitua pela sua rota correta
         if (response.ok) {
             const dieta = await response.json();
+            //let caloriasTotal = Math.round(dieta.caloriasTotal * Math.pow(10, 2)) / Math.pow(10, 2);
             let carboTotal = Math.round(dieta.carboTotal * Math.pow(10, 2)) / Math.pow(10, 2);
             let proteinaTotal = Math.round(dieta.proteinaTotal * Math.pow(10, 2)) / Math.pow(10, 2);
             let gorduraTotal = Math.round(dieta.gorduraTotal * Math.pow(10, 2)) / Math.pow(10, 2);
+            let caloriasTotal = (carboTotal * 4) + (proteinaTotal * 4) + (gorduraTotal * 9);
             document.querySelector('h1').innerText = dieta.nome;
             document.title = dieta.nome + " - Gymtracker";
             document.getElementById('carbs-value').innerText = carboTotal + " g";
             document.getElementById('proteins-value').innerText = proteinaTotal + " g";
             document.getElementById('fats-value').innerText = gorduraTotal + " g";
+
+            /* CALCULO PRAS BARRA DE PORTENCAGEM */
+            let porcentagemCarbo = ((carboTotal * 4) / caloriasTotal) * 100;
+            let porcentagemProteina = ((proteinaTotal * 4) / caloriasTotal) * 100;
+            let porcentagemGordura = ((gorduraTotal * 9) / caloriasTotal) * 100;
+
+            document.getElementById('porcentagemCarb').style.width = porcentagemCarbo + "%";
+            document.getElementById('porcentagemProteina').style.width = porcentagemProteina + "%";
+            document.getElementById('porcentagemGordura').style.width = porcentagemGordura + "%";
+
+            if (caloriasTotal == 0) {
+                document.getElementById('visualPorcentagemCarb').innerText = "0%";
+                document.getElementById('visualPorcentagemProteina').innerText =  "0%";
+                document.getElementById('visualPorcentagemGordura').innerText =  "0%";
+            } else {
+                document.getElementById('visualPorcentagemCarb').innerText = porcentagemCarbo.toFixed(2) + "%";
+                document.getElementById('visualPorcentagemProteina').innerText =  porcentagemProteina.toFixed(2) + "%";
+                document.getElementById('visualPorcentagemGordura').innerText =  porcentagemGordura.toFixed(2) + "%";
+            }
+
         } else {
             console.error('Erro ao carregar dieta:', response.statusText);
         }
@@ -208,14 +230,34 @@ async function atualizarMacros(idDieta) {
         });
         if (response.ok) {
             const dieta = await response.json();
-            let caloriasTotal = Math.round(dieta.caloriasTotal * Math.pow(10, 2)) / Math.pow(10, 2);
+            //let caloriasTotal = Math.round(dieta.caloriasTotal * Math.pow(10, 2)) / Math.pow(10, 2);
             let carboTotal = Math.round(dieta.carboTotal * Math.pow(10, 2)) / Math.pow(10, 2);
             let proteinaTotal = Math.round(dieta.proteinaTotal * Math.pow(10, 2)) / Math.pow(10, 2);
             let gorduraTotal = Math.round(dieta.gorduraTotal * Math.pow(10, 2)) / Math.pow(10, 2);
-            document.getElementById('total-calorias').innerText = caloriasTotal + " kcal";
+            let caloriasTotal = (carboTotal * 4) + (proteinaTotal * 4) + (gorduraTotal * 9);
+            document.getElementById('total-calorias').innerText = caloriasTotal.toFixed(2) + " kcal";
             document.getElementById('carbs-value').innerText = carboTotal + " g";
             document.getElementById('proteins-value').innerText = proteinaTotal + " g";
             document.getElementById('fats-value').innerText = gorduraTotal + " g";
+
+            /* CALCULO PRAS BARRA DE PORTENCAGEM */
+            let porcentagemCarbo = ((carboTotal * 4) / caloriasTotal) * 100;
+            let porcentagemProteina = ((proteinaTotal * 4) / caloriasTotal) * 100;
+            let porcentagemGordura = ((gorduraTotal * 9) / caloriasTotal) * 100;
+
+            document.getElementById('porcentagemCarb').style.width = porcentagemCarbo + "%";
+            document.getElementById('porcentagemProteina').style.width = porcentagemProteina + "%";
+            document.getElementById('porcentagemGordura').style.width = porcentagemGordura + "%";
+
+            if (caloriasTotal == 0) {
+                document.getElementById('visualPorcentagemCarb').innerText = "0%";
+                document.getElementById('visualPorcentagemProteina').innerText =  "0%";
+                document.getElementById('visualPorcentagemGordura').innerText =  "0%";
+            } else {
+                document.getElementById('visualPorcentagemCarb').innerText = porcentagemCarbo.toFixed(2) + "%";
+                document.getElementById('visualPorcentagemProteina').innerText =  porcentagemProteina.toFixed(2) + "%";
+                document.getElementById('visualPorcentagemGordura').innerText =  porcentagemGordura.toFixed(2) + "%";
+            }
         } else {
             console.error('Erro ao atualizar os macros');
         }

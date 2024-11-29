@@ -117,7 +117,9 @@ div.container-nav {
 #container-principal {
     display: flex;
     flex-wrap: wrap;
+    flex-direction: column;
     margin: 20px;
+    gap: 2.5rem;
 }
 
 #menu_de_filtros {
@@ -126,14 +128,42 @@ div.container-nav {
     gap: 10px;
     width: 200px;
     padding: 10px;
-    background-color: gray;
+    border-style: solid;
+    border-width: 1px;
+    border-radius: 25px;
+    border-color: #e47e39;
+    background-color: #272727;
+    align-self: center;
+    padding: 20px;
+    font-weight: bold;
+}
+#btn_criar_anuncio {
+    color: white;
+    background-color: #4d4d4d;
+    border-style: solid;
+    border-width: 2px;
+    border-radius: 10px;
+    border-color: #e47e39;
+    padding: 7.5px;
+    font-weight: bold;
+    cursor: pointer;
+}
+#btn_criar_anuncio:hover {
+    background-color: #5c5c5c
 }
 
-
 #menu_dos_cards {
-    margin-left: 50px;
+    display: flex;
+    flex-wrap: wrap;
     flex: 4;
-    background-color: #04AA6D;
+    flex-direction: row;
+    border-style: solid;
+    border-width: 1px;
+    border-radius: 25px;
+    border-color: burlywood;
+    background-color: #272727;
+    align-self: center;
+    justify-self: center;
 }
 
 /* Estilo do Modal */
@@ -162,10 +192,50 @@ div.container-nav {
     color: black;
     border-radius: 10px;
 }
+.modal-content {
+    background-color: #313131;
+    color: white;
+    border-color: #e47e39;
+}
+.modal-content button {
+    color: white;
+    background-color: #4d4d4d;
+    border-style: solid;
+    border-width: 2px;
+    border-radius: 10px;
+    border-color: #e47e39;
+    padding: 7.5px;
+    font-weight: bold;
+    cursor: pointer;
+}
+.modal-content button:hover {
+    background-color: #5c5c5c
+}
+.modal-content h2 {
+    text-align: center;
+    margin-top: 0px;
+}
+#form_criar_anuncio {
+    gap: 1rem;
+}
 
 #modalPagamentoContent {
     justify-content: space-between;
     align-items: center;
+}
+#confirmarPagamento {
+    color: white;
+    background-color: #313131;
+    border-style: solid;
+    border-width: 2px;
+    border-radius: 10px;
+    border-color: #e47e39;
+    padding: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+#confirmarPagamento:hover {
+    background-color: #5c5c5c
 }
 
 #form_criar_anuncio {
@@ -180,17 +250,21 @@ div.container-nav {
     font-size: 28px;
     font-weight: bold;
     cursor: pointer;
+    align-self: flex-end;
 }
 
 .close:hover,
 .close:focus {
-    color: black;
+    color: white;
     text-decoration: none;
 }
 
 .card {
-    border: 1px solid #ddd;
-    border-radius: 10px;
+    flex: 1 1 calc(25% - 10px); /* 25% da largura menos o espaçamento */
+    box-sizing: border-box; /* Inclui padding e border na largura total */
+    background-color: #313131;
+    border: 3px solid #e47e39;
+    border-radius: calc(25px - 15px);
     padding: 15px;
     margin: 10px;
     width: 300px;
@@ -204,6 +278,22 @@ div.container-nav {
     border-radius: 50%;
     object-fit: cover;
     margin-bottom: 10px;
+}
+
+.contratar-btn {
+    color: white;
+    background-color: #4d4d4d;
+    border-style: solid;
+    border-width: 2px;
+    border-radius: 10px;
+    border-color: #e47e39;
+    padding: 15px;
+    font-weight: bold;
+    width: 100%;
+    cursor: pointer;
+}
+.contratar-btn:hover {
+    background-color: #5c5c5c
 }
 
 /* Estilo para a barra de navegação fixa na parte inferior */
@@ -232,6 +322,10 @@ div.container-nav {
 
     #new-schedule {
         margin-bottom: 55px; /* Pra barrinha de menu de celular n ficar tampando o botão */
+    }
+
+    #menu_dos_cards {
+        flex-direction: column;
     }
 
     #bottom-nav {
