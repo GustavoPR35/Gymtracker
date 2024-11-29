@@ -158,6 +158,8 @@ public class Aplicacao {
 		
 		get("/alimentos", (request, response) -> alimentoService.getAlimentos(request, response) );
 
+		post("/alimentos/adicionar", (request, response) -> alimentoService.add(request, response));
+
 		post("/usuario/cadastro", (request, response) -> usuarioService.add(request, response) );
 	
 		post("/usuario/login", (request, response) -> usuarioService.verificarLogin(request, response) );

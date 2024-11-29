@@ -486,6 +486,7 @@ async function enviarImagemParaBackend(imagemBlob, tipoImagem) {
         formData.append('tipoImagem', tipoImagem);
         let imgData = new URLSearchParams(formData);
 
+        // Enviar imagem para o backend
         const response = await fetch('/IA/analisarTabelaNutri', {
             method: 'POST',
             body: imgData,
@@ -494,8 +495,50 @@ async function enviarImagemParaBackend(imagemBlob, tipoImagem) {
             throw new Error(`Erro ao processar imagem no backend: ${response.statusText}`);
         }
 
+        // Obter o resultado da análise
         const resultado = await response.json();
         console.log('Resultado do backend:', resultado);
+
+        // Solicitar ao usuário o nome do alimento
+        const inputUsuario = prompt("Qual o nome do alimento?");
+        if (!inputUsuario) {
+            throw new Error("Nome do alimento não fornecido.");
+        }
+
+        // Criar o objeto do alimento
+        const formAlimento = {
+            nome: inputUsuario,
+            calorias: parseInt(resultado.calorias),
+            carboidratos: parseFloat(resultado.carboidratos),
+            proteinas: parseFloat(resultado.proteinas),
+            gordura: parseFloat(resultado.gordura),
+        };
+
+        // Enviar os dados do alimento para o backend
+        const alimentoResponse = await fetch("/alimentos/adicionar", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+            },
+            body: JSON.stringify(formAlimento),
+        });
+
+        if (!alimentoResponse.ok) {
+            throw new Error("Erro ao adicionar alimento.");
+        }
+
+        const resposta = await alimentoResponse.json();
+
+        // Solicitar ao usuário a quantidade desejada
+        const quantidade = prompt("Digite a quantidade desejada:");
+        if (!quantidade || isNaN(quantidade)) {
+            throw new Error("Quantidade inválida fornecida.");
+        }
+
+        // Adicionar alimento com a quantidade fornecida
+        await adicionarAlimento(resposta.id, quantidade);
+
+        alert("Alimento adicionado com sucesso!");
         return resultado;
     } catch (error) {
         console.error('Erro ao enviar a imagem:', error);

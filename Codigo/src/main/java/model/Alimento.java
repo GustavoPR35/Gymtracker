@@ -21,6 +21,10 @@ public class Alimento {
 		this.id = id; this.nome = nome; this.calorias = calorias; this.carboidratos = carboidratos;
 		this.proteinas = proteinas; this.gordura = gordura; this.quantidade = 0;
 	}
+	public Alimento(String nome, int calorias, double carboidratos, double proteinas, double gordura) {
+		this.nome = nome; this.calorias = calorias; this.carboidratos = carboidratos;
+		this.proteinas = proteinas; this.gordura = gordura; this.quantidade = 0;
+	}
 	public int getId() {
 		return this.id;
 	}

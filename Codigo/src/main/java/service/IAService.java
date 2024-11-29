@@ -74,11 +74,10 @@ public class IAService {
         }
         // Criando um mapa para serializar em JSON
         Map<String, Object> resultMap = new HashMap<>();
-        resultMap.put("portion", portion);
-        resultMap.put("calories", energy);
-        resultMap.put("carbohydrates", carbs);
-        resultMap.put("proteins", protein);
-        resultMap.put("fats", fat);
+        resultMap.put("calorias", energy);
+        resultMap.put("carboidratos", carbs);
+        resultMap.put("proteinas", protein);
+        resultMap.put("gordura", fat);
 
         // Serializando o mapa para JSON
         Gson gson = new Gson();
