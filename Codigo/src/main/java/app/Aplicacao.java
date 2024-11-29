@@ -37,7 +37,7 @@ public class Aplicacao {
 		
 		port(4928);
 		
-		staticFiles.externalLocation("/app/public");
+		staticFiles.externalLocation("C:\\Users\\PC\\Documents\\GitHub\\plmg-cc-ti2-2024-2-g30-gymtracker\\Codigo\\src\\main\\resources\\public");
 		
 		get("/exercicios", (request, response) -> exercicioService.obterTodosExercicios(request, response) );
 
