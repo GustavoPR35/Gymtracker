@@ -80,6 +80,7 @@ async function criarFichaTreino(idUsuario, nomeUsuario){
             });
             if (response.ok) {
                 alert("Ficha criada com sucesso.");
+                carregarContratos(usuarioLogado.id);
             } else {
                 alert("Erro ao criar ficha.");
             }
@@ -128,6 +129,7 @@ async function criarDieta(idUsuario, nomeUsuario){
             });
             if (response.ok) {
                 alert("Dieta criada com sucesso.");
+                carregarContratos(usuarioLogado.id);
             } else {
                 alert("Erro ao criar dieta.");
             }
@@ -223,9 +225,8 @@ async function carregarContratos(profissionalId) {
 }
 
 document.addEventListener('DOMContentLoaded', async function () {
-    const perfil = JSON.parse(localStorage.getItem('usuarioLogado'));
-    if(!await isProfissional(perfil.id)){
+    if(!await isProfissional(usuarioLogado.id)){
         window.location.href = 'Home.html';
     }
-    carregarContratos(perfil.id);
+    carregarContratos(usuarioLogado.id);
 })

@@ -1,3 +1,6 @@
+const usuarioLogado = JSON.parse(localStorage.getItem("usuarioLogado"));
+let isProcessing = false;
+
 async function isProfissional(userId){
     try {
         const response = await fetch(`/profissional/${userId}`)
@@ -13,11 +16,32 @@ async function isProfissional(userId){
     }
 }
 
+async function getSelecionado(){
+    const usuarioLogado = JSON.parse(localStorage.getItem('usuarioLogado'));
+    try {
+        const responseSelecionados = await fetch(`/selecionados/get/${usuarioLogado.id}`);
+        if (!responseSelecionados.ok) {
+            throw new Error("Erro ao obter dados selecionados.");
+        }
+        const selecionados = await responseSelecionados.json();
+
+        if (selecionados.id_dieta) {
+            const responseFicha = await fetch(`/dieta/${selecionados.id_dieta}`);
+            if (!responseFicha.ok) {
+                throw new Error("Erro ao obter a dieta.");
+            }
+            const dieta = await responseFicha.json();
+            return dieta;
+        }
+    } catch (error) {
+        console.error("Erro ao verificar dieta selecionada:", error);
+    }
+}
+
 // Função para habilitar/desabilitar o botão com base no input do nome da dieta
 function toggleButtonState() {
     const nomeDietaInput = document.getElementById('tst-nome-dieta');
     const viewButton = document.getElementById('btn-tst-criar-dietas');
-    
     // Verifica se o campo de entrada está vazio
     const isInputValid = nomeDietaInput.value.trim() !== '';
     
@@ -65,7 +89,6 @@ async function criarDieta() {
 
 async function listarDietas() {
     const usuarioLogado = JSON.parse(localStorage.getItem('usuarioLogado'));
-
     if (!usuarioLogado) {
         window.location.href = "Login.html";
         return;
@@ -92,28 +115,59 @@ async function listarDietas() {
     }
 }
 
-function preencherListaDietas(dietas) {
+async function selecionarDieta(idDieta) {
+    try {
+        const response = await fetch(`/selecionados/update`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ 
+                id_usuario: usuarioLogado.id,
+                id_dieta: idDieta 
+            }),
+        });
+
+        if (!response.ok) throw new Error('Erro ao atualizar a dieta selecionada.');
+    } catch (error) {
+        console.error('Erro ao selecionar dieta:', error);
+    }
+}
+
+async function preencherListaDietas(dietas) {
     const listaDietasContainer = document.querySelector('.lista-dietas');
+    let dietaSelecionada = await getSelecionado();
     listaDietasContainer.innerHTML = ''; // Limpa a lista antes de adicionar as dietas
 
+    if (dietaSelecionada) {
+        dietas = dietas.sort((a, b) => b.id === dietaSelecionada.id ? 1 : a.id === dietaSelecionada.id ? -1 : 0);
+    }
+
     dietas.forEach(dieta => {
+        const cardDieta = document.createElement('div');
+        cardDieta.setAttribute("id", "cardDieta");
         const label = document.createElement('label');
+        const input = document.createElement('input');
+        const span = document.createElement('span');
         label.classList.add('dieta');
         label.setAttribute('for', dieta.id);
-
-        const input = document.createElement('input');
         input.type = 'radio';
         input.id = dieta.id;
         input.name = 'id-dieta';
         input.value = dieta.id;
-
-        const span = document.createElement('span');
+        console.log(dietaSelecionada);
+        console.log(dieta);
+        if (dietaSelecionada && dieta.id === dietaSelecionada.id) {
+            input.checked = true;
+            cardDieta.classList.add("dieta-selecionada");
+        }
+        input.addEventListener('change', async function () {
+            await selecionarDieta(dieta.id);
+            preencherListaDietas(dietas);
+        });
         span.textContent = dieta.nome;
-
         label.appendChild(input);
         label.appendChild(span);
-
-        listaDietasContainer.appendChild(label);
+        cardDieta.appendChild(label);
+        listaDietasContainer.appendChild(cardDieta);
     });
 }
 

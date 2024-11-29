@@ -8,6 +8,28 @@
 //    }
 //}
 
+async function getSelecionado(){
+    const usuarioLogado = JSON.parse(localStorage.getItem('usuarioLogado'));
+    try {
+        const responseSelecionados = await fetch(`/selecionados/get/${usuarioLogado.id}`);
+        if (!responseSelecionados.ok) {
+            throw new Error("Erro ao obter dados selecionados.");
+        }
+        const selecionados = await responseSelecionados.json();
+
+        if (selecionados.id_ficha) {
+            const responseFicha = await fetch(`/fichas/getFicha/${selecionados.id_ficha}`);
+            if (!responseFicha.ok) {
+                throw new Error("Erro ao obter a ficha.");
+            }
+            const ficha = await responseFicha.json();
+            return ficha;
+        }
+    } catch (error) {
+        console.error("Erro ao verificar ficha selecionada:", error);
+    }
+}
+
 async function isProfissional(userId){
     try {
         const response = await fetch(`/profissional/${userId}`)
@@ -23,65 +45,118 @@ async function isProfissional(userId){
     }
 }
 
-function displayFichas() {
+async function displayFichas() {
     // Verifica se os dados do usuário estão armazenados no localStorage
     const usuarioLogado = JSON.parse(localStorage.getItem('usuarioLogado'));
 
     if (usuarioLogado && usuarioLogado.id) {
         const idUsuario = usuarioLogado.id;
 
-        fetch(`/fichas/${idUsuario}`)
-            .then(response => {
-                if (!response.ok) {
-                    throw new Error('Erro ao obter fichas');
-                }
-                return response.json(); // Converte a resposta JSON em um objeto JavaScript
-            })
-            .then(fichas => {
-                const fichasList = document.getElementById('created-fichas');
-                fichasList.innerHTML = ''; 
-                if (fichas.length > 0) {
-                    fichas.forEach((ficha, index) => {
-                        const nomeFicha = document.createElement('span');
-                        const fichaButtons = document.createElement('span');
-                        nomeFicha.innerHTML += `${ficha.nome}`;
-                        nomeFicha.classList.add("nome-da-ficha");
-                        fichaButtons.classList.add("ficha-buttons");
-                        const fichaDiv = document.createElement('div');
-                        fichaDiv.setAttribute("id", "loaded-ficha");
-                        fichaDiv.addEventListener('click', function() {
-                            // Armazena a ficha selecionada no localStorage com nome e id
-                            localStorage.setItem('fichaSelecionada', JSON.stringify({ id: ficha.id_ficha, nome: ficha.nome }));
-                            window.location.href = `CadastroExercicio.html?id_ficha=${ficha.id_ficha}`;
-                        });
+        try {
+            // Chama a função para obter a ficha selecionada
+            const fichaSelecionada = await getSelecionado(idUsuario);
 
-                        const fichaDelete = document.createElement('span');
-                        fichaDelete.innerHTML += `<i class="fa-solid fa-trash"></i>`;
-                        fichaDelete.addEventListener('click', async function(event) {
-                            event.stopPropagation(); // Impede que o clique no ícone de lixeira acione o clique na div da ficha
-                            await deletarFicha(ficha.id_ficha);
-                            displayFichas(); // Atualiza a lista de fichas após a exclusão
-                        });
+            // Obter todas as fichas do usuário
+            const responseFichas = await fetch(`/fichas/${idUsuario}`);
+            if (!responseFichas.ok) {
+                throw new Error('Erro ao obter fichas');
+            }
+            const fichas = await responseFichas.json();
 
-                        fichaDiv.appendChild(nomeFicha);
-                        fichaDiv.appendChild(fichaButtons);
-                        fichaDiv.appendChild(fichaDelete);
-                        fichasList.appendChild(fichaDiv);
-                    });
-                } else {
-                    const noFichasPlaceholder = document.createElement('span');
-                    noFichasPlaceholder.id = "sem-fichas";
-                    noFichasPlaceholder.textContent = "Nenhuma ficha cadastrada no sistema.";
-                    fichasList.appendChild(noFichasPlaceholder);
-                }
-            })
-            .catch(error => {
-                console.error('Erro:', error);
-                const fichasList = document.getElementById('created-fichas');
-                fichasList.innerHTML = '<span id="sem-fichas">Erro ao carregar fichas.</span>';
+            const fichasList = document.getElementById('created-fichas');
+            fichasList.innerHTML = ''; // Limpa a lista de fichas antes de preenchê-la
+
+            // Ordena as fichas para colocar a selecionada no topo, se existir
+            fichas.sort((a, b) => {
+                if (fichaSelecionada && a.id_ficha === fichaSelecionada.id_ficha) return -1;
+                if (fichaSelecionada && b.id_ficha === fichaSelecionada.id_ficha) return 1;
+                return 0;
             });
+
+            // Se existirem fichas, adiciona elas à lista
+            if (fichas.length > 0) {
+                fichas.forEach((ficha) => {
+                    const fichaDiv = document.createElement('div');
+                    const nomeFicha = document.createElement('span');
+                    nomeFicha.innerHTML += `${ficha.nome}`;
+                    nomeFicha.classList.add("nome-da-ficha");
+                    const radioContainer = document.createElement('span');
+                    radioContainer.classList.add('radio-container');
+                    const radioButton = document.createElement('input');
+                    radioButton.type = 'radio';
+                    radioButton.classList.add("ficha-radio");
+                    radioButton.name = 'ficha-selecionada';
+                    radioButton.id = `ficha-${ficha.id_ficha}`;
+                    fichaDiv.setAttribute("id", "loaded-ficha");
+                    fichaDiv.addEventListener('click', function() {
+                        window.location.href = `CadastroExercicio.html?id_ficha=${ficha.id_ficha}`;
+                    });
+                    if (fichaSelecionada && fichaSelecionada.id_ficha === ficha.id_ficha) {
+                        radioButton.checked = true;
+                        fichaDiv.classList.add("ficha-selecionada");
+                    }
+                    radioButton.addEventListener('click', function(event) {
+                        event.stopPropagation();
+                        if (radioButton.checked) {
+                            selecionarFicha(usuarioLogado.id, ficha.id_ficha);
+                        }
+                        displayFichas(); // Atualiza a lista de fichas após a seleção
+                    });
+                    let fichaDelete = document.createElement('span');
+                    if(ficha.id_criador == usuarioLogado.id){
+                        fichaDelete.innerHTML = `<i class="fa-solid fa-trash"></i>`;
+                        fichaDelete.addEventListener('click', async function(event) {
+                            event.stopPropagation(); 
+                            await deletarFicha(ficha.id_ficha);
+                            displayFichas(); 
+                        });
+                    } else {
+                        fichaDelete.style.display = "hidden";
+                    }
+                    radioContainer.appendChild(radioButton);
+                    fichaDiv.appendChild(nomeFicha);
+                    fichaDiv.appendChild(radioContainer);
+                    fichaDiv.appendChild(fichaDelete);
+                    fichasList.appendChild(fichaDiv);
+                });
+            } else {
+                const noFichasPlaceholder = document.createElement('span');
+                noFichasPlaceholder.id = "sem-fichas";
+                noFichasPlaceholder.textContent = "Nenhuma ficha cadastrada no sistema.";
+                fichasList.appendChild(noFichasPlaceholder);
+            }
+        } catch (error) {
+            console.error('Erro ao carregar as fichas:', error);
+            const fichasList = document.getElementById('created-fichas');
+            fichasList.innerHTML = '<span id="sem-fichas">Erro ao carregar fichas.</span>';
+        }
     } else {
         console.error('ID do usuário não encontrado no localStorage');
+    }
+}
+
+async function selecionarFicha(idUsuario, idFicha) {
+    try {
+        const response = await fetch('/selecionados/update', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+                id_usuario: idUsuario,
+                id_ficha: idFicha,
+            }),
+        });
+
+        if (!response.ok) {
+            throw new Error('Erro ao selecionar a ficha.');
+        }
+
+        const result = await response.json();
+        displayFichas();
+    } catch (error) {
+        console.error('Erro ao selecionar ficha:', error);
+        alert('Erro ao selecionar a ficha.');
     }
 }
 
@@ -126,16 +201,8 @@ document.addEventListener('DOMContentLoaded', async function() {
                 method: 'POST',
                 body: new URLSearchParams(formData)
             });
-
-            const data = await response.json();
-            const mensagemDiv = document.getElementById('mensagemDiv');
-
             if (response.ok) {
-                mensagemDiv.textContent = data.mensagem;
-                mensagemDiv.style.color = 'rgb(0, 204, 0)';
-            } else {
-                mensagemDiv.textContent = data.mensagem;
-                mensagemDiv.style.color = 'red';
+                displayFichas();
             }
         } catch (error) {
             console.error('Erro:', error);

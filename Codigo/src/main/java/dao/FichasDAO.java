@@ -153,15 +153,18 @@ public class FichasDAO extends DAO{
 
     public boolean delete(int id) {
         boolean status = false;
-        String sql = "DELETE FROM fichas WHERE id_ficha = ?";
-
-        try (PreparedStatement pst = conexao.prepareStatement(sql)) {
-            pst.setInt(1, id);
-            
-            int rowsAffected = pst.executeUpdate();
-	        status = (rowsAffected > 0);
+        try {
+            String sqlExercicios = "DELETE FROM ficha_exercicios WHERE id_ficha = ?";
+            String sqlFichas = "DELETE from fichas WHERE id_ficha = ?";
+            PreparedStatement pstEx = conexao.prepareStatement(sqlExercicios);
+            PreparedStatement pstFichas = conexao.prepareStatement(sqlFichas);
+            pstEx.setInt(1, id);
+            pstFichas.setInt(1, id);
+            pstEx.executeUpdate();
+            pstFichas.executeUpdate();
+            status = true;
         } catch (SQLException e) {
-            System.err.println("Erro ao deletar ficha: " + e.getMessage());
+            e.printStackTrace();
         }
         return status;
     }

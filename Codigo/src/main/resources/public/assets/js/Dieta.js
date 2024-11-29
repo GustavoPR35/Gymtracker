@@ -1,5 +1,6 @@
 let alimentosOriginais = [];
 let possoEditar = false;
+let userIsCreator = false;
 
 // Função para pegar o ID da dieta da URL
 function getDietaId() {
@@ -7,9 +8,21 @@ function getDietaId() {
     return urlParams.get('id');
 }
 
+async function isProfissional(userId){
+    try {
+        const response = await fetch(`/profissional/${userId}`)
+        if(response.ok){
+            return true
+        } 
+        return false;
+    } catch (error) {
+        console.error("Erro: ", error);
+        return false;
+    }
+}
+
 function adicionarAlimento(idAlimento, quantidade) {
     const idDieta = getDietaId(); // Supondo que você armazena o ID da dieta no localStorage
-    console.log(`id dieta: ${parseInt(idDieta)}, id alimento: ${parseInt(idAlimento)} qtd: ${parseFloat(quantidade)}`);
     fetch('/dieta/alimento/adicionar', {
         method: 'POST',
         headers: {
@@ -301,7 +314,11 @@ function removerDieta(){
         }).then(response => {
             if(response.ok) {
                 alert("Dieta removida com sucesso");
-                window.location.href = "SelecaoDieta.html";
+                if(userIsCreator){
+                    window.location.href = "SelecaoDieta.html";
+                } else {
+                    window.location.href = "ServicosAtuais.html";
+                }
             } else {
                 console.log("Erro ao remover a dieta");
             }
@@ -321,6 +338,7 @@ document.addEventListener('DOMContentLoaded', async function () {
     let usuarioLogado = JSON.parse(localStorage.getItem('usuarioLogado'));
     let idDieta = getDietaId();
     let dietaSelecionada = null;
+    let backButton = document.getElementsByClassName("back-button");
     let scanBtn = document.getElementById("scan-label");
     let addAlimento = document.getElementById("add-alimento");
     let removerBtn = document.getElementById("remover-dieta");
@@ -343,11 +361,23 @@ document.addEventListener('DOMContentLoaded', async function () {
     if(!(dietaSelecionada.idUsuario == usuarioLogado.id || dietaSelecionada.id_criador == usuarioLogado.id)){
         window.location.href = "Home.html";
     }
+    if(dietaSelecionada.idUsuario == dietaSelecionada.id_criador){
+        userIsCreator = true;
+    }
     if(dietaSelecionada.id_criador == usuarioLogado.id){
         possoEditar = true;
         scanBtn.style.display = "block";
         addAlimento.style.display = "block";
         removerBtn.style.display = "block";
+    }
+    if(await isProfissional(usuarioLogado.id) && dietaSelecionada.idUsuario != usuarioLogado.id){
+        backButton[0].onclick = function() {
+            window.location.href = "ServicosAtuais.html";
+        };
+    } else {
+        backButton[0].onclick = function() {
+            window.location.href = "SelecaoDieta.html";
+        };
     }
     atualizarMacros(getDietaId());
     carregarDieta();

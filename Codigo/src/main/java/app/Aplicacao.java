@@ -10,6 +10,7 @@ import service.ExercicioService;
 import service.Ficha_ExerciciosService;
 import service.FichasService;
 import service.ProfissionalService;
+import service.SelecionadosService;
 import service.UsuarioService;
 import static spark.Spark.delete;
 import static spark.Spark.get;
@@ -30,6 +31,7 @@ public class Aplicacao {
 	private static final ProfissionalService profissionalService = new ProfissionalService();
 	private static final AnuncioService anuncioService = new AnuncioService();
 	private static final ContratoService contratoService = new ContratoService();
+	private static final SelecionadosService selecionadoService = new SelecionadosService();
 	
 	public static void main(String[] args) {
 		
@@ -112,5 +114,11 @@ public class Aplicacao {
 		get("/contrato/listar", (request, response) -> contratoService.list(request, response));
 
 		get("/contrato/listar/:id", (request, response) -> contratoService.listById(request, response));
+
+		post("/selecionados/cadastro", (request, response) -> selecionadoService.add(request, response));
+
+		post("/selecionados/update", (request, response) -> selecionadoService.update(request, response));
+
+		get("/selecionados/get/:id", (request, response) -> selecionadoService.get(request, response));
 	}
 }

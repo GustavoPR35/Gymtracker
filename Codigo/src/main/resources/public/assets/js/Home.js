@@ -25,33 +25,57 @@ const diasDaSemana = {
     6: "Sábado" 
 }
 
-function verificarDiasDeTreino(){
-   let nomeFicha = localStorage.getItem('fichaSelecionada');
-   const fichas = JSON.parse(localStorage.getItem('fichas')) || [];
-   const fichaSelecionada = fichas.find(ficha => ficha.nome === nomeFicha) || null;
-   if(!fichaSelecionada || !fichaSelecionada.exercicios){
-       return [];
-   }
+async function verificarDiasDeTreino(){
+   const usuarioLogado = JSON.parse(localStorage.getItem('usuarioLogado'));
+   try {
+        // Requisição para obter a seleção do usuário
+        const responseSelecionados = await fetch(`/selecionados/get/${usuarioLogado.id}`);
+        if (!responseSelecionados.ok) {
+            throw new Error("Erro ao obter dados selecionados.");
+        }
+        const selecionados = await responseSelecionados.json();
 
-   const diasComTreino = [];
-   for(const dia in fichaSelecionada.exercicios){
-       if(fichaSelecionada.exercicios[dia].length > 0){
-           diasComTreino.push(dia);
-       }
-   }
-   return diasComTreino;
+        if (selecionados.id_ficha) {
+            const responseFicha = await fetch(`/fichas/getFicha/${selecionados.id_ficha}`);
+            if (!responseFicha.ok) {
+                throw new Error("Erro ao obter a ficha.");
+            }
+            const ficha = await responseFicha.json();
+            return ficha;
+        }
+    } catch (error) {
+        console.error("Erro ao verificar ficha selecionada:", error);
+    }
 }
 
-function displayFichaSelecionada() {
-    const divChangeFicha = document.getElementById('changeFicha');
-    const botaoAlterarFicha = document.createElement('button');
-    const fichaSelecionada = JSON.parse(localStorage.getItem('fichaSelecionada'));
+async function displayFichaSelecionada() {
+    let perfil = JSON.parse(localStorage.getItem('usuarioLogado'));
+    let divChangeFicha = document.getElementById('changeFicha');
+    let botaoAlterarFicha = document.createElement('button');
+    let fichaSelecionada = null;
+    try {
+        const responseSelecionados = await fetch(`/selecionados/get/${perfil.id}`);
+        if (!responseSelecionados.ok) {
+            throw new Error("Erro ao obter dados selecionados.");
+        }
+        const selecionados = await responseSelecionados.json();
+
+        if (selecionados.id_ficha) {
+            const responseFicha = await fetch(`/fichas/getFicha/${selecionados.id_ficha}`);
+            if (!responseFicha.ok) {
+                throw new Error("Erro ao obter a ficha.");
+            }
+            const ficha = await responseFicha.json();
+            fichaSelecionada = ficha;
+        }
+    } catch (error) {
+        console.error("Erro ao verificar ficha selecionada:", error);
+    }
     botaoAlterarFicha.innerHTML += `Alterar ficha exibida`;
     botaoAlterarFicha.setAttribute("id", "change-schedule");
     botaoAlterarFicha.onclick = function () {
         window.location.href = 'CadastroFicha.html';
     }
-    const perfil = JSON.parse(localStorage.getItem('usuarioLogado'));
     const nomeDaFichaSelecionada = document.createElement('span');
     if(perfil){
         if(fichaSelecionada){
@@ -85,9 +109,28 @@ async function isProfissional(userId){
 }
 
 async function displayWorkouts() {
-    let fichaSelecionada = JSON.parse(localStorage.getItem('fichaSelecionada'));
+    const usuarioLogado = JSON.parse(localStorage.getItem("usuarioLogado"));
+    let fichaSelecionada = null;
+    try {
+        // Requisição para obter a seleção do usuário
+        const responseSelecionados = await fetch(`/selecionados/get/${usuarioLogado.id}`);
+        if (!responseSelecionados.ok) {
+            throw new Error("Erro ao obter dados selecionados.");
+        }
+        const selecionados = await responseSelecionados.json();
+
+        if (selecionados.id_ficha) {
+            const responseFicha = await fetch(`/fichas/getFicha/${selecionados.id_ficha}`);
+            if (!responseFicha.ok) {
+                throw new Error("Erro ao obter a ficha.");
+            }
+            const ficha = await responseFicha.json();
+            fichaSelecionada = ficha;
+        }
+    } catch (error) {
+        console.error("Erro ao verificar ficha selecionada:", error);
+    }
     let nomeFicha = fichaSelecionada.nome;
- 
     try {
         const response = await fetch(`/fichas/${fichaSelecionada.id}/exercicios`);
         if (!response.ok) {
@@ -145,7 +188,6 @@ async function displayWorkouts() {
     } catch (error) {
         console.error('Erro ao obter exercícios:', error);
     }
-
 }
 
 //function displayIMC() {
