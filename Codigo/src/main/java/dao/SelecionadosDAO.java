@@ -50,8 +50,16 @@ public class SelecionadosDAO extends DAO {
 
 	    try (PreparedStatement pst = conexao.prepareStatement(sql)) {
 	        // Definindo os valores dos parâmetros
-	        pst.setInt(1, selecao.getIdFicha());
-	        pst.setInt(2, selecao.getIdDieta());
+            if (selecao.getIdFicha() == -1 || selecao.getIdFicha() == 0) {
+                pst.setNull(1, java.sql.Types.INTEGER);
+            } else {
+                pst.setInt(1, selecao.getIdFicha());
+            }
+            if (selecao.getIdDieta() == -1 || selecao.getIdDieta() == 0) {
+                pst.setNull(2, java.sql.Types.INTEGER);
+            } else {
+                pst.setInt(2, selecao.getIdDieta());
+            }
 	        pst.setInt(3, selecao.getIdUsuario()); 
 
 	        // Executando a atualização

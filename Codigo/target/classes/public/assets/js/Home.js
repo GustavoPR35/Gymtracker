@@ -51,10 +51,10 @@ async function verificarDiasDeTreino(){
 }
 
 async function displayFichaSelecionada() {
-    const perfil = JSON.parse(localStorage.getItem('usuarioLogado'));
-    const divChangeFicha = document.getElementById('changeFicha');
-    const botaoAlterarFicha = document.createElement('button');
-    const fichaSelecionada = null;
+    let perfil = JSON.parse(localStorage.getItem('usuarioLogado'));
+    let divChangeFicha = document.getElementById('changeFicha');
+    let botaoAlterarFicha = document.createElement('button');
+    let fichaSelecionada = null;
     try {
         const responseSelecionados = await fetch(`/selecionados/get/${perfil.id}`);
         if (!responseSelecionados.ok) {

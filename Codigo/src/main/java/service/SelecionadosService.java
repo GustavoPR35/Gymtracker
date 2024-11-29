@@ -64,7 +64,15 @@ public class SelecionadosService {
 			String body = request.body();
 			Gson gson = new Gson();
 			Selecionados selecao = gson.fromJson(body, Selecionados.class);
-	        selecionadosDAO.update(selecao);
+			int id_usuario = selecao.getIdUsuario();
+			Selecionados antigo = selecionadosDAO.get(id_usuario);
+			if (!(selecao.getIdFicha() == -1 || selecao.getIdFicha() == 0)) {
+                antigo.setIdFicha(selecao.getIdFicha());
+            }
+            if (!(selecao.getIdDieta() == -1 || selecao.getIdDieta() == 0)) {
+                antigo.setIdDieta(selecao.getIdDieta());
+            }
+	        selecionadosDAO.update(antigo);
 	        response.status(200);
 	        return "{ \"mensagem\": \"Quantidade atualizada com sucesso!\" }";
 	    } catch (Exception e) {
