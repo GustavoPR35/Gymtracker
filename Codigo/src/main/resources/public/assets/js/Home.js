@@ -113,6 +113,7 @@ async function displayWorkouts() {
     const usuarioLogado = JSON.parse(localStorage.getItem("usuarioLogado"));
     if(!usuarioLogado) return;
     let fichaSelecionada = null;
+    if(!usuarioLogado) return;
     try {
         // Requisição para obter a seleção do usuário
         const responseSelecionados = await fetch(`/selecionados/get/${usuarioLogado.id}`);

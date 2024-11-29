@@ -282,12 +282,13 @@ document.addEventListener("DOMContentLoaded", async function () {
     function filtrarItens() {
         const servico = filtroServico.value;
         const preco = filtroPreco.value;
-
         let filteredItems = items;
 
         // Filtrar por serviço
-        if (servico !== 'ambos') {
-            filteredItems = filteredItems.filter(item => item.dataset.servico === servico);
+        if (servico === 'treino') {
+            filteredItems = filteredItems.filter(item => item.dataset.servico === servico || item.dataset.servico == "ambos");
+        } else if (servico === 'dieta') {
+            filteredItems = filteredItems.filter(item => item.dataset.servico === servico || item.dataset.servico == "ambos");
         }
 
         // Ordenar por preço
@@ -299,7 +300,13 @@ document.addEventListener("DOMContentLoaded", async function () {
 
         // Limpar o contêiner e adicionar os itens filtrados
         itemsContainer.innerHTML = '';
-        filteredItems.forEach(item => itemsContainer.appendChild(item));
+        if(filteredItems.length > 0){
+            filteredItems.forEach(item => itemsContainer.appendChild(item));
+        } else {
+            itemsContainer.innerHTML = "Nenhum anúncio encontrado."
+            itemsContainer.style.border = "none";
+            itemsContainer.style.backgroundColor = "#1a1a1a";
+        }
     }
     if(anuncioExists){
         btnCriarAnuncio.style.display = "none";

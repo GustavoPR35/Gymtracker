@@ -146,6 +146,7 @@ div.container-nav {
     cursor: pointer;
     color: white;
 }
+
 .cancelar-contrato:hover, .cancelar-btn:hover {
     cursor: pointer;
     border: solid 5px #cf0000;

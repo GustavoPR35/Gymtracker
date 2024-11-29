@@ -282,7 +282,6 @@ document.addEventListener("DOMContentLoaded", async function () {
     function filtrarItens() {
         const servico = filtroServico.value;
         const preco = filtroPreco.value;
-
         let filteredItems = items;
 
         // Filtrar por serviço

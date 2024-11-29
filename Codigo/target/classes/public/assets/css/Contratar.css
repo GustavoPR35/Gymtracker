@@ -183,20 +183,23 @@ div.container-nav {
 .modal-content, #modalPagamentoContent {
     display: flex;
     flex-direction: column;
-    background-color: white;
+    gap: 2rem;
+    background-color: #2c2c2c;
+    color: white;
     margin: 10% auto;
     padding: 20px;
-    border: 1px solid #888;
+    border: 1px solid #e47e39;
     width: 80%;
     max-width: 500px;
-    color: black;
     border-radius: 10px;
 }
+
 .modal-content {
     background-color: #313131;
     color: white;
     border-color: #e47e39;
 }
+
 .modal-content button {
     color: white;
     background-color: #4d4d4d;

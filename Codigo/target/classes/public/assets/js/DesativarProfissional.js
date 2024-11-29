@@ -55,7 +55,7 @@ async function carregarAnuncios(profissionalId){
                 if (profissional.id == usuarioLogado.id) {
                     montarCard(anuncio, profissional);
                 } else {
-                    console.error(`Profissional com ID ${anuncio.profissionalId} não encontrado.`);
+                    cancelarProfissional();
                 }
             }
         } else {
@@ -146,6 +146,7 @@ async function carregarContratos(profissionalId) {
                         if (response.ok) {
                             alert('Contrato cancelado com sucesso!');
                             card.remove(); // Remove o card da página
+                            carregarContratos(usuarioLogado.id);
                         } else {
                             alert('Erro ao cancelar o contrato.');
                         }

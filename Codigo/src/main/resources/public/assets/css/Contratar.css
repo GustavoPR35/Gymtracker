@@ -193,11 +193,13 @@ div.container-nav {
     max-width: 500px;
     border-radius: 10px;
 }
+
 .modal-content {
     background-color: #313131;
     color: white;
     border-color: #e47e39;
 }
+
 .modal-content button {
     color: white;
     background-color: #4d4d4d;

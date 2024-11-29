@@ -353,6 +353,10 @@ div.container-nav {
     opacity: 1;
 }
 
+.radio-container {
+    display: none;
+}
+
 input[type="radio"] {
     width: 15px;
     height: 15px;
