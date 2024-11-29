@@ -472,6 +472,10 @@ footer {
     .nutri {
         width: 100%;
     }
+    .modal-content {
+        margin: 15% auto;
+        width: 80%;
+    }
 
     #lista_dos_alimentos_dieta li #alimento-item {
         flex-direction: column;

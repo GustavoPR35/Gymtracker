@@ -222,7 +222,7 @@ async function atualizarMacros(idDieta) {
             let proteinaTotal = Math.round(dieta.proteinaTotal * Math.pow(10, 2)) / Math.pow(10, 2);
             let gorduraTotal = Math.round(dieta.gorduraTotal * Math.pow(10, 2)) / Math.pow(10, 2);
             let caloriasTotal = (carboTotal * 4) + (proteinaTotal * 4) + (gorduraTotal * 9);
-            document.getElementById('total-calorias').innerText = caloriasTotal + " kcal";
+            document.getElementById('total-calorias').innerText = caloriasTotal.toFixed(2) + " kcal";
             document.getElementById('carbs-value').innerText = carboTotal + " g";
             document.getElementById('proteins-value').innerText = proteinaTotal + " g";
             document.getElementById('fats-value').innerText = gorduraTotal + " g";
