@@ -51,7 +51,7 @@ async function showExercises(fichaSelecionada) {
 
                         const exercicioNome = document.createElement('span');
                         exercicioNome.setAttribute("class", "exerc-nome");
-                        exercicioNome.innerHTML += exercicio.nome + " - " + `<span class="exerc-equipamento">${exercicio.equipamento}</span>`;
+                        exercicioNome.innerHTML += exercicio.nome;
 
                         const exercicioRegiao = document.createElement('span');
                         exercicioRegiao.setAttribute("class", "exerc-regiao");
