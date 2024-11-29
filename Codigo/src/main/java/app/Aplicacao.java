@@ -32,13 +32,16 @@ public class Aplicacao {
 	private static final AnuncioService anuncioService = new AnuncioService();
 	private static final ContratoService contratoService = new ContratoService();
 	private static final SelecionadosService selecionadoService = new SelecionadosService();
+	private static final IAService iaService = new IAService();
 	
 	public static void main(String[] args) {
 		
 		port(4928);
 		
 		staticFiles.externalLocation("C:\\Users\\PC\\Documents\\GitHub\\plmg-cc-ti2-2024-2-g30-gymtracker\\Codigo\\src\\main\\resources\\public");
-		
+
+		post("/IA/analisarTabelaNutri", (request, response) -> iaService.analisarTabelaNutri(request, response));
+
 		get("/exercicios", (request, response) -> exercicioService.obterTodosExercicios(request, response) );
 
 		get("/exercicios/:id", (request, response) -> exercicioService.obterExercicioPorId(request, response));
@@ -88,6 +91,8 @@ public class Aplicacao {
 		get("/dieta/:id_dieta", (request, response) -> dietaService.getDietaById(request, response));		
 		
 		post("/dieta/criar", (request, response) -> dietaService.criarDieta(request, response));
+
+		post("/alimentos/adicionar", (request, response) -> alimentoService.add(request, response));
 		
 		get("/alimentos", (request, response) -> alimentoService.getAlimentos(request, response) );
 
