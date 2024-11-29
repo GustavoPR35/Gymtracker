@@ -1,6 +1,10 @@
+
+
+
 let alimentosOriginais = [];
 let possoEditar = false;
 
+console.log('Dieta.js carregado');
 // Função para pegar o ID da dieta da URL
 function getDietaId() {
     const urlParams = new URLSearchParams(window.location.search);
@@ -311,3 +315,307 @@ document.addEventListener('DOMContentLoaded', async function () {
     carregarDieta();
     listarAlimentosDaDieta();
 })
+
+document.addEventListener('DOMContentLoaded', () => {
+    // Seleciona o botão e o modal
+    const scanButton = document.getElementById('scan-label');
+    const modal = document.getElementById('modal-escanear-rotulo');
+    const closeModal = document.getElementById('close-escanear');
+
+    // Abre o modal ao clicar no botão "Escanear Rótulo"
+    scanButton.addEventListener('click', () => {
+        modal.style.display = 'block';
+    });
+
+    // Fecha o modal ao clicar no botão "x"
+    closeModal.addEventListener('click', () => {
+        modal.style.display = 'none';
+    });
+
+    // Fecha o modal ao clicar fora do conteúdo
+    window.addEventListener('click', (event) => {
+        if (event.target === modal) {
+            modal.style.display = 'none';
+        }
+    });
+});
+
+// Função para mostrar o segundo modal de escolha do modo de imagem
+function mostrarModalImagem() {
+    const modalImagem = document.getElementById('modal-selecao-imagem');
+    modalImagem.style.display = 'block';
+
+    // Fecha o modal ao clicar fora
+    window.addEventListener('click', (event) => {
+        if (event.target === modalImagem) {
+            modalImagem.style.display = 'none';
+        }
+    });
+}
+
+// Fecha o modal de seleção de imagem
+document.getElementById('close-imagem').addEventListener('click', () => {
+    document.getElementById('modal-selecao-imagem').style.display = 'none';
+});
+
+// Atualize a função selecionarOpcao para abrir o próximo modal
+function selecionarOpcao(tipo) {
+    document.getElementById('modal-escanear-rotulo').style.display = 'none';
+    mostrarModalImagem(); // Abre o próximo modal
+}
+
+function fecharModalSelecaoImagem() {
+    const modalSelecaoImagem = document.getElementById('modal-selecao-imagem');
+    if (modalSelecaoImagem) {
+        modalSelecaoImagem.style.display = 'none';
+    }
+}
+
+
+// Função para abrir a galeria
+function abrirGaleria() {
+    document.getElementById('modal-selecao-imagem').style.display = 'none';
+    const input = document.createElement('input');
+    input.type = 'file';
+    input.accept = 'image/*';
+    input.onchange = async (event) => {
+        const file = event.target.files[0];
+        if (file) {
+            await processarImagem('alimento'); // Processa a imagem escolhida
+        }
+    };
+    input.click();
+}
+
+const cameraElement = document.getElementById('camera-modal');
+if (cameraElement) {
+    cameraElement.parentNode.removeChild(cameraElement);
+}
+
+// Função para abrir a câmera
+function abrirCamera() {
+    document.getElementById('modal-selecao-imagem').style.display = 'none';
+
+    if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+        navigator.mediaDevices.getUserMedia({ video: true })
+            .then((stream) => {
+                // Cria um modal em tela cheia para a câmera
+                const cameraModal = document.createElement('div');
+                cameraModal.id = 'camera-modal';
+                cameraModal.innerHTML = `
+                    <div class="camera-fullscreen">
+                        <span class="close" id="close-camera-modal">&times;</span>
+                        <video id="camera-video" autoplay></video>
+                        <button id="capture-photo" class="capture-button">Tirar Foto</button>
+                    </div>
+                `;
+                document.body.appendChild(cameraModal);
+
+                const video = document.getElementById('camera-video');
+                video.srcObject = stream;
+
+                // Função para fechar o modal da câmera
+                const fecharCamera = () => {
+                    // Para o fluxo da câmera
+                    stream.getTracks().forEach((track) => track.stop());
+
+                    // Força a remoção do modal e do vídeo
+                    if (cameraModal) {
+                        cameraModal.remove();
+                    }
+                    const cameraElement = document.getElementById('camera-modal');
+                    if (cameraElement) {
+                        cameraElement.parentNode.removeChild(cameraElement);
+                    }
+                };
+
+                // Fecha o modal da câmera ao clicar no "X"
+                document.getElementById('close-camera-modal').addEventListener('click', fecharCamera);
+
+                // Evento para capturar a foto
+                document.getElementById('capture-photo').addEventListener('click', async () => {
+                    try {
+                        // Cria um canvas para capturar a imagem do vídeo
+                        const canvas = document.createElement('canvas');
+                        canvas.width = video.videoWidth;
+                        canvas.height = video.videoHeight;
+                        canvas.getContext('2d').drawImage(video, 0, 0, canvas.width, canvas.height);
+
+                        // Converte a imagem capturada para um Blob
+                        const dataUrl = canvas.toDataURL('image/png');
+                        const blob = await (await fetch(dataUrl)).blob();
+
+                        // Fecha a tela da câmera imediatamente após capturar a foto
+                        fecharCamera();
+
+                        // Envia a imagem capturada para processamento (executa em segundo plano)
+                        processImage(blob).catch((error) => {
+                            console.error('Erro ao processar a imagem:', error);
+                            alert('Erro ao processar a imagem.');
+                        });
+                    } catch (error) {
+                        alert('Erro ao capturar a foto: ' + error.message);
+                        fecharCamera(); // Fecha a câmera mesmo em caso de erro
+                    }
+                });
+            })
+            .catch((error) => {
+                alert('Erro ao acessar a câmera: ' + error.message);
+            });
+    } else {
+        alert('Câmera não disponível no dispositivo.');
+    }
+}
+
+async function enviarImagemParaBackend(imagemBlob, tipoImagem) {
+    try {
+        const formData = new FormData();
+        formData.append('imagem', imagemBlob);
+        formData.append('tipoImagem', tipoImagem);
+
+        const response = await fetch('/ia/processarImagem', {
+            method: 'POST',
+            body: formData,
+        });
+
+        if (!response.ok) {
+            throw new Error(`Erro ao processar imagem no backend: ${response.statusText}`);
+        }
+
+        const resultado = await response.json();
+        console.log('Resultado do backend:', resultado);
+        return resultado;
+    } catch (error) {
+        console.error('Erro ao enviar a imagem:', error);
+        alert('Erro ao processar a imagem no backend.');
+    }
+}
+
+// Exemplo de uso no fluxo:
+async function handleProcessarImagem(tipoImagem) {
+    // Aqui você obtém o blob da imagem (a partir da câmera ou galeria)
+    const imagemBlob = await obterBlobDaImagem(); // Crie essa função para capturar o blob
+    const resultado = await enviarImagemParaBackend(imagemBlob, tipoImagem);
+    console.log('Resultado da IA:', resultado);
+
+    // Atualize a interface com os resultados
+    if (resultado) {
+        if (resultado.nome) {
+            alert(`Nome do produto: ${resultado.nome}`);
+        }
+        if (resultado.tabela) {
+            alert(`Tabela nutricional: ${JSON.stringify(resultado.tabela)}`);
+        }
+    }
+}
+
+// Função para capturar o tipo selecionado e enviar para o backend
+async function processarImagem(tipoImagem) {
+    try {
+        console.log('Processando imagem do tipo:', tipoImagem);
+        // Aqui, obtenha o Blob da imagem capturada pela câmera ou gerenciador de arquivos
+        const imagemBlob = await obterBlobDaImagem(); // Essa função pega da câmera ou galeria
+
+        // Envie a imagem e o tipo para o backend
+        const resultado = await enviarImagemParaBackend(imagemBlob, tipoImagem);
+
+        // Exiba o resultado na interface
+        if (resultado) {
+            if (resultado.nome) {
+                alert(`Nome do produto: ${resultado.nome}`);
+            }
+            if (resultado.tabela) {
+                alert(`Tabela nutricional: ${JSON.stringify(resultado.tabela)}`);
+            }
+        }
+    } catch (error) {
+        console.error('Erro ao processar a imagem:', error);
+        alert('Erro ao processar a imagem.');
+    }
+}
+
+// Função para enviar a imagem e o tipo para o backend
+async function enviarImagemParaBackend(imagemBlob, tipoImagem) {
+    const formData = new FormData();
+    formData.append('imagem', imagemBlob);
+    formData.append('tipoImagem', tipoImagem);
+
+    const response = await fetch('/ia/processarImagem', {
+        method: 'POST',
+        body: formData,
+    });
+
+    if (!response.ok) {
+        throw new Error(`Erro ao processar imagem no backend: ${response.statusText}`);
+    }
+
+    return await response.json(); // Resultado da IA
+}
+
+// Adicionar ao modal de seleção do tipo
+function selecionarTipo(tipoImagem) {
+    fecharModalSelecaoImagem();
+    processarImagem(tipoImagem); // Passa o tipo selecionado
+}
+
+async function obterBlobDaImagem() {
+    return new Promise((resolve, reject) => {
+        // Verifica se o modal da câmera está ativo e capturou imagem
+        const cameraVideo = document.getElementById('camera-video');
+        if (cameraVideo && cameraVideo.srcObject) {
+            try {
+                const canvas = document.createElement('canvas');
+                canvas.width = cameraVideo.videoWidth;
+                canvas.height = cameraVideo.videoHeight;
+                canvas.getContext('2d').drawImage(cameraVideo, 0, 0, canvas.width, canvas.height);
+
+                const dataUrl = canvas.toDataURL('image/png');
+                const blob = new Blob([dataUrl.split(',')[1]], { type: 'image/png' });
+                console.log('Blob da imagem:', blob);
+                resolve(blob); // Retorna o blob da câmera
+            } catch (error) {
+                reject('Erro ao capturar a imagem da câmera: ' + error.message);
+            }
+        }
+
+        // Verifica se um arquivo foi selecionado no gerenciador de arquivos
+        const input = document.querySelector('input[type="file"]');
+        if (input && input.files && input.files.length > 0) {
+            resolve(input.files[0]); // Retorna o blob da galeria
+        }
+
+        reject('Nenhuma imagem encontrada para processar.');
+    });
+}
+
+async function testarImagemEstatica() {
+    const tipoImagem = 'alimento'; // Altere para 'alimento_e_tabela' ou 'tabela' se necessário
+    const caminhoImagem = '/assets/images/teste.png'; // Substitua por uma imagem real
+    
+    // Faça uma requisição ao backend com a imagem estática
+    try {
+        const response = await fetch('/ia/processarImagem', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({ caminho: caminhoImagem, tipo: tipoImagem }),
+        });
+
+        if (response.ok) {
+            const resultado = await response.json();
+            console.log('Resultado do backend:', resultado);
+
+            // Atualize a interface com os resultados da IA
+            alert(`Nome: ${resultado.nome || 'Não reconhecido'}\nTabela: ${JSON.stringify(resultado.tabela)}`);
+        } else {
+            console.error('Erro ao processar a imagem:', await response.text());
+        }
+    } catch (error) {
+        console.error('Erro durante o processamento:', error);
+    }
+}
+
+// Chame a função para testar o fluxo com uma imagem estática
+testarImagemEstatica();
+

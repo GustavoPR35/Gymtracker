@@ -27,9 +27,16 @@ Além disso, o **Gymtracker** foi projetado para ser uma solução acessível pa
    git clone https://github.com/ICEI-PUC-Minas-CC-TI/plmg-cc-ti2-2024-2-g30-gymtracker.git
 3. Navegue até o diretório do projeto e instale as dependências:
     cd gymtracker
-    npm install
+    npm install express body-parser multer cors
+    npm install @azure/cognitiveservices-computervision @azure/ms-rest-js
+    npm install @xenova/transformers
+    npm install node-fetch fs
+    npm install react react-dom react-router-dom
+    npm install axios
+    npm install react-webcam file-saver react-image-file-resizer webrtc-adapter
+    npm install filepond filepond-plugin-image-preview
 
 ### Execução da aplicação
 
 Para rodar o projeto localmente, use o comando:
-    npm start
+    basta rodar a Aplicacao.java
