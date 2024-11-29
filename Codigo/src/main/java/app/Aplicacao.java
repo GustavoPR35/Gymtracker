@@ -103,6 +103,8 @@ public class Aplicacao {
 
 		get("/profissional/:id", (request, response) -> profissionalService.get(request, response));
 
+		get("/profissional/getPerm/:id", (request, response) -> profissionalService.getPerm(request, response));
+
 		delete("/profissional/:id", (request, response) -> profissionalService.remove(request, response));
 
 		post("/anuncio/criar", (request, response) -> anuncioService.add(request, response));

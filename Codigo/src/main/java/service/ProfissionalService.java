@@ -64,6 +64,28 @@ public class ProfissionalService {
 			return "Erro ao buscar profissional: " + e.getMessage();
 		}
     }
+    public Object getPerm(Request request, Response response){
+    	try {
+			int id = Integer.parseInt(request.params(":id"));
+
+			Profissional profissional = profissionalDAO.getPerm(id);
+
+			if (profissional != null) {
+				response.type("application/json");
+				return new Gson().toJson(profissional);
+			}
+			else {
+				response.status(500);
+				return "Não foi possível encontrar o profissional.";
+			}
+		} catch (NumberFormatException e) {
+			response.status(400);
+			return "ID deve ser um número";
+		} catch (Exception e) {
+			response.status(500);
+			return "Erro ao buscar profissional: " + e.getMessage();
+		}
+    }
 	public Object remove(Request request, Response response) {
 		try {
         	int id_profissional = Integer.parseInt(request.params(":id"));

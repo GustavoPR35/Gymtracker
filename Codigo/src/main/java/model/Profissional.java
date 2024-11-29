@@ -6,6 +6,10 @@ public class Profissional extends Usuario {
     private boolean isPersonal;
     private boolean isNutricionista;
     private String crn;
+    public Profissional(boolean isPersonal, boolean isNutricionista, String crn){
+        super();
+        this.isPersonal = isPersonal; this.isNutricionista = isNutricionista; this.crn = crn;
+    }
     public Profissional(int id, boolean isPersonal, boolean isNutricionista, String crn){
         super(id);
         this.isPersonal = isPersonal;

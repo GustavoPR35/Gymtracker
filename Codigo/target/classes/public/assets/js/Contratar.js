@@ -1,3 +1,6 @@
+let anuncioExists = false;
+const usuarioLogado = JSON.parse(localStorage.getItem("usuarioLogado"));
+
 async function isProfissional(userId) {
     try {
         const response = await fetch(`/profissional/${userId}`);
@@ -10,6 +13,27 @@ async function isProfissional(userId) {
     } catch (error) {
         console.error("Erro: ", error);
         return false;
+    }
+}
+
+async function cancelarServico(anuncio){
+    try {
+        const response = await fetch(`/anuncio/${anuncio.id}`, {
+            method: 'DELETE',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+        });
+
+        if (response.ok) {
+            alert('Anuncio cancelado com sucesso!');
+            this.location.reload();
+        } else {
+            alert('Erro ao cancelar o contrato.');
+        }
+    } catch (error) {
+        console.error('Erro ao cancelar o anuncio:', error);
+        alert('Ocorreu um erro ao cancelar o anuncio.');
     }
 }
 
@@ -27,13 +51,11 @@ async function carregarAnuncios() {
         });
         if (response.ok) {
             const anuncios = await response.json();
-            console.log(anuncios);
             const itemsContainer = document.getElementById('menu_dos_cards');
             itemsContainer.innerHTML = ''; // Limpa o contêiner
             const items = await Promise.all(anuncios.map(async anuncio => {
                 const profissional = await carregarProfissional(anuncio.profissionalId);
                 if (profissional) {
-                    console.log(profissional);
                     const card = document.createElement("div");
                     card.classList.add("card");
                     card.dataset.servico = anuncio.tipoServico;
@@ -44,11 +66,16 @@ async function carregarAnuncios() {
                         <p><span class="anuncio-servico"><strong>Serviço: ${capitalizeFirstLetter(anuncio.tipoServico)}</strong></span></p>
                         <p><span class="anuncio-preco"><strong>Preço: R$${anuncio.preco}</strong></span></p>
                         <p><strong>Descrição:</strong> ${anuncio.descricao}</p>
-                        <button class="contratar-btn" data-id="${anuncio.id}">Contratar</button>
-                    `;
+                        <button class="contratar-btn" data-id="${anuncio.id}">${anuncio.profissionalId === usuarioLogado.id ? 'Cancelar Anúncio' : 'Contratar'}</button>
+                        `;
                     itemsContainer.appendChild(card);
                     const contratarBtn = card.querySelector(".contratar-btn");
-                    contratarBtn.addEventListener("click", () => contratarServico(anuncio));
+                    if (anuncio.profissionalId === usuarioLogado.id) {
+                        contratarBtn.addEventListener("click", () => cancelarServico(anuncio));
+                        anuncioExists = true;
+                    } else {
+                        contratarBtn.addEventListener("click", () => contratarServico(anuncio));
+                    }
                     return card;
                 } else {
                     console.error(`Profissional com ID ${anuncio.profissionalId} não encontrado.`);
@@ -121,7 +148,6 @@ function contratarServico(anuncio) {
     const modalPagamento = document.getElementById("modalPagamento");
     QRCode.toCanvas(qrCodeCanvas, payload, (error) => {
         if (error) console.error(error);
-        console.log("QR Code gerado com sucesso!");
     });
     window.addEventListener("click", (event) => {
         if (event.target === modalPagamento) {
@@ -168,21 +194,23 @@ function contratarServico(anuncio) {
 
 document.addEventListener("DOMContentLoaded", async function () {
     const usuarioLogado = JSON.parse(localStorage.getItem('usuarioLogado'));
+    const tipoServicoSelect = document.getElementById('tipo_servico');
     const modal = document.getElementById("modal_criar_anuncio");
     const btnCriarAnuncio = document.getElementById("btn_criar_anuncio");
     const spanClose = modal.querySelector(".close");
     const formCriarAnuncio = document.getElementById("form_criar_anuncio");
     const onlyProfissional = document.getElementById('onlyProfissional');
+    let profissional = null;
     onlyProfissional.style.display = 'none';
-    if (await isProfissional(usuarioLogado.id)) {
-        onlyProfissional.style.display = 'list-item';
-    }
     if (!usuarioLogado) {
         window.location.href = "Login.html";
         return;
     }
     if (await isProfissional(usuarioLogado.id)) {
+        onlyProfissional.style.display = 'list-item';
         btnCriarAnuncio.style.display = "block";
+        const response = await fetch(`/profissional/getPerm/${usuarioLogado.id}`);
+        profissional = await response.json();
     }
     btnCriarAnuncio.addEventListener("click", () => {
         modal.style.display = "block";
@@ -195,6 +223,22 @@ document.addEventListener("DOMContentLoaded", async function () {
             modal.style.display = "none";
         }
     });
+    if (profissional.isPersonal && profissional.isNutricionista) {
+        tipoServicoSelect.disabled = false; // Habilita o select
+        tipoServicoSelect.querySelectorAll('option').forEach(option => {option.disabled = false;}); // Habilita todas as opções
+    }
+    else if (profissional.isPersonal) {
+        tipoServicoSelect.disabled = false; // Habilita o select
+        tipoServicoSelect.querySelectorAll('option').forEach(option => {
+            option.disabled = option.value === 'dieta' || option.value === 'ambos';
+        });
+    }
+    else if (profissional.isNutricionista) {
+        tipoServicoSelect.disabled = false; // Habilita o select
+        tipoServicoSelect.querySelectorAll('option').forEach(option => {
+            option.disabled = option.value === 'treino' || option.value === 'ambos';
+        });
+    }
     formCriarAnuncio.addEventListener("submit", (event) => {
         event.preventDefault();
         let preco = parseFloat(document.getElementById("preco").value);
@@ -228,7 +272,6 @@ document.addEventListener("DOMContentLoaded", async function () {
     });
 
     const items = await carregarAnuncios();
-
     const filtroServico = document.getElementById('filtro_servico');
     const filtroPreco = document.getElementById('filtro_preco');
     const itemsContainer = document.getElementById('menu_dos_cards');
@@ -257,5 +300,8 @@ document.addEventListener("DOMContentLoaded", async function () {
         // Limpar o contêiner e adicionar os itens filtrados
         itemsContainer.innerHTML = '';
         filteredItems.forEach(item => itemsContainer.appendChild(item));
+    }
+    if(anuncioExists){
+        btnCriarAnuncio.style.display = "none";
     }
 });
