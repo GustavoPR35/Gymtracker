@@ -111,7 +111,7 @@ async function displayFichas() {
                             displayFichas(); 
                         });
                     } else {
-                        fichaDelete.style.display = "none";
+                        fichaDelete.style.display = "hidden";
                     }
                     radioContainer.appendChild(radioButton);
                     fichaDiv.appendChild(nomeFicha);

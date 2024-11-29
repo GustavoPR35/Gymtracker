@@ -353,6 +353,12 @@ div.container-nav {
     opacity: 1;
 }
 
+input[type="radio"] {
+    width: 15px;
+    height: 15px;
+    cursor: pointer;
+}
+
 /* Estilo para a barra de navegação fixa na parte inferior */
 
 #bottom-nav {

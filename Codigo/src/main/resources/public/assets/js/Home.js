@@ -41,12 +41,10 @@ async function verificarDiasDeTreino(){
                 throw new Error("Erro ao obter a ficha.");
             }
             const ficha = await responseFicha.json();
-            console.log("Ficha selecionada:", ficha);
             return ficha;
         }
     } catch (error) {
         console.error("Erro ao verificar ficha selecionada:", error);
-        alert("Ocorreu um erro ao verificar a ficha selecionada.");
     }
 }
 
@@ -72,7 +70,6 @@ async function displayFichaSelecionada() {
         }
     } catch (error) {
         console.error("Erro ao verificar ficha selecionada:", error);
-        alert("Ocorreu um erro ao verificar a ficha selecionada.");
     }
     botaoAlterarFicha.innerHTML += `Alterar ficha exibida`;
     botaoAlterarFicha.setAttribute("id", "change-schedule");
@@ -132,7 +129,6 @@ async function displayWorkouts() {
         }
     } catch (error) {
         console.error("Erro ao verificar ficha selecionada:", error);
-        alert("Ocorreu um erro ao verificar a ficha selecionada.");
     }
     let nomeFicha = fichaSelecionada.nome;
     try {
